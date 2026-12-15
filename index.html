@@ -34,6 +34,10 @@ details summary{cursor:pointer;color:var(--g);font-weight:600;min-height:44px;di
 #msg{position:fixed;left:16px;right:16px;bottom:16px;max-width:488px;margin:0 auto;background:#B3261E;color:#fff;padding:12px 16px;border-radius:12px;display:none}
 #msg.ok{background:var(--g)}
 #msg.show{display:block}
+.ph{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.ph img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--b)}
+.bd{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--a);color:var(--t);font-size:12px;line-height:20px}
+nav .on .bd{background:#fff}
 </style>
 </head>
 <body>
@@ -47,7 +51,7 @@ const TR=['Peinture','Plomberie','Électricité'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fcfa=n=>Number(n).toLocaleString('fr-FR')+' FCFA';
-let S=null,P=null,mode='login',tab='';
+let S=null,P=null,mode='login',tab='',RT={},B={};
 try{S=JSON.parse(localStorage.getItem('mb'))}catch(e){}
 function setS(s){S=s;try{s?localStorage.setItem('mb',JSON.stringify(s)):localStorage.removeItem('mb')}catch(e){}}
 function msg(t,ok){const m=$('#msg');m.textContent=t;m.className=ok?'ok show':'show';clearTimeout(msg.t);msg.t=setTimeout(()=>{m.className=''},4000)}
@@ -77,6 +81,53 @@ async function api(path,o){
   }
   return d;
 }
+const jours=d=>/^\d+$/.test(String(d||''))?d+(d==1?' jour':' jours'):(d||'délai à convenir');
+const star=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
+const thumbs=a=>(a&&a.length)?'<div class="ph">'+a.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Photo" loading="lazy"></a>`).join('')+'</div>':'';
+const rate=(m,id)=>m[id]?`<b>${star(m[id].s/m[id].n)}</b> ${(m[id].s/m[id].n).toFixed(1)} (${m[id].n} avis)`:'<span class="mut">Pas encore d’avis</span>';
+async function shrink(file){
+  const img=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ko(new Error('Image illisible.'));i.src=URL.createObjectURL(file)});
+  const k=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  return new Promise(ok=>c.toBlob(ok,'image/jpeg',0.72));
+}
+async function upload(files,max){
+  const urls=[];
+  for(const f of Array.from(files).slice(0,max)){
+    const b=await shrink(f),path=S.uid+'/'+crypto.randomUUID()+'.jpg';
+    const r=await fetch(U+'/storage/v1/object/photos/'+path,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+S.access_token,'Content-Type':'image/jpeg'},body:b});
+    if(!r.ok)throw new Error('Envoi de la photo impossible.');
+    urls.push(U+'/storage/v1/object/public/photos/'+path);
+  }
+  return urls;
+}
+async function ratings(ids){
+  const m={};
+  if(!ids.length)return m;
+  const r=await api('/rest/v1/reviews?select=artisan_id,rating,comment&artisan_id=in.('+ids.join(',')+')&order=created_at.desc');
+  r.forEach(x=>{const o=m[x.artisan_id]||(m[x.artisan_id]={n:0,s:0,l:[]});o.n++;o.s+=x.rating;o.l.push(x)});
+  return m;
+}
+async function badges(){
+  if(!S||!P)return;
+  const b={};
+  if(P.role==='client'){
+    const r=await api('/rest/v1/requests?select=id,quotes(status)&client_id=eq.'+S.uid+'&status=eq.ouverte');
+    b.mine=r.filter(q=>(q.quotes||[]).some(x=>x.status==='envoyé')).length;
+    if(B.mine!==undefined&&b.mine>B.mine)msg('Nouveau devis reçu.',1);
+  }else{
+    const [m,r]=await Promise.all([api('/rest/v1/quotes?select=request_id&artisan_id=eq.'+S.uid),api('/rest/v1/requests?select=id&status=eq.ouverte&trade=eq.'+encodeURIComponent(P.trade||''))]);
+    const d=new Set(m.map(x=>x.request_id));
+    b.open=r.filter(q=>!d.has(q.id)).length;
+    if(B.open!==undefined&&b.open>B.open)msg('Nouvelle demande dans ton métier.',1);
+  }
+  B=b;
+  document.querySelectorAll('nav [data-t]').forEach(n=>{
+    const c=b[n.dataset.t]||0;let s=n.querySelector('.bd');
+    if(c){if(!s){s=document.createElement('span');s.className='bd';n.appendChild(s)}s.textContent=c}else if(s)s.remove();
+  });
+}
 function authView(){
   const su=mode==='signup';
   return `<h1>Mibévla</h1><p class="mut">Trouve un artisan de confiance à Dakar.</p>
@@ -93,9 +144,9 @@ ${su?`<label for="role">Je suis</label><select id="role" name="role"><option val
 }
 function shell(inner){
   const cl=P.role==='client';
-  const T=cl?[['new','Nouvelle demande'],['mine','Mes demandes']]:[['open','Demandes'],['quotes','Mes devis']];
+  const T=cl?[['new','Nouvelle demande'],['mine','Mes demandes']]:[['open','Demandes'],['quotes','Mes devis'],['profile','Mon profil']];
   return `<header><b>Mibévla</b><span>${esc(P.full_name)}</span><button class="lnk" data-a="out">Quitter</button></header>
-<nav>${T.map(t=>`<button data-a="tab" data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</nav><main>${inner}</main>`;
+<nav>${T.map(t=>`<button data-a="tab" data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}${B[t[0]]?`<span class="bd">${B[t[0]]}</span>`:''}</button>`).join('')}</nav><main>${inner}</main>`;
 }
 async function render(){
   const a=$('#app');
@@ -108,32 +159,44 @@ async function render(){
   tab=tab||(cl?'new':'open');
   a.innerHTML=shell('<p class="mut">Chargement…</p>');
   try{
-    const f=cl?(tab==='new'?newView:mineView):(tab==='open'?openView:quotesView);
+    const f=cl?(tab==='new'?newView:mineView):({open:openView,quotes:quotesView,profile:profileView}[tab]);
     a.querySelector('main').innerHTML=await f();
   }catch(e){a.querySelector('main').innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+  badges().catch(()=>{});
 }
 async function newView(){
   return `<form data-f="req" class="card"><label for="rt">Métier</label><select id="rt" name="trade">${TR.map(t=>`<option>${t}</option>`).join('')}</select>
 <label for="rd">Description du besoin</label><textarea id="rd" name="description" required></textarea>
+<label for="rp">Photos (3 maximum)</label><input id="rp" name="photos" type="file" accept="image/*" multiple>
 <label for="ra">Adresse ou quartier</label><input id="ra" name="address" required>
 <label for="rw">Date souhaitée</label><input id="rw" name="date" placeholder="Ex : cette semaine">
 <button class="btn">Envoyer la demande</button></form>`;
 }
+const profileBlock=(p,id)=>`<p>${esc(p.bio||'Pas de présentation.')}</p><p class="mut">${esc(p.zone||'')}</p>${thumbs(p.portfolio)}${RT[id]?RT[id].l.slice(0,3).map(a=>`<p class="mut">${star(a.rating)} ${esc(a.comment||'')}</p>`).join(''):''}`;
+const reviewForm=(q,w)=>`<form data-f="review" data-rid="${esc(q.id)}" data-aid="${esc(w.artisan_id)}"><p><b>Chantier terminé.</b> Donne ton avis sur ${esc((w.profiles||{}).full_name)}.</p>
+<label>Note<select name="rating"><option value="5">5 – Excellent</option><option value="4">4 – Très bien</option><option value="3">3 – Correct</option><option value="2">2 – Décevant</option><option value="1">1 – Mauvais</option></select></label>
+<label>Commentaire<textarea name="comment"></textarea></label><button class="btn">Publier mon avis</button></form>`;
 function quoteLine(x,q){
   if(x.status==='refusé')return '';
   const p=x.profiles||{},ok=x.status==='accepté';
-  return `<div class="card" style="margin:8px 0"><b>${esc(p.full_name)}</b>${p.verified?' <span class="tag">Vérifié</span>':''}
-<p>${fcfa(x.price)} · ${esc(x.delay||'délai à convenir')}</p><p class="mut">${esc(x.message)}</p>
+  return `<div class="card" style="margin:8px 0"><b>${esc(p.full_name)}</b>${p.verified?' <span class="tag">Vérifié</span>':''}<br>${rate(RT,x.artisan_id)}
+<p>${fcfa(x.price)} · ${esc(jours(x.delay))}</p><p class="mut">${esc(x.message)}</p>
+<details><summary>Voir le profil</summary>${profileBlock(p,x.artisan_id)}</details>
 ${ok?`<p><b>Artisan choisi.</b> Appelle-le au ${esc(p.phone)}.</p><p class="mut">Paie l’artisan directement par Wave ou Orange Money à la fin du travail.</p>`
 :q.status==='ouverte'?`<button class="btn a s" data-a="choose" data-q="${esc(x.id)}" data-r="${esc(q.id)}">Choisir cet artisan</button>`:''}</div>`;
 }
 async function mineView(){
-  const r=await api('/rest/v1/requests?select=*,quotes(id,price,delay,message,status,profiles:artisan_id(full_name,phone,verified))&client_id=eq.'+S.uid+'&order=created_at.desc');
+  const r=await api('/rest/v1/requests?select=*,reviews(id,rating),quotes(id,artisan_id,price,delay,message,status,profiles:artisan_id(full_name,phone,verified,bio,zone,portfolio))&client_id=eq.'+S.uid+'&order=created_at.desc');
   if(!r.length)return '<p class="mut">Aucune demande pour le moment. Crée ta première demande dans l’onglet « Nouvelle demande ».</p>';
+  RT=await ratings([...new Set(r.flatMap(q=>(q.quotes||[]).map(x=>x.artisan_id)))]);
   return r.map(q=>{
     const qs=(q.quotes||[]).slice().sort((a,b)=>a.price-b.price);
-    return `<div class="card"><span class="tag">${esc(q.trade)}</span> <span class="mut">${esc(q.status)}</span><p>${esc(q.description)}</p>
-${qs.length?qs.map(x=>quoteLine(x,q)).join(''):'<p class="mut">En attente de devis…</p>'}</div>`;
+    const win=qs.find(x=>x.status==='accepté'),rv=[].concat(q.reviews||[])[0];
+    let end='';
+    if(q.status==='attribuée')end=`<button class="btn s" data-a="done" data-r="${esc(q.id)}">Valider la fin du chantier</button>`;
+    if(q.status==='terminée'&&win)end=rv?`<p><b>Chantier terminé.</b> Ton avis : ${star(rv.rating)}</p>`:reviewForm(q,win);
+    return `<div class="card"><span class="tag">${esc(q.trade)}</span> <span class="mut">${esc(q.status)}</span><p>${esc(q.description)}</p>${thumbs(q.photos)}
+${qs.length?qs.map(x=>quoteLine(x,q)).join(''):'<p class="mut">En attente de devis…</p>'}${end}</div>`;
   }).join('');
 }
 async function openView(){
@@ -144,23 +207,33 @@ async function openView(){
   const done=new Set(mine.map(m=>m.request_id));
   const l=r.filter(q=>!done.has(q.id));
   if(!l.length)return '<p class="mut">Aucune nouvelle demande en '+esc(P.trade)+' pour le moment.</p>';
-  return l.map(q=>`<div class="card"><span class="tag">${esc(q.trade)}</span><p>${esc(q.description)}</p>
+  return l.map(q=>`<div class="card"><span class="tag">${esc(q.trade)}</span><p>${esc(q.description)}</p>${thumbs(q.photos)}
 <p class="mut">${esc(q.address)}${q.desired_date?' · '+esc(q.desired_date):''}</p>
 <details><summary>Envoyer un devis</summary><form data-f="quote" data-rid="${esc(q.id)}">
 <label>Prix (FCFA)<input name="price" type="number" min="1" required></label>
-<label>Délai<input name="delay" placeholder="Ex : 2 jours"></label>
+<label>Délai (en jours)<input name="delay" type="number" min="1"></label>
 <label>Message<textarea name="message"></textarea></label>
 <button class="btn">Envoyer le devis</button></form></details></div>`).join('');
 }
 async function quotesView(){
-  const r=await api('/rest/v1/quotes?select=*,requests(trade,description,address,profiles:client_id(full_name,phone))&artisan_id=eq.'+S.uid+'&order=created_at.desc');
+  const r=await api('/rest/v1/quotes?select=*,requests(trade,description,address,status,photos,profiles:client_id(full_name,phone))&artisan_id=eq.'+S.uid+'&order=created_at.desc');
   if(!r.length)return '<p class="mut">Tu n’as pas encore envoyé de devis. Réponds à une demande dans l’onglet « Demandes ».</p>';
   return r.map(x=>{
     const q=x.requests||{},c=q.profiles||{},ok=x.status==='accepté';
-    return `<div class="card"><span class="tag">${esc(q.trade)}</span> <span class="mut">${esc(x.status)}</span><p>${esc(q.description)}</p>
-<p>${fcfa(x.price)} · ${esc(x.delay||'délai à convenir')}</p>
-${ok?`<p><b>Tu as été choisi.</b> Client : ${esc(c.full_name)}, ${esc(c.phone)}.</p><p class="mut">Commission Mibévla à régler après le chantier : ${fcfa(Math.round(x.price*COM))} (${Math.round(COM*100)} %).</p>`:''}</div>`;
+    return `<div class="card"><span class="tag">${esc(q.trade)}</span> <span class="mut">${esc(q.status==='terminée'?'terminé':x.status)}</span><p>${esc(q.description)}</p>${thumbs(q.photos)}
+<p>${fcfa(x.price)} · ${esc(jours(x.delay))}</p>
+${ok?`<p><b>${q.status==='terminée'?'Chantier validé par le client.':'Tu as été choisi.'}</b> Client : ${esc(c.full_name)}, ${esc(c.phone)}.</p><p class="mut">Commission Mibévla à régler après le chantier : ${fcfa(Math.round(x.price*COM))} (${Math.round(COM*100)} %).</p>`:''}</div>`;
   }).join('');
+}
+async function profileView(){
+  RT=await ratings([S.uid]);
+  const p=P;
+  return `<div class="card"><p>${p.verified?'<span class="tag">Vérifié</span>':'<span class="mut">Profil en cours de vérification par Mibévla.</span>'}</p><p>${rate(RT,S.uid)}</p></div>
+<form data-f="profile" class="card"><label for="pb">Présentation</label><textarea id="pb" name="bio" placeholder="Ton expérience, tes spécialités…">${esc(p.bio||'')}</textarea>
+<label for="pz">Zone d’intervention</label><input id="pz" name="zone" value="${esc(p.zone||'')}">
+<label for="pph">Téléphone</label><input id="pph" name="phone" type="tel" value="${esc(p.phone||'')}">
+<button class="btn">Enregistrer</button></form>
+<div class="card"><b>Mes réalisations</b>${thumbs(p.portfolio)}<label for="pf">Ajouter des photos (6 au total)</label><input id="pf" name="pf" type="file" accept="image/*" multiple></div>`;
 }
 async function doAuth(f){
   const v=Object.fromEntries(new FormData(f));
@@ -181,7 +254,8 @@ async function doAuth(f){
 }
 async function newReq(f){
   const v=Object.fromEntries(new FormData(f));
-  await api('/rest/v1/requests',{m:'POST',h:{Prefer:'return=minimal'},b:{client_id:S.uid,trade:v.trade,description:v.description,address:v.address,desired_date:v.date||null}});
+  const ph=await upload(f.photos.files,3);
+  await api('/rest/v1/requests',{m:'POST',h:{Prefer:'return=minimal'},b:{client_id:S.uid,trade:v.trade,description:v.description,address:v.address,desired_date:v.date||null,photos:ph}});
   msg('Demande envoyée. Les artisans vont répondre.',1);
   tab='mine';render();
 }
@@ -200,10 +274,33 @@ async function choose(q,r){
   msg('Artisan choisi.',1);
   render();
 }
+async function finish(r){
+  if(!confirm('Le chantier est-il bien terminé ?'))return;
+  await api('/rest/v1/requests?id=eq.'+encodeURIComponent(r),{m:'PATCH',h:{Prefer:'return=minimal'},b:{status:'terminée'}});
+  msg('Chantier validé. Tu peux donner ton avis.',1);render();
+}
+async function sendReview(f){
+  const v=Object.fromEntries(new FormData(f));
+  await api('/rest/v1/reviews',{m:'POST',h:{Prefer:'return=minimal'},b:{request_id:f.dataset.rid,client_id:S.uid,artisan_id:f.dataset.aid,rating:parseInt(v.rating,10),comment:v.comment||null}});
+  msg('Merci pour ton avis.',1);render();
+}
+async function saveProfile(f){
+  const v=Object.fromEntries(new FormData(f));
+  await api('/rest/v1/profiles?id=eq.'+S.uid,{m:'PATCH',h:{Prefer:'return=minimal'},b:{bio:v.bio,zone:v.zone,phone:v.phone}});
+  P.bio=v.bio;P.zone=v.zone;P.phone=v.phone;
+  msg('Profil enregistré.',1);
+}
+async function addPortfolio(inp){
+  const room=6-(P.portfolio||[]).length;
+  if(room<=0){msg('6 photos maximum.');return}
+  const all=(P.portfolio||[]).concat(await upload(inp.files,room));
+  await api('/rest/v1/profiles?id=eq.'+S.uid,{m:'PATCH',h:{Prefer:'return=minimal'},b:{portfolio:all}});
+  P.portfolio=all;msg('Photos ajoutées.',1);render();
+}
 document.addEventListener('submit',async e=>{
   e.preventDefault();
   const f=e.target,b=f.querySelector('button');
-  const fn={auth:doAuth,req:newReq,quote:sendQuote}[f.dataset.f];
+  const fn={auth:doAuth,req:newReq,quote:sendQuote,review:sendReview,profile:saveProfile}[f.dataset.f];
   if(!fn||(b&&b.disabled))return;
   if(b)b.disabled=true;
   try{await fn(f)}catch(err){msg(err.message)}
@@ -216,12 +313,15 @@ document.addEventListener('click',async e=>{
   if(a==='mode'){mode=mode==='login'?'signup':'login';render()}
   else if(a==='out'){setS(null);P=null;tab='';mode='login';render()}
   else if(a==='tab'){tab=el.dataset.t;render()}
+  else if(a==='done'){try{await finish(el.dataset.r)}catch(err){msg(err.message)}}
   else if(a==='choose'){try{await choose(el.dataset.q,el.dataset.r)}catch(err){msg(err.message)}}
 });
-document.addEventListener('change',e=>{
+document.addEventListener('change',async e=>{
+  if(e.target.name==='pf'){try{await addPortfolio(e.target)}catch(err){msg(err.message)}e.target.value='';return}
   if(e.target.name==='role'){const x=$('#art');if(x)x.style.display=e.target.value==='artisan'?'block':'none'}
 });
 render();
+setInterval(()=>{badges().catch(()=>{})},45000);
 </script>
 </body>
 </html>
