@@ -2,42 +2,119 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0B6E4F">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111F">
+<meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Mibévla</title>
 <style>
-:root{--g:#0B6E4F;--a:#F2A541;--t:#1F2A24;--m:#5B6660;--bg:#FFF8F0;--b:#E6DFD2}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#app{max-width:520px;margin:0 auto;padding:16px 16px 80px}
-h1{font-size:28px;margin:24px 0 4px}
+:root{--bg:#07111F;--card:#0E2036;--line:#1B3350;--t:#EAF3FF;--m:#93A9C4;--c:#2CC4FF;--c2:#1E7BFF;--ok:#3DDC97;--bad:#FF7B7B;--warn:#FFC857}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark}
+body{margin:0;background:radial-gradient(120% 55% at 85% -10%,#0F3A6B 0%,transparent 60%) fixed,var(--bg);color:var(--t);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:520px;margin:0 auto;padding:0 16px 104px}
+h3{margin:0 0 6px;font-size:18px}
 .mut{color:var(--m);font-size:14px}
-.err{color:#B3261E}
-label{display:block;font-size:13px;font-weight:600;color:var(--m);margin:12px 0 4px}
-input,select,textarea{width:100%;padding:13px;border:1px solid var(--b);border-radius:12px;font:inherit;background:#fff;color:var(--t)}
-textarea{min-height:90px}
-input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--a);outline-offset:2px}
-.btn{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--g);color:#fff;font:inherit;font-weight:600;margin-top:16px;cursor:pointer}
-.btn.a{background:var(--a);color:var(--t)}
-.btn.s{width:auto;padding:0 16px;margin-top:8px}
-.lnk{background:none;border:0;color:var(--g);font:inherit;font-weight:600;min-height:44px;cursor:pointer;padding:0 4px}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px}
-header span{font-size:14px;color:var(--m)}
-nav{display:flex;gap:8px;margin:12px 0}
-nav button{flex:1;min-height:44px;border-radius:22px;border:1px solid var(--b);background:#fff;font:inherit;font-weight:600;color:var(--t);cursor:pointer}
-nav .on{background:var(--g);color:#fff;border-color:var(--g)}
-.card{background:#fff;border:1px solid var(--b);border-radius:16px;padding:16px;margin:12px 0}
+.err{color:var(--bad)}
+.plus{color:var(--ok);font-weight:600}
+.minus{color:var(--bad);font-weight:600}
+a{color:var(--c);font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 0 10px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:44px;height:30px}
+.logo b{font-size:24px;letter-spacing:1px}
+.ic{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--t);font-size:20px;cursor:pointer;margin-left:6px}
+.card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;backdrop-filter:blur(6px)}
 .card p{margin:8px 0}
-.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--g);background:#E3F1EA;border-radius:8px;padding:2px 8px}
-details summary{cursor:pointer;color:var(--g);font-weight:600;min-height:44px;display:flex;align-items:center}
-#msg{position:fixed;left:16px;right:16px;bottom:16px;max-width:488px;margin:0 auto;background:#B3261E;color:#fff;padding:12px 16px;border-radius:12px;display:none}
-#msg.ok{background:var(--g)}
-#msg.show{display:block}
+.warn{border-color:var(--warn);background:rgba(255,200,87,.09)}
+.pc{background:linear-gradient(135deg,#0D2B4D,#0A1C33);border:1px solid var(--line);border-radius:24px;padding:18px;margin:8px 0}
+.who{display:flex;gap:12px;align-items:center}
+.av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--c2));color:#04121F;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;overflow:hidden;flex:none}
+.av.lg{width:72px;height:72px;font-size:28px}
+.av.sm{width:40px;height:40px;font-size:16px}
+.av img{width:100%;height:100%;object-fit:cover}
+.pi b{display:block;font-size:20px}
+.pi span{font-size:14px;color:var(--m);display:block}
+.stars{color:var(--warn)}
+.pill{display:flex;align-items:center;gap:10px;margin:14px 0 8px;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:30px;background:rgba(255,255,255,.05)}
+.pill b{flex:1;font-size:17px}
+.eye{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);font-size:18px;cursor:pointer}
+.sw{width:100%;min-height:44px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.05);color:var(--t);font:inherit;font-weight:600;cursor:pointer;margin-top:6px}
+.sw.on{border-color:var(--ok);color:var(--ok)}
+.loc{margin-top:10px;font-size:14px;color:var(--m)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.tile{position:relative;min-height:92px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--t);font:inherit;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:6px;cursor:pointer;text-align:center;transition:transform .15s}
+.tile:active{transform:scale(.96)}
+.tile i{font-style:normal;font-size:28px}
+.tile.soon{opacity:.55;cursor:default}
+.tile em{font-style:normal;font-size:10px;color:var(--c)}
+.bd2,.bd{min-width:18px;padding:0 5px;border-radius:9px;background:var(--warn);color:#1B1400;font-size:11px;line-height:18px;font-weight:700}
+.bd2{position:absolute;top:-6px;right:-4px}
+.ic .bd{position:absolute;top:2px;right:0}
+.car{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.sl{flex:none;width:100%;scroll-snap-align:start;min-height:132px;border-radius:22px;padding:18px;background:linear-gradient(120deg,#0B2B55,#1E7BFF);position:relative;overflow:hidden}
+.sl img{position:absolute;right:0;top:0;height:100%;width:38%;object-fit:cover}
+.sl b,.sl span.s{display:block;max-width:62%}
+.sl b{font-size:19px;margin:8px 0 4px}
+.sl .s{font-size:13px;opacity:.92}
+.pub{display:inline-block;font-size:11px;font-weight:700;background:var(--c);color:#04121F;border-radius:10px;padding:2px 10px}
+.dots{display:flex;justify-content:center;gap:6px;margin:10px 0}
+.dots i{width:8px;height:8px;border-radius:4px;background:var(--line);transition:width .2s}
+.dots i.on{width:22px;background:var(--c)}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:18px 0 6px}
+.sec h3{margin:0}
+.act{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.act>div:nth-child(2){flex:1}
+.act b{display:block;text-transform:capitalize}
+.ci{width:42px;height:42px;border-radius:50%;background:rgba(44,196,255,.16);display:flex;align-items:center;justify-content:center;font-size:20px}
+.st{font-size:12px;color:var(--c)}
+.chk{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;border:0;background:none;color:var(--t);font:inherit;text-align:left;cursor:pointer}
+label{display:block;font-size:13px;font-weight:600;color:var(--m);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#0A1A2E;color:var(--t)}
+input::placeholder,textarea::placeholder{color:var(--m)}
+textarea{min-height:90px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.btn{width:100%;min-height:48px;border:0;border-radius:14px;background:linear-gradient(90deg,var(--c),var(--c2));color:#04121F;font:inherit;font-weight:700;margin-top:16px;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.6}
+.btn.a{background:var(--warn);color:#1B1400}
+.btn.g{background:rgba(255,255,255,.08);color:var(--t)}
+.btn.s{width:auto;padding:0 18px;margin-top:8px}
+.two{display:flex;gap:10px}
+.lnk{background:none;border:0;color:var(--c);font:inherit;font-weight:600;min-height:44px;cursor:pointer;padding:0 4px}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--c);background:rgba(44,196,255,.14);border-radius:8px;padding:2px 8px}
+.tag.w{color:var(--warn);background:rgba(255,200,87,.14)}
 .ph{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.ph img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--b)}
-.bd{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--a);color:var(--t);font-size:12px;line-height:20px}
-nav .on .bd{background:#fff}
+.ph img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.steps{display:flex;gap:4px;margin:10px 0}
+.steps span{flex:1;text-align:center;font-size:11px;padding:6px 0;border-radius:8px;background:rgba(255,255,255,.07);color:var(--m)}
+.steps .d{background:var(--c);color:#04121F;font-weight:700}
+.wal{background:linear-gradient(135deg,var(--c2),#0A3E8A);border-radius:22px;padding:20px;margin:16px 0}
+.wal b{font-size:32px;display:block;margin:4px 0}
+.wal small{opacity:.92}
+.row{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+details summary{cursor:pointer;color:var(--c);font-weight:600;min-height:44px;display:flex;align-items:center}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;background:rgba(7,17,31,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.bar button{flex:1;min-height:60px;border:0;background:none;font:inherit;font-size:11px;font-weight:600;color:var(--m);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;position:relative}
+.bar i{font-style:normal;font-size:22px;transition:transform .2s}
+.bar .on{color:var(--c)}
+.bar .on i{transform:translateY(-2px) scale(1.12)}
+.bar .on::after{content:"";position:absolute;bottom:4px;width:28px;height:3px;border-radius:2px;background:var(--c)}
+.bar .bd{position:absolute;top:6px;left:calc(50% + 6px)}
+.cam{position:fixed;inset:0;background:#000;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;gap:14px}
+.vw{position:relative;width:100%;max-width:460px}
+.vw video{width:100%;max-height:62vh;object-fit:cover;border-radius:18px;background:#111}
+.vw.mir video{transform:scaleX(-1)}
+.oval{position:absolute;left:50%;top:50%;width:58%;height:78%;transform:translate(-50%,-50%);border:3px dashed var(--c);border-radius:50%;pointer-events:none}
+.oval.rect{width:86%;height:56%;border-radius:16px}
+.cam p{color:#fff;text-align:center;margin:0;max-width:420px}
+main>*{animation:up .3s ease both}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+#msg{position:fixed;left:16px;right:16px;bottom:80px;max-width:488px;margin:0 auto;background:#B3261E;color:#fff;padding:12px 16px;border-radius:12px;display:none;z-index:30}
+#msg.ok{background:#0B7D55}
+#msg.show{display:block}
+@media (prefers-reduced-motion:reduce){main>*{animation:none}.tile,.btn,.bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -46,15 +123,15 @@ nav .on .bd{background:#fff}
 <script>
 const U='https://legfsrctsgwmohklfvno.supabase.co';
 const K='sb_publishable_wGf9yVCh_tYMQh1OK4n4KA_D6_ZZDFz';
-const COM=0.1;
-const TR=['Peinture','Plomberie','Électricité'];
+const TR=['Peinture','Plomberie','Électricité'],EM={'Peinture':'🎨','Plomberie':'🔧','Électricité':'⚡'};
+const LOGO='<svg viewBox="0 0 48 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#2CC4FF"/><stop offset="1" stop-color="#1E7BFF"/></linearGradient></defs><path d="M2 30V4l14 16 8-10 8 10L46 4v26h-8V17l-6 8-8-10-8 10-6-8v13z" fill="url(#lg)"/></svg>';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fcfa=n=>Number(n).toLocaleString('fr-FR')+' FCFA';
-let S=null,P=null,mode='login',tab='',RT={},B={};
-try{S=JSON.parse(localStorage.getItem('mb'))}catch(e){}
+const fcfa=n=>Number(n||0).toLocaleString('fr-FR')+' FCFA';
+let S=null,P=null,mode='login',tab='',RT={},B={},SET={},PR=[],PRL=0,W=0,SHOWBAL=false,carT=0,stream=null;
+try{S=JSON.parse(localStorage.getItem('mb'));SHOWBAL=localStorage.getItem('mbv')==='1'}catch(e){}
 function setS(s){S=s;try{s?localStorage.setItem('mb',JSON.stringify(s)):localStorage.removeItem('mb')}catch(e){}}
-function msg(t,ok){const m=$('#msg');m.textContent=t;m.className=ok?'ok show':'show';clearTimeout(msg.t);msg.t=setTimeout(()=>{m.className=''},4000)}
+function msg(t,ok){const m=$('#msg');m.textContent=t;m.className=ok?'ok show':'show';clearTimeout(msg.t);msg.t=setTimeout(()=>{m.className=''},4500)}
 async function refresh(){
   try{
     const r=await fetch(U+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:S.refresh_token})});
@@ -81,10 +158,17 @@ async function api(path,o){
   }
   return d;
 }
+const rpc=(n,b)=>api('/rest/v1/rpc/'+n,{m:'POST',b:b||{}});
+const comm=()=>Number(SET.commission_rate||10);
 const jours=d=>/^\d+$/.test(String(d||''))?d+(d==1?' jour':' jours'):(d||'délai à convenir');
 const star=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
+const tg=t=>`<span class="tag">${EM[t]||''} ${esc(t)}</span>`;
+const avatar=p=>p&&p.avatar_url?`<img src="${esc(p.avatar_url)}" alt="">`:esc(((p&&p.full_name)||'?').charAt(0).toUpperCase());
 const thumbs=a=>(a&&a.length)?'<div class="ph">'+a.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Photo" loading="lazy"></a>`).join('')+'</div>':'';
-const rate=(m,id)=>m[id]?`<b>${star(m[id].s/m[id].n)}</b> ${(m[id].s/m[id].n).toFixed(1)} (${m[id].n} avis)`:'<span class="mut">Pas encore d’avis</span>';
+const avg=(m,id)=>m[id]?`<b class="stars">${star(m[id].s/m[id].n)}</b> ${(m[id].s/m[id].n).toFixed(1)} (${m[id].n} avis)`:'<span class="mut">Pas encore d’avis</span>';
+const stepper=(q,n)=>{const s=q.status==='terminée'?4:q.status==='attribuée'?3:n?2:1;return '<div class="steps">'+['Envoyée','Devis','Artisan','Terminé'].map((t,i)=>`<span class="${i<s?'d':''}">${t}</span>`).join('')+'</div>'};
+const mask=p=>{p=String(p||'').replace(/\s/g,'');return p.length>3?p[0]+'X'.repeat(p.length-3)+p.slice(-2):p};
+const dt=s=>{const d=new Date(s);return d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
 async function shrink(file){
   const img=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ko(new Error('Image illisible.'));i.src=URL.createObjectURL(file)});
   const k=Math.min(1,1000/Math.max(img.width,img.height)),c=document.createElement('canvas');
@@ -92,15 +176,45 @@ async function shrink(file){
   c.getContext('2d').drawImage(img,0,0,c.width,c.height);
   return new Promise(ok=>c.toBlob(ok,'image/jpeg',0.72));
 }
+async function putFile(bucket,blob,name){
+  const path=S.uid+'/'+name+crypto.randomUUID()+'.jpg';
+  const r=await fetch(U+'/storage/v1/object/'+bucket+'/'+path,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+S.access_token,'Content-Type':'image/jpeg'},body:blob});
+  if(!r.ok)throw new Error('Envoi du fichier impossible. Réessaie.');
+  return path;
+}
 async function upload(files,max){
   const urls=[];
-  for(const f of Array.from(files).slice(0,max)){
-    const b=await shrink(f),path=S.uid+'/'+crypto.randomUUID()+'.jpg';
-    const r=await fetch(U+'/storage/v1/object/photos/'+path,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+S.access_token,'Content-Type':'image/jpeg'},body:b});
-    if(!r.ok)throw new Error('Envoi de la photo impossible.');
-    urls.push(U+'/storage/v1/object/public/photos/'+path);
-  }
+  for(const f of Array.from(files).slice(0,max))urls.push(U+'/storage/v1/object/public/photos/'+await putFile('photos',await shrink(f),''));
   return urls;
+}
+function snap(facing,label){
+  return new Promise(async(ok,ko)=>{
+    const o=document.createElement('div');o.className='cam';
+    o.innerHTML=`<div class="vw ${facing==='user'?'mir':''}"><video playsinline autoplay muted></video><div class="oval ${facing==='user'?'':'rect'}"></div></div><p>${esc(label)}</p><div class="two"><button class="btn s g" data-x="c">Annuler</button><button class="btn s" data-x="s">Capturer</button></div>`;
+    document.body.appendChild(o);
+    const v=o.querySelector('video');
+    const stop=()=>{if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;o.remove()};
+    try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:false});v.srcObject=stream}
+    catch(e){stop();ko(new Error('Caméra indisponible. Autorise l’accès à la caméra dans ton navigateur.'));return}
+    o.onclick=e=>{
+      const x=e.target.dataset.x;
+      if(x==='c'){stop();ko(new Error('Scan annulé.'))}
+      if(x==='s'){
+        const c=document.createElement('canvas'),k=Math.min(1,1000/Math.max(v.videoWidth,v.videoHeight));
+        c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);
+        c.getContext('2d').drawImage(v,0,0,c.width,c.height);
+        c.toBlob(b=>{stop();ok(b)},'image/jpeg',0.85);
+      }
+    };
+  });
+}
+async function scanKyc(){
+  if(!confirm('Mibévla utilisera ton selfie et ta pièce d’identité uniquement pour vérifier ton identité. Continuer ?'))return;
+  const selfie=await snap('user','Place ton visage dans l’ovale, bien éclairé, sans lunettes ni casquette.');
+  const piece=await snap('environment','Cadre ta carte d’identité ou ton passeport : le texte doit être lisible.');
+  await rpc('submit_kyc',{p_selfie:await putFile('kyc',selfie,'selfie-'),p_idcard:await putFile('kyc',piece,'piece-')});
+  P.kyc_status='en_attente';
+  msg('Dossier envoyé. Tu seras vérifié rapidement.',1);render();
 }
 async function ratings(ids){
   const m={};
@@ -116,56 +230,89 @@ async function badges(){
     const r=await api('/rest/v1/requests?select=id,quotes(status)&client_id=eq.'+S.uid+'&status=eq.ouverte');
     b.mine=r.filter(q=>(q.quotes||[]).some(x=>x.status==='envoyé')).length;
     if(B.mine!==undefined&&b.mine>B.mine)msg('Nouveau devis reçu.',1);
-  }else{
+  }else if(P.role==='artisan'){
     const [m,r]=await Promise.all([api('/rest/v1/quotes?select=request_id&artisan_id=eq.'+S.uid),api('/rest/v1/requests?select=id&status=eq.ouverte&trade=eq.'+encodeURIComponent(P.trade||''))]);
     const d=new Set(m.map(x=>x.request_id));
     b.open=r.filter(q=>!d.has(q.id)).length;
     if(B.open!==undefined&&b.open>B.open)msg('Nouvelle demande dans ton métier.',1);
+  }else{
+    b.top=(await api('/rest/v1/topups?select=id&status=eq.en_attente')).length;
+    b.kyc=(await rpc('kyc_queue')).length;
   }
   B=b;
-  document.querySelectorAll('nav [data-t]').forEach(n=>{
+  document.querySelectorAll('.bar [data-t]').forEach(n=>{
     const c=b[n.dataset.t]||0;let s=n.querySelector('.bd');
     if(c){if(!s){s=document.createElement('span');s.className='bd';n.appendChild(s)}s.textContent=c}else if(s)s.remove();
   });
+  const tot=Object.values(b).reduce((x,y)=>x+y,0),bl=$('.ic .bd');
+  if(bl){if(tot)bl.textContent=tot;else bl.remove()}
+}
+function carousel(){
+  if(!PR.length)return '';
+  return `<div class="car" id="car" aria-label="Annonces">${PR.map(p=>`<div class="sl"><span class="pub">PUBLICITÉ</span>${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:''}<b>${esc(p.title)}</b><span class="s">${esc(p.subtitle||'')}</span></div>`).join('')}</div><div class="dots">${PR.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`;
+}
+function startCar(){
+  clearInterval(carT);
+  const c=$('#car');
+  if(!c)return;
+  const dots=[...document.querySelectorAll('.dots i')],idx=()=>Math.round(c.scrollLeft/(c.clientWidth+12));
+  c.onscroll=()=>{const i=idx();dots.forEach((d,j)=>{d.className=j===i?'on':''})};
+  if(PR.length<2||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  carT=setInterval(()=>{c.scrollTo({left:((idx()+1)%PR.length)*(c.clientWidth+12),behavior:'smooth'})},4500);
 }
 function authView(){
   const su=mode==='signup';
-  return `<h1>Mibévla</h1><p class="mut">Trouve un artisan de confiance à Dakar.</p>
+  return `<div class="top"><div class="logo">${LOGO}<b>MIBÉVLA</b></div></div>
+<p class="mut" style="margin:4px 0 0">Trouve un artisan de confiance à Dakar.</p>
 <form data-f="auth" class="card">
 ${su?`<label for="role">Je suis</label><select id="role" name="role"><option value="client">Un client</option><option value="artisan">Un artisan</option></select>
 <label for="name">Nom complet</label><input id="name" name="name" required>
 <label for="phone">Téléphone (Wave ou Orange Money)</label><input id="phone" name="phone" type="tel" required>
 <div id="art" style="display:none"><label for="trade">Métier</label><select id="trade" name="trade">${TR.map(t=>`<option>${t}</option>`).join('')}</select>
-<label for="zone">Zone d’intervention</label><input id="zone" name="zone" placeholder="Ex : Mermoz, Sacré-Cœur"></div>`:''}
+<label for="zone">Zone d’intervention</label><input id="zone" name="zone" placeholder="Ex : Mermoz, Sacré-Cœur">
+<p class="mut">Après l’inscription, tu scanneras ton visage et ta pièce d’identité pour être vérifié.</p></div>`:''}
 <label for="email">E-mail</label><input id="email" name="email" type="email" required>
 <label for="pw">Mot de passe (6 caractères minimum)</label><input id="pw" name="password" type="password" minlength="6" required>
 <button class="btn">${su?'Créer mon compte':'Se connecter'}</button></form>
 <button class="lnk" data-a="mode">${su?'J’ai déjà un compte':'Créer un compte'}</button>`;
 }
-function shell(inner){
-  const cl=P.role==='client';
-  const T=cl?[['new','Nouvelle demande'],['mine','Mes demandes']]:[['open','Demandes'],['quotes','Mes devis'],['profile','Mon profil']];
-  return `<header><b>Mibévla</b><span>${esc(P.full_name)}</span><button class="lnk" data-a="out">Quitter</button></header>
-<nav>${T.map(t=>`<button data-a="tab" data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}${B[t[0]]?`<span class="bd">${B[t[0]]}</span>`:''}</button>`).join('')}</nav><main>${inner}</main>`;
+function navFor(role){
+  return role==='client'?[['home','🏠','Accueil'],['new','➕','Demander'],['mine','📋','Activité'],['me','👤','Profil']]
+  :role==='artisan'?[['home','🏠','Accueil'],['open','🔔','Demandes'],['quotes','💼','Devis'],['wallet','👛','Solde'],['me','👤','Profil']]
+  :[['top','💳','Recharges'],['kyc','🪪','Identités'],['me','👤','Profil']];
 }
-async function render(){
-  const a=$('#app');
-  if(!S){a.innerHTML=authView();return}
-  if(!P){
-    try{P=(await api('/rest/v1/profiles?select=*&id=eq.'+S.uid))[0]}catch(e){}
-    if(!P){setS(null);a.innerHTML=authView();msg('Profil introuvable. Reconnecte-toi.');return}
+function shell(inner){
+  const tot=Object.values(B).reduce((x,y)=>x+y,0);
+  return `<header class="top"><div class="logo">${LOGO}<b>MIBÉVLA</b></div><div><button class="ic" data-a="bell" aria-label="Notifications">🔔${tot?`<span class="bd">${tot}</span>`:''}</button><button class="ic" data-a="tab" data-t="me" aria-label="Réglages">⚙️</button></div></header>
+<main>${inner}</main>
+<nav class="bar">${navFor(P.role).map(t=>`<button data-a="tab" data-t="${t[0]}" class="${tab===t[0]?'on':''}"><i>${t[1]}</i>${t[2]}${B[t[0]]?`<span class="bd">${B[t[0]]}</span>`:''}</button>`).join('')}</nav>`;
+}
+const tile=(i,l,t,n,soon)=>`<button class="tile${soon?' soon':''}" ${soon?'disabled':`data-a="tab" data-t="${t}"`}><i>${i}</i><span>${l}</span>${soon?'<em>Bientôt</em>':n?`<b class="bd2">${n}</b>`:''}</button>`;
+async function homeView(){
+  const art=P.role==='artisan';
+  let rec='',chk='',tiles='';
+  if(!art){
+    const r=await api('/rest/v1/requests?select=id,trade,status,created_at&client_id=eq.'+S.uid+'&order=created_at.desc&limit=3');
+    rec=r.length?r.map(q=>`<div class="act"><div class="ci">${EM[q.trade]||'🛠'}</div><div><b>${esc(q.trade)}</b><span class="mut">${dt(q.created_at)}</span></div><span class="st">${esc(q.status)}</span></div>`).join(''):'<p class="mut">Aucune demande pour le moment. Touche « Artisans & Services » pour commencer.</p>';
+    tiles=tile('🛠','Artisans & Services','new')+tile('📋','Mes demandes','mine',B.mine)+tile('💳','Paiement','',0,1)+tile('👤','Profil','me');
+  }else{
+    RT=await ratings([S.uid]);
+    const r=await api('/rest/v1/wallet_tx?select=*&artisan_id=eq.'+S.uid+'&order=created_at.desc&limit=3');
+    rec=r.length?r.map(t=>`<div class="act"><div class="ci">${t.amount>0?'⬆️':'⬇️'}</div><div><b>${esc(t.kind)}</b><span class="mut">${dt(t.created_at)}</span></div><span class="${t.amount>0?'plus':'minus'}">${t.amount>0?'+':''}${fcfa(t.amount)}</span></div>`).join(''):'<p class="mut">Aucun mouvement pour le moment.</p>';
+    const k=P.kyc_status,it=[[!!P.avatar_url,'Ajoute ta photo de profil','me'],[k==='valide'||k==='en_attente','Vérifie ton identité (visage + pièce)','me'],[W>0,'Recharge ton portefeuille','wallet']];
+    if(it.some(i=>!i[0]))chk=`<div class="card warn"><h3>Complète ton profil</h3>${it.map(i=>`<button class="chk" data-a="tab" data-t="${i[2]}"><span>${i[0]?'✅':'⭕'}</span>${i[1]}</button>`).join('')}</div>`;
+    tiles=tile('🔔','Demandes','open',B.open)+tile('💼','Mes devis','quotes')+tile('👛','Portefeuille','wallet')+tile('🪪','Identité','me');
   }
-  const cl=P.role==='client';
-  tab=tab||(cl?'new':'open');
-  a.innerHTML=shell('<p class="mut">Chargement…</p>');
-  try{
-    const f=cl?(tab==='new'?newView:mineView):({open:openView,quotes:quotesView,profile:profileView}[tab]);
-    a.querySelector('main').innerHTML=await f();
-  }catch(e){a.querySelector('main').innerHTML='<p class="err">'+esc(e.message)+'</p>'}
-  badges().catch(()=>{});
+  const rt=RT[S.uid],k=P.kyc_status;
+  const badge=art?(k==='valide'?'<span class="tag">✔ Vérifié</span>':k==='en_attente'?'<span class="tag w">Vérification en cours</span>':'<span class="tag w">Non vérifié</span>'):'<span class="tag">Client</span>';
+  const bal=art?`<div class="pill"><button class="eye" data-a="eye" aria-label="Afficher ou masquer le solde">${SHOWBAL?'🙈':'👁'}</button><b>${SHOWBAL?fcfa(W):'Solde masqué'}</b><span>🔒</span></div><button class="sw ${P.online?'on':''}" data-a="online">${P.online?'🟢 En ligne':'⚪ Hors ligne'}</button>`:'';
+  const loc=art&&P.zone?`<div class="loc">📍 ${esc(P.zone)}, Dakar · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(P.zone+' Dakar')}" target="_blank" rel="noopener">Voir sur Google Maps ›</a></div>`:'';
+  return `<div class="pc"><div class="who"><div class="av lg">${avatar(P)}</div><div class="pi"><b>${esc(P.full_name)}</b><span>📞 ${esc(mask(P.phone))}${art&&rt?` <span class="stars">${star(rt.s/rt.n)}</span>`:''}</span>${badge}</div></div>${bal}${loc}</div>
+${chk}<div class="tiles">${tiles}</div>${carousel()}
+<div class="sec"><h3>Activité récente</h3><button class="lnk" data-a="tab" data-t="${art?'wallet':'mine'}">Voir tout ›</button></div><div class="card" style="margin-top:0;padding:4px 16px">${rec}</div>`;
 }
 async function newView(){
-  return `<form data-f="req" class="card"><label for="rt">Métier</label><select id="rt" name="trade">${TR.map(t=>`<option>${t}</option>`).join('')}</select>
+  return `<form data-f="req" class="card"><h3>Nouvelle demande</h3><label for="rt">Métier</label><select id="rt" name="trade">${TR.map(t=>`<option value="${t}">${EM[t]} ${t}</option>`).join('')}</select>
 <label for="rd">Description du besoin</label><textarea id="rd" name="description" required></textarea>
 <label for="rp">Photos (3 maximum)</label><input id="rp" name="photos" type="file" accept="image/*" multiple>
 <label for="ra">Adresse ou quartier</label><input id="ra" name="address" required>
@@ -176,80 +323,148 @@ const profileBlock=(p,id)=>`<p>${esc(p.bio||'Pas de présentation.')}</p><p clas
 const reviewForm=(q,w)=>`<form data-f="review" data-rid="${esc(q.id)}" data-aid="${esc(w.artisan_id)}"><p><b>Chantier terminé.</b> Donne ton avis sur ${esc((w.profiles||{}).full_name)}.</p>
 <label>Note<select name="rating"><option value="5">5 – Excellent</option><option value="4">4 – Très bien</option><option value="3">3 – Correct</option><option value="2">2 – Décevant</option><option value="1">1 – Mauvais</option></select></label>
 <label>Commentaire<textarea name="comment"></textarea></label><button class="btn">Publier mon avis</button></form>`;
-function quoteLine(x,q){
+function quoteLine(x,q,c){
   if(x.status==='refusé')return '';
   const p=x.profiles||{},ok=x.status==='accepté';
-  return `<div class="card" style="margin:8px 0"><b>${esc(p.full_name)}</b>${p.verified?' <span class="tag">Vérifié</span>':''}<br>${rate(RT,x.artisan_id)}
-<p>${fcfa(x.price)} · ${esc(jours(x.delay))}</p><p class="mut">${esc(x.message)}</p>
+  return `<div class="card" style="margin:8px 0"><div class="who"><div class="av sm">${avatar(p)}</div><div><b>${esc(p.full_name)}</b>${p.verified?' <span class="tag">✔ Vérifié</span>':''}<br>${avg(RT,x.artisan_id)}</div></div>
+<p><b>${fcfa(x.price)}</b> · ${esc(jours(x.delay))}</p><p class="mut">${esc(x.message)}</p>
 <details><summary>Voir le profil</summary>${profileBlock(p,x.artisan_id)}</details>
-${ok?`<p><b>Artisan choisi.</b> Appelle-le au ${esc(p.phone)}.</p><p class="mut">Paie l’artisan directement par Wave ou Orange Money à la fin du travail.</p>`
-:q.status==='ouverte'?`<button class="btn a s" data-a="choose" data-q="${esc(x.id)}" data-r="${esc(q.id)}">Choisir cet artisan</button>`:''}</div>`;
+${ok?(c?`<p><b>Artisan choisi.</b> Appelle ${esc(c.full_name)} au <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>.</p><p class="mut">Paie l’artisan directement par Wave ou Orange Money à la fin du travail.</p>`:'<p class="mut">Numéro en cours de déblocage…</p>')
+:q.status==='ouverte'?`<button class="btn a s" data-a="choose" data-q="${esc(x.id)}">Choisir cet artisan</button>`:''}</div>`;
 }
 async function mineView(){
-  const r=await api('/rest/v1/requests?select=*,reviews(id,rating),quotes(id,artisan_id,price,delay,message,status,profiles:artisan_id(full_name,phone,verified,bio,zone,portfolio))&client_id=eq.'+S.uid+'&order=created_at.desc');
-  if(!r.length)return '<p class="mut">Aucune demande pour le moment. Crée ta première demande dans l’onglet « Nouvelle demande ».</p>';
+  const r=await api('/rest/v1/requests?select=*,reviews(id,rating),quotes(id,artisan_id,price,delay,message,status,profiles:artisan_id(full_name,verified,bio,zone,portfolio,avatar_url))&client_id=eq.'+S.uid+'&order=created_at.desc');
+  if(!r.length)return '<div class="card"><b>Aucune demande pour le moment.</b><p class="mut">Touche « Demander » pour créer ta première demande.</p></div>';
   RT=await ratings([...new Set(r.flatMap(q=>(q.quotes||[]).map(x=>x.artisan_id)))]);
+  const ct={};
+  await Promise.all(r.filter(q=>q.status==='attribuée'||q.status==='terminée').map(async q=>{try{ct[q.id]=(await rpc('contact_of',{p_request:q.id}))[0]}catch(e){}}));
   return r.map(q=>{
     const qs=(q.quotes||[]).slice().sort((a,b)=>a.price-b.price);
     const win=qs.find(x=>x.status==='accepté'),rv=[].concat(q.reviews||[])[0];
     let end='';
     if(q.status==='attribuée')end=`<button class="btn s" data-a="done" data-r="${esc(q.id)}">Valider la fin du chantier</button>`;
-    if(q.status==='terminée'&&win)end=rv?`<p><b>Chantier terminé.</b> Ton avis : ${star(rv.rating)}</p>`:reviewForm(q,win);
-    return `<div class="card"><span class="tag">${esc(q.trade)}</span> <span class="mut">${esc(q.status)}</span><p>${esc(q.description)}</p>${thumbs(q.photos)}
-${qs.length?qs.map(x=>quoteLine(x,q)).join(''):'<p class="mut">En attente de devis…</p>'}${end}</div>`;
+    if(q.status==='terminée'&&win)end=rv?`<p><b>Chantier terminé.</b> Ton avis : <span class="stars">${star(rv.rating)}</span></p>`:reviewForm(q,win);
+    return `<div class="card">${tg(q.trade)} <span class="mut">${esc(q.status)}</span><p>${esc(q.description)}</p>${thumbs(q.photos)}${stepper(q,qs.length)}
+${qs.length?qs.map(x=>quoteLine(x,q,ct[q.id])).join(''):'<p class="mut">En attente de devis…</p>'}${end}</div>`;
   }).join('');
 }
 async function openView(){
+  if(!P.online)return '<div class="card"><b>Tu es hors ligne.</b><p class="mut">Passe en ligne depuis l’accueil pour voir les demandes.</p><button class="btn s" data-a="tab" data-t="home">Aller à l’accueil</button></div>';
   const [mine,r]=await Promise.all([
     api('/rest/v1/quotes?select=request_id&artisan_id=eq.'+S.uid),
-    api('/rest/v1/requests?select=*,profiles:client_id(full_name)&status=eq.ouverte&trade=eq.'+encodeURIComponent(P.trade||'')+'&order=created_at.desc')
+    api('/rest/v1/requests?select=*&status=eq.ouverte&trade=eq.'+encodeURIComponent(P.trade||'')+'&order=created_at.desc')
   ]);
   const done=new Set(mine.map(m=>m.request_id));
   const l=r.filter(q=>!done.has(q.id));
-  if(!l.length)return '<p class="mut">Aucune nouvelle demande en '+esc(P.trade)+' pour le moment.</p>';
-  return l.map(q=>`<div class="card"><span class="tag">${esc(q.trade)}</span><p>${esc(q.description)}</p>${thumbs(q.photos)}
+  const low=W<=0?'<div class="card warn"><b>Portefeuille vide.</b><p>Recharge-le pour pouvoir envoyer des devis.</p><button class="btn s" data-a="tab" data-t="wallet">Recharger</button></div>':'';
+  if(!l.length)return low+'<div class="card"><b>Aucune nouvelle demande en '+esc(P.trade)+'.</b><p class="mut">Tu seras prévenu ici dès qu’une demande arrive.</p></div>';
+  return low+l.map(q=>`<div class="card">${tg(q.trade)}<p>${esc(q.description)}</p>${thumbs(q.photos)}
 <p class="mut">${esc(q.address)}${q.desired_date?' · '+esc(q.desired_date):''}</p>
 <details><summary>Envoyer un devis</summary><form data-f="quote" data-rid="${esc(q.id)}">
 <label>Prix (FCFA)<input name="price" type="number" min="1" required></label>
 <label>Délai (en jours)<input name="delay" type="number" min="1"></label>
 <label>Message<textarea name="message"></textarea></label>
+<p class="mut">Commission de ${comm()} % du prix, prélevée sur ton portefeuille si le client te choisit.</p>
 <button class="btn">Envoyer le devis</button></form></details></div>`).join('');
 }
 async function quotesView(){
-  const r=await api('/rest/v1/quotes?select=*,requests(trade,description,address,status,photos,profiles:client_id(full_name,phone))&artisan_id=eq.'+S.uid+'&order=created_at.desc');
-  if(!r.length)return '<p class="mut">Tu n’as pas encore envoyé de devis. Réponds à une demande dans l’onglet « Demandes ».</p>';
+  const r=await api('/rest/v1/quotes?select=*,requests(trade,description,address,status,photos)&artisan_id=eq.'+S.uid+'&order=created_at.desc');
+  if(!r.length)return '<div class="card"><b>Aucun devis envoyé.</b><p class="mut">Réponds à une demande dans l’onglet « Demandes ».</p></div>';
+  const ct={};
+  await Promise.all(r.filter(x=>x.status==='accepté').map(async x=>{try{ct[x.request_id]=(await rpc('contact_of',{p_request:x.request_id}))[0]}catch(e){}}));
   return r.map(x=>{
-    const q=x.requests||{},c=q.profiles||{},ok=x.status==='accepté';
-    return `<div class="card"><span class="tag">${esc(q.trade)}</span> <span class="mut">${esc(q.status==='terminée'?'terminé':x.status)}</span><p>${esc(q.description)}</p>${thumbs(q.photos)}
-<p>${fcfa(x.price)} · ${esc(jours(x.delay))}</p>
-${ok?`<p><b>${q.status==='terminée'?'Chantier validé par le client.':'Tu as été choisi.'}</b> Client : ${esc(c.full_name)}, ${esc(c.phone)}.</p><p class="mut">Commission Mibévla à régler après le chantier : ${fcfa(Math.round(x.price*COM))} (${Math.round(COM*100)} %).</p>`:''}</div>`;
+    const q=x.requests||{},c=ct[x.request_id],ok=x.status==='accepté';
+    return `<div class="card">${tg(q.trade)} <span class="mut">${esc(q.status==='terminée'?'terminé':x.status)}</span><p>${esc(q.description)}</p>${thumbs(q.photos)}
+<p><b>${fcfa(x.price)}</b> · ${esc(jours(x.delay))}</p>
+${ok?(c?`<p><b>${q.status==='terminée'?'Chantier validé par le client.':'Tu as été choisi.'}</b> Client : ${esc(c.full_name)}, <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>.</p><p class="mut">Commission déjà prélevée sur ton portefeuille.</p>`:'<p class="mut">Numéro en cours de déblocage…</p>'):''}</div>`;
   }).join('');
 }
-async function profileView(){
+async function walletView(){
+  const [w,tp,tx]=await Promise.all([
+    api('/rest/v1/wallets?select=balance&artisan_id=eq.'+S.uid),
+    api('/rest/v1/topups?select=*&artisan_id=eq.'+S.uid+'&order=created_at.desc&limit=8'),
+    api('/rest/v1/wallet_tx?select=*&artisan_id=eq.'+S.uid+'&order=created_at.desc&limit=15')
+  ]);
+  W=(w[0]||{}).balance||0;
+  const min=Number(SET.min_topup||5000);
+  const num=v=>v?`<b>${esc(v)}</b>`:'<i>numéro bientôt disponible</i>';
+  return `<div class="wal"><span>Solde du portefeuille</span><b>${fcfa(W)}</b><small>Crédit de service : il sert à payer ta commission (${comm()} %) quand un client te choisit.</small></div>
+<form data-f="topup" class="card"><h3>Recharger</h3>
+<p class="mut">1. Envoie ton montant par Wave au ${num(SET.wave_number)} ou par Orange Money au ${num(SET.orange_number)}.<br>2. Saisis ici le montant et la référence de la transaction.<br>3. Ton solde est crédité après vérification.</p>
+<label for="to">Opérateur</label><select id="to" name="op"><option value="wave">Wave</option><option value="orange">Orange Money</option></select>
+<label for="ta">Montant (minimum ${fcfa(min)})</label><input id="ta" name="amount" type="number" min="${min}" required>
+<label for="tr">Référence de la transaction</label><input id="tr" name="ref" required>
+<button class="btn">Envoyer la demande de recharge</button></form>
+${tp.length?'<div class="card"><h3>Mes recharges</h3>'+tp.map(t=>`<div class="row"><span>${esc(t.operator)} · ${esc(t.reference)}</span><span>${fcfa(t.amount)} · ${esc(t.status)}</span></div>`).join('')+'</div>':''}
+${tx.length?'<div class="card"><h3>Mouvements</h3>'+tx.map(t=>`<div class="row"><span>${esc(t.kind)}${t.note?' · '+esc(t.note):''}</span><span class="${t.amount>0?'plus':'minus'}">${t.amount>0?'+':''}${fcfa(t.amount)}</span></div>`).join('')+'</div>':''}`;
+}
+async function meView(){
+  if(P.role!=='artisan')return `<div class="card"><div class="who"><div class="av">${avatar(P)}</div><div><b>${esc(P.full_name)}</b><br><span class="mut">${P.role==='admin'?'Administrateur':esc(P.phone||'')}</span></div></div></div><button class="btn g" data-a="out">Quitter</button>`;
   RT=await ratings([S.uid]);
-  const p=P;
-  return `<div class="card"><p>${p.verified?'<span class="tag">Vérifié</span>':'<span class="mut">Profil en cours de vérification par Mibévla.</span>'}</p><p>${rate(RT,S.uid)}</p></div>
+  const p=P,k=p.kyc_status;
+  return `<div class="card"><div class="who"><div class="av lg">${avatar(p)}</div><div>${avg(RT,S.uid)}</div></div>
+<label for="av">Photo de profil</label><input id="av" name="av" type="file" accept="image/*"></div>
+<div class="card"><h3>Vérification d’identité</h3>${k==='valide'?'<p class="plus">✔ Identité vérifiée.</p>':k==='en_attente'?'<p>⏳ Dossier en cours d’examen.</p>':`<p class="mut">${k==='refuse'?'Dossier refusé. Recommence avec des photos nettes. ':''}Scanne ton visage et ta pièce d’identité : les clients te feront plus confiance.</p><button class="btn" data-a="scan">Scanner mon visage et ma pièce</button>`}</div>
 <form data-f="profile" class="card"><label for="pb">Présentation</label><textarea id="pb" name="bio" placeholder="Ton expérience, tes spécialités…">${esc(p.bio||'')}</textarea>
 <label for="pz">Zone d’intervention</label><input id="pz" name="zone" value="${esc(p.zone||'')}">
 <label for="pph">Téléphone</label><input id="pph" name="phone" type="tel" value="${esc(p.phone||'')}">
 <button class="btn">Enregistrer</button></form>
-<div class="card"><b>Mes réalisations</b>${thumbs(p.portfolio)}<label for="pf">Ajouter des photos (6 au total)</label><input id="pf" name="pf" type="file" accept="image/*" multiple></div>`;
+<div class="card"><h3>Mes réalisations</h3>${thumbs(p.portfolio)}<label for="pf">Ajouter des photos (6 au total)</label><input id="pf" name="pf" type="file" accept="image/*" multiple></div>
+<button class="btn g" data-a="out">Quitter</button>`;
+}
+async function topView(){
+  const r=await api('/rest/v1/topups?select=*,profiles:artisan_id(full_name)&status=eq.en_attente&order=created_at.asc');
+  if(!r.length)return '<div class="card"><b>Aucune recharge en attente.</b></div>';
+  return r.map(t=>`<div class="card"><b>${esc((t.profiles||{}).full_name)}</b><p>${fcfa(t.amount)} · ${esc(t.operator)}<br><span class="mut">Réf. ${esc(t.reference)} · ${dt(t.created_at)}</span></p>
+<div class="two"><button class="btn s" data-a="tpdec" data-id="${esc(t.id)}" data-ok="1">Confirmer</button><button class="btn s g" data-a="tpdec" data-id="${esc(t.id)}" data-ok="0">Refuser</button></div></div>`).join('');
+}
+async function kycView(){
+  const q=await rpc('kyc_queue');
+  if(!q.length)return '<div class="card"><b>Aucun dossier en attente.</b></div>';
+  const sign=async p=>U+'/storage/v1'+(await api('/storage/v1/object/sign/kyc/'+p,{m:'POST',b:{expiresIn:300}})).signedURL;
+  const it=await Promise.all(q.map(async x=>({x,s:await sign(x.selfie_path),i:await sign(x.id_path)})));
+  return it.map(({x,s,i})=>`<div class="card"><b>${esc(x.full_name)}</b> <span class="mut">${esc(x.role)} · ${esc(x.phone)}</span>
+<div class="ph"><a href="${esc(s)}" target="_blank" rel="noopener"><img src="${esc(s)}" alt="Selfie"></a><a href="${esc(i)}" target="_blank" rel="noopener"><img src="${esc(i)}" alt="Pièce d’identité"></a></div>
+<p class="mut">Compare le visage du selfie avec la photo de la pièce, et vérifie que le nom correspond.</p>
+<div class="two"><button class="btn s" data-a="kycdec" data-u="${esc(x.id)}" data-ok="1">Valider</button><button class="btn s g" data-a="kycdec" data-u="${esc(x.id)}" data-ok="0">Refuser</button></div></div>`).join('');
+}
+const VIEWS={client:{home:homeView,new:newView,mine:mineView,me:meView},artisan:{home:homeView,open:openView,quotes:quotesView,wallet:walletView,me:meView},admin:{top:topView,kyc:kycView,me:meView}};
+const DEF={client:'home',artisan:'home',admin:'top'};
+async function render(){
+  clearInterval(carT);
+  const a=$('#app');
+  if(!S){a.innerHTML=authView();return}
+  if(!P){
+    try{P=(await rpc('my_profile'))[0]}catch(e){}
+    if(!P){setS(null);a.innerHTML=authView();msg('Profil introuvable. Reconnecte-toi.');return}
+  }
+  if(!SET.loaded){try{(await api('/rest/v1/settings?select=key,value')).forEach(x=>{SET[x.key]=x.value});SET.loaded=1}catch(e){}}
+  if(!PRL){try{PR=await api('/rest/v1/promos?select=*&order=position.asc');PRL=1}catch(e){}}
+  if(P.role==='artisan'){try{const w=await api('/rest/v1/wallets?select=balance&artisan_id=eq.'+S.uid);W=(w[0]||{}).balance||0}catch(e){}}
+  const V=VIEWS[P.role]||VIEWS.client;
+  if(!V[tab])tab=DEF[P.role]||'home';
+  a.innerHTML=shell('<p class="mut">Chargement…</p>');
+  try{a.querySelector('main').innerHTML=await V[tab]()}
+  catch(e){a.querySelector('main').innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+  if(tab==='home')startCar();
+  badges().catch(()=>{});
 }
 async function doAuth(f){
   const v=Object.fromEntries(new FormData(f));
   setS(null);P=null;
-  let d;
+  let d,art=false;
   if(mode==='signup'){
     d=await api('/auth/v1/signup',{m:'POST',b:{email:v.email,password:v.password}});
     if(!d.access_token)throw new Error('Inscription incomplète. Vérifie que « Confirm email » est désactivé dans Supabase.');
     setS({access_token:d.access_token,refresh_token:d.refresh_token,uid:d.user.id});
-    const art=v.role==='artisan';
+    art=v.role==='artisan';
     await api('/rest/v1/profiles',{m:'POST',h:{Prefer:'return=minimal'},b:{id:d.user.id,role:v.role,full_name:v.name,phone:v.phone,trade:art?v.trade:null,zone:art?v.zone:null}});
   }else{
     d=await api('/auth/v1/token?grant_type=password',{m:'POST',b:{email:v.email,password:v.password}});
     setS({access_token:d.access_token,refresh_token:d.refresh_token,uid:d.user.id});
   }
-  tab='';
+  tab=art?'me':'';B={};W=0;
+  if(art)msg('Bienvenue ! Scanne ton visage et ta pièce pour être vérifié.',1);
   render();
 }
 async function newReq(f){
@@ -261,17 +476,20 @@ async function newReq(f){
 }
 async function sendQuote(f){
   const v=Object.fromEntries(new FormData(f));
-  await api('/rest/v1/quotes',{m:'POST',h:{Prefer:'return=minimal'},b:{request_id:f.dataset.rid,artisan_id:S.uid,price:parseInt(v.price,10),delay:v.delay||null,message:v.message||null}});
+  await rpc('send_quote',{p_request:f.dataset.rid,p_price:parseInt(v.price,10),p_delay:v.delay||'',p_message:v.message||''});
   msg('Devis envoyé.',1);
   tab='quotes';render();
 }
-async function choose(q,r){
-  if(!confirm('Choisir cet artisan ?'))return;
-  const h={Prefer:'return=minimal'};
-  await api('/rest/v1/quotes?id=eq.'+encodeURIComponent(q),{m:'PATCH',h,b:{status:'accepté'}});
-  await api('/rest/v1/quotes?request_id=eq.'+encodeURIComponent(r)+'&id=neq.'+encodeURIComponent(q),{m:'PATCH',h,b:{status:'refusé'}});
-  await api('/rest/v1/requests?id=eq.'+encodeURIComponent(r),{m:'PATCH',h,b:{status:'attribuée'}});
-  msg('Artisan choisi.',1);
+async function sendTopup(f){
+  const v=Object.fromEntries(new FormData(f));
+  await rpc('request_topup',{p_amount:parseInt(v.amount,10),p_operator:v.op,p_reference:v.ref});
+  msg('Demande envoyée. Ton solde sera crédité après vérification.',1);
+  render();
+}
+async function choose(q){
+  if(!confirm('Choisir cet artisan ? Sa commission sera prélevée et vos numéros seront échangés.'))return;
+  await rpc('choose_quote',{p_quote:q});
+  msg('Artisan choisi. Vous pouvez maintenant vous appeler.',1);
   render();
 }
 async function finish(r){
@@ -284,23 +502,29 @@ async function sendReview(f){
   await api('/rest/v1/reviews',{m:'POST',h:{Prefer:'return=minimal'},b:{request_id:f.dataset.rid,client_id:S.uid,artisan_id:f.dataset.aid,rating:parseInt(v.rating,10),comment:v.comment||null}});
   msg('Merci pour ton avis.',1);render();
 }
+async function patchMe(b){
+  await api('/rest/v1/profiles?id=eq.'+S.uid,{m:'PATCH',h:{Prefer:'return=minimal'},b});
+  Object.assign(P,b);
+}
 async function saveProfile(f){
   const v=Object.fromEntries(new FormData(f));
-  await api('/rest/v1/profiles?id=eq.'+S.uid,{m:'PATCH',h:{Prefer:'return=minimal'},b:{bio:v.bio,zone:v.zone,phone:v.phone}});
-  P.bio=v.bio;P.zone=v.zone;P.phone=v.phone;
+  await patchMe({bio:v.bio,zone:v.zone,phone:v.phone});
   msg('Profil enregistré.',1);
 }
 async function addPortfolio(inp){
   const room=6-(P.portfolio||[]).length;
   if(room<=0){msg('6 photos maximum.');return}
-  const all=(P.portfolio||[]).concat(await upload(inp.files,room));
-  await api('/rest/v1/profiles?id=eq.'+S.uid,{m:'PATCH',h:{Prefer:'return=minimal'},b:{portfolio:all}});
-  P.portfolio=all;msg('Photos ajoutées.',1);render();
+  await patchMe({portfolio:(P.portfolio||[]).concat(await upload(inp.files,room))});
+  msg('Photos ajoutées.',1);render();
+}
+async function setAvatar(inp){
+  await patchMe({avatar_url:(await upload(inp.files,1))[0]});
+  msg('Photo de profil mise à jour.',1);render();
 }
 document.addEventListener('submit',async e=>{
   e.preventDefault();
   const f=e.target,b=f.querySelector('button');
-  const fn={auth:doAuth,req:newReq,quote:sendQuote,review:sendReview,profile:saveProfile}[f.dataset.f];
+  const fn={auth:doAuth,req:newReq,quote:sendQuote,review:sendReview,profile:saveProfile,topup:sendTopup}[f.dataset.f];
   if(!fn||(b&&b.disabled))return;
   if(b)b.disabled=true;
   try{await fn(f)}catch(err){msg(err.message)}
@@ -309,16 +533,25 @@ document.addEventListener('submit',async e=>{
 document.addEventListener('click',async e=>{
   const el=e.target.closest('[data-a]');
   if(!el)return;
-  const a=el.dataset.a;
-  if(a==='mode'){mode=mode==='login'?'signup':'login';render()}
-  else if(a==='out'){setS(null);P=null;tab='';mode='login';render()}
-  else if(a==='tab'){tab=el.dataset.t;render()}
-  else if(a==='done'){try{await finish(el.dataset.r)}catch(err){msg(err.message)}}
-  else if(a==='choose'){try{await choose(el.dataset.q,el.dataset.r)}catch(err){msg(err.message)}}
+  const a=el.dataset.a,d=el.dataset;
+  try{
+    if(a==='mode'){mode=mode==='login'?'signup':'login';render()}
+    else if(a==='out'){setS(null);P=null;tab='';mode='login';B={};render()}
+    else if(a==='tab'){tab=d.t;render()}
+    else if(a==='bell'){tab=Object.keys(B).find(k=>B[k])||'home';render()}
+    else if(a==='eye'){SHOWBAL=!SHOWBAL;try{localStorage.setItem('mbv',SHOWBAL?'1':'0')}catch(x){}render()}
+    else if(a==='online'){await patchMe({online:!P.online});render()}
+    else if(a==='done')await finish(d.r);
+    else if(a==='choose')await choose(d.q);
+    else if(a==='scan')await scanKyc();
+    else if(a==='tpdec'){await rpc('confirm_topup',{p_id:d.id,p_ok:d.ok==='1'});msg(d.ok==='1'?'Recharge confirmée.':'Recharge refusée.',1);render()}
+    else if(a==='kycdec'){await rpc('review_kyc',{p_user:d.u,p_ok:d.ok==='1'});msg(d.ok==='1'?'Profil validé.':'Profil refusé.',1);render()}
+  }catch(err){msg(err.message)}
 });
 document.addEventListener('change',async e=>{
-  if(e.target.name==='pf'){try{await addPortfolio(e.target)}catch(err){msg(err.message)}e.target.value='';return}
-  if(e.target.name==='role'){const x=$('#art');if(x)x.style.display=e.target.value==='artisan'?'block':'none'}
+  const n=e.target.name;
+  if(n==='pf'||n==='av'){try{await(n==='pf'?addPortfolio:setAvatar)(e.target)}catch(err){msg(err.message)}e.target.value='';return}
+  if(n==='role'){const x=$('#art');if(x)x.style.display=e.target.value==='artisan'?'block':'none'}
 });
 render();
 setInterval(()=>{badges().catch(()=>{})},45000);
