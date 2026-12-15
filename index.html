@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B6E4F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Mibévla</title>
+<style>
+:root{--g:#0B6E4F;--a:#F2A541;--t:#1F2A24;--m:#5B6660;--bg:#FFF8F0;--b:#E6DFD2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:520px;margin:0 auto;padding:16px 16px 80px}
+h1{font-size:28px;margin:24px 0 4px}
+.mut{color:var(--m);font-size:14px}
+.err{color:#B3261E}
+label{display:block;font-size:13px;font-weight:600;color:var(--m);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--b);border-radius:12px;font:inherit;background:#fff;color:var(--t)}
+textarea{min-height:90px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.btn{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--g);color:#fff;font:inherit;font-weight:600;margin-top:16px;cursor:pointer}
+.btn.a{background:var(--a);color:var(--t)}
+.btn.s{width:auto;padding:0 16px;margin-top:8px}
+.lnk{background:none;border:0;color:var(--g);font:inherit;font-weight:600;min-height:44px;cursor:pointer;padding:0 4px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header span{font-size:14px;color:var(--m)}
+nav{display:flex;gap:8px;margin:12px 0}
+nav button{flex:1;min-height:44px;border-radius:22px;border:1px solid var(--b);background:#fff;font:inherit;font-weight:600;color:var(--t);cursor:pointer}
+nav .on{background:var(--g);color:#fff;border-color:var(--g)}
+.card{background:#fff;border:1px solid var(--b);border-radius:16px;padding:16px;margin:12px 0}
+.card p{margin:8px 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--g);background:#E3F1EA;border-radius:8px;padding:2px 8px}
+details summary{cursor:pointer;color:var(--g);font-weight:600;min-height:44px;display:flex;align-items:center}
+#msg{position:fixed;left:16px;right:16px;bottom:16px;max-width:488px;margin:0 auto;background:#B3261E;color:#fff;padding:12px 16px;border-radius:12px;display:none}
+#msg.ok{background:var(--g)}
+#msg.show{display:block}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="msg" role="status"></div>
+<script>
+const U='https://legfsrctsgwmohklfvno.supabase.co';
+const K='sb_publishable_wGf9yVCh_tYMQh1OK4n4KA_D6_ZZDFz';
+const COM=0.1;
+const TR=['Peinture','Plomberie','Électricité'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fcfa=n=>Number(n).toLocaleString('fr-FR')+' FCFA';
+let S=null,P=null,mode='login',tab='';
+try{S=JSON.parse(localStorage.getItem('mb'))}catch(e){}
+function setS(s){S=s;try{s?localStorage.setItem('mb',JSON.stringify(s)):localStorage.removeItem('mb')}catch(e){}}
+function msg(t,ok){const m=$('#msg');m.textContent=t;m.className=ok?'ok show':'show';clearTimeout(msg.t);msg.t=setTimeout(()=>{m.className=''},4000)}
+async function refresh(){
+  try{
+    const r=await fetch(U+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:S.refresh_token})});
+    if(!r.ok)return false;
+    const d=await r.json();
+    setS({access_token:d.access_token,refresh_token:d.refresh_token,uid:S.uid});
+    return true;
+  }catch(e){return false}
+}
+async function api(path,o){
+  o=o||{};
+  const h=Object.assign({apikey:K,'Content-Type':'application/json'},o.h||{});
+  if(S)h.Authorization='Bearer '+S.access_token;
+  const r=await fetch(U+path,{method:o.m||'GET',headers:h,body:o.b?JSON.stringify(o.b):undefined});
+  if(r.status===401&&S&&S.refresh_token&&!o.retry){
+    if(await refresh())return api(path,Object.assign({},o,{retry:1}));
+  }
+  const t=await r.text();
+  let d=null;
+  try{d=t?JSON.parse(t):null}catch(e){}
+  if(!r.ok){
+    const raw=(d&&(d.msg||d.message||d.error_description))||('Erreur '+r.status);
+    throw new Error(/already registered/i.test(raw)?'Cet e-mail est déjà inscrit.':/invalid login/i.test(raw)?'E-mail ou mot de passe incorrect.':raw);
+  }
+  return d;
+}
+function authView(){
+  const su=mode==='signup';
+  return `<h1>Mibévla</h1><p class="mut">Trouve un artisan de confiance à Dakar.</p>
+<form data-f="auth" class="card">
+${su?`<label for="role">Je suis</label><select id="role" name="role"><option value="client">Un client</option><option value="artisan">Un artisan</option></select>
+<label for="name">Nom complet</label><input id="name" name="name" required>
+<label for="phone">Téléphone (Wave ou Orange Money)</label><input id="phone" name="phone" type="tel" required>
+<div id="art" style="display:none"><label for="trade">Métier</label><select id="trade" name="trade">${TR.map(t=>`<option>${t}</option>`).join('')}</select>
+<label for="zone">Zone d’intervention</label><input id="zone" name="zone" placeholder="Ex : Mermoz, Sacré-Cœur"></div>`:''}
+<label for="email">E-mail</label><input id="email" name="email" type="email" required>
+<label for="pw">Mot de passe (6 caractères minimum)</label><input id="pw" name="password" type="password" minlength="6" required>
+<button class="btn">${su?'Créer mon compte':'Se connecter'}</button></form>
+<button class="lnk" data-a="mode">${su?'J’ai déjà un compte':'Créer un compte'}</button>`;
+}
+function shell(inner){
+  const cl=P.role==='client';
+  const T=cl?[['new','Nouvelle demande'],['mine','Mes demandes']]:[['open','Demandes'],['quotes','Mes devis']];
+  return `<header><b>Mibévla</b><span>${esc(P.full_name)}</span><button class="lnk" data-a="out">Quitter</button></header>
+<nav>${T.map(t=>`<button data-a="tab" data-t="${t[0]}" class="${tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</nav><main>${inner}</main>`;
+}
+async function render(){
+  const a=$('#app');
+  if(!S){a.innerHTML=authView();return}
+  if(!P){
+    try{P=(await api('/rest/v1/profiles?select=*&id=eq.'+S.uid))[0]}catch(e){}
+    if(!P){setS(null);a.innerHTML=authView();msg('Profil introuvable. Reconnecte-toi.');return}
+  }
+  const cl=P.role==='client';
+  tab=tab||(cl?'new':'open');
+  a.innerHTML=shell('<p class="mut">Chargement…</p>');
+  try{
+    const f=cl?(tab==='new'?newView:mineView):(tab==='open'?openView:quotesView);
+    a.querySelector('main').innerHTML=await f();
+  }catch(e){a.querySelector('main').innerHTML='<p class="err">'+esc(e.message)+'</p>'}
+}
+async function newView(){
+  return `<form data-f="req" class="card"><label for="rt">Métier</label><select id="rt" name="trade">${TR.map(t=>`<option>${t}</option>`).join('')}</select>
+<label for="rd">Description du besoin</label><textarea id="rd" name="description" required></textarea>
+<label for="ra">Adresse ou quartier</label><input id="ra" name="address" required>
+<label for="rw">Date souhaitée</label><input id="rw" name="date" placeholder="Ex : cette semaine">
+<button class="btn">Envoyer la demande</button></form>`;
+}
+function quoteLine(x,q){
+  if(x.status==='refusé')return '';
+  const p=x.profiles||{},ok=x.status==='accepté';
+  return `<div class="card" style="margin:8px 0"><b>${esc(p.full_name)}</b>${p.verified?' <span class="tag">Vérifié</span>':''}
+<p>${fcfa(x.price)} · ${esc(x.delay||'délai à convenir')}</p><p class="mut">${esc(x.message)}</p>
+${ok?`<p><b>Artisan choisi.</b> Appelle-le au ${esc(p.phone)}.</p><p class="mut">Paie l’artisan directement par Wave ou Orange Money à la fin du travail.</p>`
+:q.status==='ouverte'?`<button class="btn a s" data-a="choose" data-q="${esc(x.id)}" data-r="${esc(q.id)}">Choisir cet artisan</button>`:''}</div>`;
+}
+async function mineView(){
+  const r=await api('/rest/v1/requests?select=*,quotes(id,price,delay,message,status,profiles:artisan_id(full_name,phone,verified))&client_id=eq.'+S.uid+'&order=created_at.desc');
+  if(!r.length)return '<p class="mut">Aucune demande pour le moment. Crée ta première demande dans l’onglet « Nouvelle demande ».</p>';
+  return r.map(q=>{
+    const qs=(q.quotes||[]).slice().sort((a,b)=>a.price-b.price);
+    return `<div class="card"><span class="tag">${esc(q.trade)}</span> <span class="mut">${esc(q.status)}</span><p>${esc(q.description)}</p>
+${qs.length?qs.map(x=>quoteLine(x,q)).join(''):'<p class="mut">En attente de devis…</p>'}</div>`;
+  }).join('');
+}
+async function openView(){
+  const [mine,r]=await Promise.all([
+    api('/rest/v1/quotes?select=request_id&artisan_id=eq.'+S.uid),
+    api('/rest/v1/requests?select=*,profiles:client_id(full_name)&status=eq.ouverte&trade=eq.'+encodeURIComponent(P.trade||'')+'&order=created_at.desc')
+  ]);
+  const done=new Set(mine.map(m=>m.request_id));
+  const l=r.filter(q=>!done.has(q.id));
+  if(!l.length)return '<p class="mut">Aucune nouvelle demande en '+esc(P.trade)+' pour le moment.</p>';
+  return l.map(q=>`<div class="card"><span class="tag">${esc(q.trade)}</span><p>${esc(q.description)}</p>
+<p class="mut">${esc(q.address)}${q.desired_date?' · '+esc(q.desired_date):''}</p>
+<details><summary>Envoyer un devis</summary><form data-f="quote" data-rid="${esc(q.id)}">
+<label>Prix (FCFA)<input name="price" type="number" min="1" required></label>
+<label>Délai<input name="delay" placeholder="Ex : 2 jours"></label>
+<label>Message<textarea name="message"></textarea></label>
+<button class="btn">Envoyer le devis</button></form></details></div>`).join('');
+}
+async function quotesView(){
+  const r=await api('/rest/v1/quotes?select=*,requests(trade,description,address,profiles:client_id(full_name,phone))&artisan_id=eq.'+S.uid+'&order=created_at.desc');
+  if(!r.length)return '<p class="mut">Tu n’as pas encore envoyé de devis. Réponds à une demande dans l’onglet « Demandes ».</p>';
+  return r.map(x=>{
+    const q=x.requests||{},c=q.profiles||{},ok=x.status==='accepté';
+    return `<div class="card"><span class="tag">${esc(q.trade)}</span> <span class="mut">${esc(x.status)}</span><p>${esc(q.description)}</p>
+<p>${fcfa(x.price)} · ${esc(x.delay||'délai à convenir')}</p>
+${ok?`<p><b>Tu as été choisi.</b> Client : ${esc(c.full_name)}, ${esc(c.phone)}.</p><p class="mut">Commission Mibévla à régler après le chantier : ${fcfa(Math.round(x.price*COM))} (${Math.round(COM*100)} %).</p>`:''}</div>`;
+  }).join('');
+}
+async function doAuth(f){
+  const v=Object.fromEntries(new FormData(f));
+  setS(null);P=null;
+  let d;
+  if(mode==='signup'){
+    d=await api('/auth/v1/signup',{m:'POST',b:{email:v.email,password:v.password}});
+    if(!d.access_token)throw new Error('Inscription incomplète. Vérifie que « Confirm email » est désactivé dans Supabase.');
+    setS({access_token:d.access_token,refresh_token:d.refresh_token,uid:d.user.id});
+    const art=v.role==='artisan';
+    await api('/rest/v1/profiles',{m:'POST',h:{Prefer:'return=minimal'},b:{id:d.user.id,role:v.role,full_name:v.name,phone:v.phone,trade:art?v.trade:null,zone:art?v.zone:null}});
+  }else{
+    d=await api('/auth/v1/token?grant_type=password',{m:'POST',b:{email:v.email,password:v.password}});
+    setS({access_token:d.access_token,refresh_token:d.refresh_token,uid:d.user.id});
+  }
+  tab='';
+  render();
+}
+async function newReq(f){
+  const v=Object.fromEntries(new FormData(f));
+  await api('/rest/v1/requests',{m:'POST',h:{Prefer:'return=minimal'},b:{client_id:S.uid,trade:v.trade,description:v.description,address:v.address,desired_date:v.date||null}});
+  msg('Demande envoyée. Les artisans vont répondre.',1);
+  tab='mine';render();
+}
+async function sendQuote(f){
+  const v=Object.fromEntries(new FormData(f));
+  await api('/rest/v1/quotes',{m:'POST',h:{Prefer:'return=minimal'},b:{request_id:f.dataset.rid,artisan_id:S.uid,price:parseInt(v.price,10),delay:v.delay||null,message:v.message||null}});
+  msg('Devis envoyé.',1);
+  tab='quotes';render();
+}
+async function choose(q,r){
+  if(!confirm('Choisir cet artisan ?'))return;
+  const h={Prefer:'return=minimal'};
+  await api('/rest/v1/quotes?id=eq.'+encodeURIComponent(q),{m:'PATCH',h,b:{status:'accepté'}});
+  await api('/rest/v1/quotes?request_id=eq.'+encodeURIComponent(r)+'&id=neq.'+encodeURIComponent(q),{m:'PATCH',h,b:{status:'refusé'}});
+  await api('/rest/v1/requests?id=eq.'+encodeURIComponent(r),{m:'PATCH',h,b:{status:'attribuée'}});
+  msg('Artisan choisi.',1);
+  render();
+}
+document.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target,b=f.querySelector('button');
+  const fn={auth:doAuth,req:newReq,quote:sendQuote}[f.dataset.f];
+  if(!fn||(b&&b.disabled))return;
+  if(b)b.disabled=true;
+  try{await fn(f)}catch(err){msg(err.message)}
+  if(b)b.disabled=false;
+});
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('[data-a]');
+  if(!el)return;
+  const a=el.dataset.a;
+  if(a==='mode'){mode=mode==='login'?'signup':'login';render()}
+  else if(a==='out'){setS(null);P=null;tab='';mode='login';render()}
+  else if(a==='tab'){tab=el.dataset.t;render()}
+  else if(a==='choose'){try{await choose(el.dataset.q,el.dataset.r)}catch(err){msg(err.message)}}
+});
+document.addEventListener('change',e=>{
+  if(e.target.name==='role'){const x=$('#art');if(x)x.style.display=e.target.value==='artisan'?'block':'none'}
+});
+render();
+</script>
+</body>
+</html>
