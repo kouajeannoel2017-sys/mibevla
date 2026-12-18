@@ -161,9 +161,38 @@ a.chk{justify-content:flex-start;font-weight:400}
 .stp span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);color:var(--btnt);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
 .stp p{margin:2px 0;font-size:14px;color:var(--m)}
 input[type=search]{-webkit-appearance:none;appearance:none}
+.tick{overflow:hidden;margin:8px -16px}
+.trk{display:flex;width:max-content;animation:scr 80s linear infinite}
+.tick:hover .trk,.tick:active .trk{animation-play-state:paused}
+@keyframes scr{to{transform:translateX(-50%)}}
+.cc{flex:none;margin-right:8px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--s1);color:var(--t);font:inherit;font-size:14px;cursor:pointer}
+.cc.on{background:var(--c);border-color:var(--c);color:var(--btnt)}
+.gpc{display:block;width:100%;text-align:left;color:var(--t);font:inherit;cursor:pointer}
+.gpc b.rt{font-size:17px;display:block;margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){.trk{animation:none}.tick{overflow-x:auto}}
+html[data-theme=light] .i3{filter:drop-shadow(0 1px 2px rgba(10,27,65,.3))}
+.i3{display:block;flex:none}
+.em{font-style:normal}
+.tile{min-height:104px}
+.tile i{display:block;line-height:0}
+.tile .i3{width:54px;height:54px;margin:-4px auto 2px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.3))}
+html[data-theme=light] .tile .i3{filter:drop-shadow(0 3px 4px rgba(10,27,65,.3))}
+.tile .em{font-size:30px;line-height:1.3}
+.bar i{line-height:0}
+.bar i .i3{width:30px;height:30px;filter:saturate(.5) brightness(.9);transition:filter .2s}
+.bar .on i .i3{filter:none}
+.ic .i3{width:28px;height:28px;margin:auto}
+.ci .i3{width:30px;height:30px}
+.li .ph0 .i3{width:60px;height:60px}
+.tag .i3{display:inline-block;width:15px;height:15px;vertical-align:-3px}
+.tag .em{font-size:12px}
+.r2 .tag{white-space:nowrap}
+.app .open .mut{display:block;font-size:13px;line-height:1.3}
+.app .open .nv{font-size:9px;padding:2px 6px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8BDBFF"/><stop offset="1" stop-color="#1F6FEA"/></linearGradient><linearGradient id="gN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B6F9A"/><stop offset="1" stop-color="#1B2848"/></linearGradient><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE699"/><stop offset="1" stop-color="#F59E0B"/></linearGradient><linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA597"/><stop offset="1" stop-color="#E5483A"/></linearGradient><linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86F2C6"/><stop offset="1" stop-color="#12A66F"/></linearGradient><linearGradient id="gW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B9CBE4"/></linearGradient><linearGradient id="gP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB3DA"/><stop offset="1" stop-color="#D63F8C"/></linearGradient><linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1F5FB"/><stop offset="1" stop-color="#98AAC4"/></linearGradient></defs></svg>
 <div id="app"></div>
 <div id="msg" role="status"></div>
 <script>
@@ -176,7 +205,7 @@ setCats(DEFC.map(c=>({name:c[0],emoji:c[1],hint:c[2]})));
 const getTheme=()=>{try{return localStorage.getItem('mbt')||'dark'}catch(e){return 'dark'}};
 function applyTheme(){const m=getTheme(),eff=m==='auto'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'):m;document.documentElement.setAttribute('data-theme',eff);const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=eff==='light'?'#F3F7FC':'#07111F'}
 const MODCAT={'DEAL-High':'deal','GP & colis':'gp','Immobilier':'immo'};
-const MODS=[{id:'req',ico:'🛠️',name:'Artisans & Services',sub:'Peinture, plomberie, électricité…',tab:'new'},{id:'deal',ico:'🛍️',name:'DEAL-High',sub:'Téléphones, ordinateurs, véhicules…',tab:'deal',isNew:1},{id:'gp',ico:'📦',name:'GP & Colis',sub:'Envoie un colis à l’étranger',tab:'gp',soon:1},{id:'immo',ico:'🏡',name:'Immobilier',sub:'Maisons, appartements, terrains',tab:'immo',soon:1},{id:'pay',ico:'💳',name:'Paiement',sub:'Payer en ligne',tab:'',soon:1}];
+const MODS=[{id:'req',ico:'pipe',name:'Artisans & Services',sub:'Peinture, plomberie, électricité…',tab:'new'},{id:'deal',ico:'bag',name:'DEAL-High',sub:'Téléphones, ordinateurs, véhicules…',tab:'deal',isNew:1},{id:'gp',ico:'box',name:'GP & Colis',sub:'Envoie un colis à l’étranger',tab:'gp',isNew:1},{id:'immo',ico:'house',name:'Immobilier',sub:'Maisons, appartements, terrains',tab:'immo',isNew:1},{id:'pay',ico:'card',name:'Paiement',sub:'Payer en ligne',tab:'',soon:1}];
 const DEAL_CATS=['Téléphones','Ordinateurs','Véhicules','Autres'];
 const REQC=()=>TR.filter(t=>!MODCAT[t]);
 const rk=()=>P.role==='artisan'&&MODCAT[P.trade]?'lister':P.role;
@@ -186,6 +215,11 @@ const setPins=a=>{try{localStorage.setItem('mbp',JSON.stringify(a))}catch(e){}};
 let OL='',DQ={q:'',cat:''};
 const waLink=t=>'https://wa.me/'+(SET.support_whatsapp||'221772016648').replace(/\D/g,'')+'?text='+encodeURIComponent(t);
 const LOGO='<svg viewBox="0 0 500 305" aria-hidden="true"><defs><linearGradient id="lgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55A8FB"/><stop offset=".55" stop-color="#3A7CE2"/><stop offset="1" stop-color="#2B60D2"/></linearGradient></defs><path d="M361 212 361 236 366 255 376 271 390 283 412 291 466 291 473 286 475 277 473 276 464 256 455 243 442 228 416 207 401 201 383 201 376 203Z M23 78 22 163 24 163 26 154 33 142 50 127 65 121 89 121 101 125 117 135 136 153 144 158 210 215 215 217 222 216 236 207 359 115 375 106 386 102 397 100 416 100 438 106 456 117 469 132 472 139 475 139 475 92 473 74 469 62 461 49 450 38 432 28 418 24 387 24 361 34 283 96 277 104 264 114 264 116 267 117 268 121 272 121 275 124 274 133 279 133 279 138 274 138 270 134 262 132 256 126 245 120 143 39 128 30 110 24 80 24 65 28 51 35 43 41 32 54 26 66Z" fill="url(#lgb)"/><path d="M96 124 80 121 58 124 44 132 34 142 27 154 23 170 23 280 24 283 30 288 78 289 96 285 112 276 124 263 130 252 135 231 135 152 117 136Z M472 163 465 147 460 140 451 131 440 124 417 118 398 120 379 128 367 136 252 225 242 231 234 233 234 235 259 259 272 264 285 263 301 254 366 207 383 200 401 200 416 206 442 227 456 243 465 256 472 271 474 271 474 174Z" style="fill:var(--ln)"/></svg>';
+const ICONS={"home": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"13\" y=\"29\" width=\"38\" height=\"28\" rx=\"5\" fill=\"url(#gW)\" stroke=\"#8FA6C6\" stroke-opacity=\".55\" stroke-width=\"1.6\"/><path d=\"M6 31 32 9l26 22\" fill=\"none\" stroke=\"url(#gB)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"26\" y=\"39\" width=\"12\" height=\"18\" rx=\"4\" fill=\"url(#gA)\"/><rect x=\"17\" y=\"35\" width=\"7\" height=\"7\" rx=\"2\" fill=\"#8FD3FF\"/><path d=\"M13 25 27 14\" stroke=\"#fff\" stroke-opacity=\".55\" stroke-width=\"3\" stroke-linecap=\"round\"/>", "plus": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"9\" y=\"7\" width=\"46\" height=\"46\" rx=\"14\" fill=\"url(#gB)\"/><path d=\"M32 20v20M22 30h20\" stroke=\"#fff\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><path d=\"M15 19a11 11 0 0 1 9-9\" stroke=\"#fff\" stroke-opacity=\".55\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>", "list": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"12\" y=\"10\" width=\"40\" height=\"47\" rx=\"8\" fill=\"url(#gW)\" stroke=\"#8FA6C6\" stroke-opacity=\".55\" stroke-width=\"1.6\"/><rect x=\"21\" y=\"5\" width=\"22\" height=\"11\" rx=\"5\" fill=\"url(#gB)\"/><circle cx=\"21\" cy=\"28\" r=\"3\" fill=\"url(#gA)\"/><circle cx=\"21\" cy=\"38\" r=\"3\" fill=\"url(#gG)\"/><circle cx=\"21\" cy=\"48\" r=\"3\" fill=\"url(#gP)\"/><path d=\"M29 28h14M29 38h14M29 48h9\" stroke=\"#8CA3C4\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>", "user": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M9 57c0-13 9-20 23-20s23 7 23 20z\" fill=\"url(#gB)\"/><circle cx=\"32\" cy=\"22\" r=\"12\" fill=\"url(#gW)\" stroke=\"#8FA6C6\" stroke-opacity=\".55\" stroke-width=\"1.6\"/><path d=\"M24 17a9 9 0 0 1 8-5\" stroke=\"#fff\" stroke-opacity=\".7\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>", "bell": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M32 9c-10 0-16 7-16 17v8l-5 9h42l-5-9v-8C48 16 42 9 32 9z\" fill=\"url(#gA)\"/><circle cx=\"32\" cy=\"53\" r=\"5.5\" fill=\"url(#gR)\"/><circle cx=\"32\" cy=\"8\" r=\"3.5\" fill=\"#F59E0B\"/><path d=\"M22 22c2-5 6-8 11-9\" stroke=\"#fff\" stroke-opacity=\".65\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>", "gear": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><circle cx=\"32\" cy=\"31\" r=\"20.5\" fill=\"none\" stroke=\"url(#gS)\" stroke-width=\"8\" stroke-dasharray=\"8 8.1\"/><circle cx=\"32\" cy=\"31\" r=\"16\" fill=\"url(#gS)\"/><circle cx=\"32\" cy=\"31\" r=\"7\" fill=\"url(#gN)\"/><path d=\"M21 24a13 13 0 0 1 9-7\" stroke=\"#fff\" stroke-opacity=\".8\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>", "wallet": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"7\" y=\"13\" width=\"50\" height=\"40\" rx=\"10\" fill=\"url(#gB)\"/><path d=\"M12 13h30l-4-6H21z\" fill=\"url(#gN)\"/><rect x=\"36\" y=\"28\" width=\"23\" height=\"15\" rx=\"7\" fill=\"url(#gA)\"/><circle cx=\"46\" cy=\"35.5\" r=\"3\" fill=\"#fff\"/><path d=\"M14 22a8 8 0 0 1 8-6\" stroke=\"#fff\" stroke-opacity=\".55\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>", "briefcase": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"22\" y=\"8\" width=\"20\" height=\"14\" rx=\"5\" fill=\"none\" stroke=\"url(#gN)\" stroke-width=\"4.5\"/><rect x=\"7\" y=\"17\" width=\"50\" height=\"38\" rx=\"10\" fill=\"url(#gA)\"/><path d=\"M7 33h50\" stroke=\"#D98200\" stroke-opacity=\".55\" stroke-width=\"3\"/><rect x=\"27\" y=\"28\" width=\"10\" height=\"10\" rx=\"3\" fill=\"url(#gW)\"/><path d=\"M14 25a7 7 0 0 1 7-4\" stroke=\"#fff\" stroke-opacity=\".6\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>", "paint": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"8\" y=\"8\" width=\"42\" height=\"18\" rx=\"8\" fill=\"url(#gR)\"/><path d=\"M14 14h26\" stroke=\"#fff\" stroke-opacity=\".55\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M50 17h4a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H32v8\" fill=\"none\" stroke=\"url(#gN)\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"27\" y=\"39\" width=\"10\" height=\"19\" rx=\"5\" fill=\"url(#gB)\"/>", "pipe": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M11 18h22a13 13 0 0 1 13 13v8\" fill=\"none\" stroke=\"url(#gS)\" stroke-width=\"13\" stroke-linejoin=\"round\"/><rect x=\"6\" y=\"9\" width=\"10\" height=\"18\" rx=\"4\" fill=\"url(#gN)\"/><rect x=\"38\" y=\"37\" width=\"16\" height=\"9\" rx=\"3.5\" fill=\"url(#gN)\"/><path d=\"M46 59c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11z\" fill=\"url(#gB)\"/><path d=\"M14 13h18\" stroke=\"#fff\" stroke-opacity=\".7\" stroke-width=\"3\" stroke-linecap=\"round\"/>", "bolt": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><circle cx=\"32\" cy=\"31\" r=\"25\" fill=\"url(#gN)\"/><path d=\"M37 8 19 35h11l-3 21 19-30H34z\" fill=\"url(#gA)\" stroke=\"#FFF1B0\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/>", "sparkle": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M26 7c2 13 7 19 20 21-13 2-18 8-20 21-2-13-7-19-20-21 13-2 18-8 20-21z\" fill=\"url(#gA)\"/><path d=\"M48 36c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z\" fill=\"url(#gB)\"/><circle cx=\"51\" cy=\"14\" r=\"5\" fill=\"url(#gP)\"/>", "bag": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M21 24c0-8 5-14 11-14s11 6 11 14\" fill=\"none\" stroke=\"url(#gN)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><path d=\"M9 23h46l-3 31a5 5 0 0 1-5 4H17a5 5 0 0 1-5-4z\" fill=\"url(#gP)\"/><path d=\"M24 39c3 6 13 6 16 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M14 30l-1.5 14\" stroke=\"#fff\" stroke-opacity=\".45\" stroke-width=\"3\" stroke-linecap=\"round\"/>", "box": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M32 9 55 20v25L32 56 9 45V20z\" fill=\"url(#gA)\"/><path d=\"M32 9 55 20 32 31 9 20z\" fill=\"#FFE9A8\"/><path d=\"M55 20 32 31v25l23-11z\" fill=\"#E08A00\"/><path d=\"M21 14.5 44 25.5\" stroke=\"#fff\" stroke-opacity=\".75\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"49\" cy=\"15\" r=\"10\" fill=\"url(#gB)\"/><path d=\"M43.5 16.5 55 10.5 51.5 21.5 48.5 17.5z\" fill=\"#fff\"/>", "house": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"8\" y=\"30\" width=\"36\" height=\"27\" rx=\"5\" fill=\"url(#gW)\" stroke=\"#8FA6C6\" stroke-opacity=\".55\" stroke-width=\"1.6\"/><path d=\"M8 32 26 13l18 19\" fill=\"none\" stroke=\"url(#gR)\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"21\" y=\"40\" width=\"11\" height=\"17\" rx=\"4\" fill=\"url(#gB)\"/><rect x=\"11\" y=\"36\" width=\"7\" height=\"7\" rx=\"2\" fill=\"#8FD3FF\"/><circle cx=\"51\" cy=\"38\" r=\"10\" fill=\"url(#gG)\"/><rect x=\"49\" y=\"45\" width=\"4\" height=\"12\" rx=\"2\" fill=\"#9A6A33\"/>", "apps": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"7\" y=\"6\" width=\"24\" height=\"24\" rx=\"8\" fill=\"url(#gB)\"/><rect x=\"35\" y=\"6\" width=\"22\" height=\"24\" rx=\"8\" fill=\"url(#gA)\"/><rect x=\"7\" y=\"34\" width=\"24\" height=\"22\" rx=\"8\" fill=\"url(#gG)\"/><rect x=\"35\" y=\"34\" width=\"22\" height=\"22\" rx=\"8\" fill=\"url(#gP)\"/><path d=\"M12 14a7 7 0 0 1 7-4\" stroke=\"#fff\" stroke-opacity=\".6\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>", "card": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"5\" y=\"12\" width=\"54\" height=\"40\" rx=\"9\" fill=\"url(#gB)\"/><rect x=\"5\" y=\"21\" width=\"54\" height=\"9\" fill=\"url(#gN)\"/><rect x=\"12\" y=\"38\" width=\"16\" height=\"7\" rx=\"3.5\" fill=\"url(#gA)\"/><path d=\"M12 16h14\" stroke=\"#fff\" stroke-opacity=\".6\" stroke-width=\"3\" stroke-linecap=\"round\"/>", "shield": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M32 6 52 14v16c0 13-8 22-20 28C20 52 12 43 12 30V14z\" fill=\"url(#gG)\"/><path d=\"M32 6 52 14v16c0 13-8 22-20 28z\" fill=\"#0B7D55\" opacity=\".25\"/><path d=\"M22 31l7 7 13-14\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "mega": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M10 27h12l26-13v36L22 37H10z\" fill=\"url(#gA)\"/><rect x=\"8\" y=\"25\" width=\"14\" height=\"14\" rx=\"4\" fill=\"url(#gN)\"/><path d=\"M19 39l3 15h9l-3-15\" fill=\"url(#gB)\"/><path d=\"M53 25c4 5 4 12 0 17\" stroke=\"#7DD3FF\" stroke-width=\"4.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M28 24l14-7\" stroke=\"#fff\" stroke-opacity=\".6\" stroke-width=\"3\" stroke-linecap=\"round\"/>", "inbox": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M7 38 15 17h34l8 21v13a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6z\" fill=\"url(#gB)\"/><path d=\"M7 38h15a4 4 0 0 1 4 4 6 6 0 0 0 12 0 4 4 0 0 1 4-4h15\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".85\" stroke-width=\"3.5\"/><path d=\"M32 4v18M25 15l7 7 7-7\" fill=\"none\" stroke=\"url(#gA)\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"};
+const ic=(n,s)=>ICONS[n]?`<svg class="i3" viewBox="0 0 64 64"${s?` width="${s}" height="${s}"`:''} aria-hidden="true">${ICONS[n]}</svg>`:'';
+const ico=(n,s)=>ICONS[n]?ic(n,s):`<span class="em">${esc(n||'')}</span>`;
+const CATICON={'Peinture':'paint','Plomberie':'pipe','Électricité':'bolt','Autre':'sparkle','DEAL-High':'bag','GP & colis':'box','Immobilier':'house'};
+const catIc=(t,s)=>CATICON[t]?ic(CATICON[t],s):`<span class="em">${esc(EM[t]||'🧩')}</span>`;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fcfa=n=>Number(n||0).toLocaleString('fr-FR')+' FCFA';
@@ -223,7 +257,7 @@ const rpc=(n,b)=>api('/rest/v1/rpc/'+n,{m:'POST',b:b||{}});
 const comm=()=>Number(SET.commission_rate||10);
 const jours=d=>/^\d+$/.test(String(d||''))?d+(d==1?' jour':' jours'):(d||'délai à convenir');
 const star=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
-const tg=t=>`<span class="tag">${EM[t]||''} ${esc(t)}</span>`;
+const tg=t=>`<span class="tag">${catIc(t,16)} ${esc(t)}</span>`;
 const avatar=p=>p&&p.avatar_url?`<img src="${esc(p.avatar_url)}" alt="">`:esc(((p&&p.full_name)||'?').charAt(0).toUpperCase());
 const thumbs=a=>(a&&a.length)?'<div class="ph">'+a.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Photo" loading="lazy"></a>`).join('')+'</div>':'';
 const avg=(m,id)=>m[id]?`<b class="stars">${star(m[id].s/m[id].n)}</b> ${(m[id].s/m[id].n).toFixed(1)} (${m[id].n} avis)`:'<span class="mut">Pas encore d’avis</span>';
@@ -342,31 +376,31 @@ ${su?`<label for="role">Je suis</label><select id="role" name="role"><option val
 <button class="lnk" data-a="mode">${su?'J’ai déjà un compte':'Créer un compte'}</button>`;
 }
 function navFor(role){
-  return role==='client'?[['home','🏠','Accueil'],['new','➕','Demander'],['mine','📋','Activité'],['me','👤','Profil']]
-  :role==='lister'?[['home','🏠','Accueil'],['ann','📢','Annonces'],['rec','📥','Demandes'],['wallet','👛','Solde'],['me','👤','Profil']]
-  :role==='artisan'?[['home','🏠','Accueil'],['open','🔔','Demandes'],['quotes','💼','Devis'],['wallet','👛','Solde'],['me','👤','Profil']]
-  :[['top','💳','Recharges'],['kyc','🪪','Identités'],['me','👤','Profil']];
+  return role==='client'?[['home','home','Accueil'],['new','plus','Demander'],['mine','list','Activité'],['me','user','Profil']]
+  :role==='lister'?[['home','home','Accueil'],['ann','mega','Annonces'],['rec','inbox','Demandes'],['wallet','wallet','Solde'],['me','user','Profil']]
+  :role==='artisan'?[['home','home','Accueil'],['open','bell','Demandes'],['quotes','briefcase','Devis'],['wallet','wallet','Solde'],['me','user','Profil']]
+  :[['top','card','Recharges'],['kyc','shield','Identités'],['me','user','Profil']];
 }
 function shell(inner){
   const tot=Object.values(B).reduce((x,y)=>x+y,0);
-  return `<header class="top"><div class="logo">${LOGO}<b>MIB<em>É</em>VLA</b></div><div><button class="ic" data-a="bell" aria-label="Notifications">🔔${tot?`<span class="bd">${tot}</span>`:''}</button><button class="ic" data-a="tab" data-t="set" aria-label="Réglages">⚙️</button></div></header>
+  return `<header class="top"><div class="logo">${LOGO}<b>MIB<em>É</em>VLA</b></div><div><button class="ic" data-a="bell" aria-label="Notifications">${ic('bell')}${tot?`<span class="bd">${tot}</span>`:''}</button><button class="ic" data-a="tab" data-t="set" aria-label="Réglages">${ic('gear')}</button></div></header>
 <main>${inner}</main>
-<nav class="bar">${navFor(rk()).map(t=>`<button data-a="tab" data-t="${t[0]}" class="${tab===t[0]||(t[0]==='home'&&(tab==='svc'||tab==='deal'))?'on':''}"><i>${t[1]}</i>${t[2]}${B[t[0]]?`<span class="bd">${B[t[0]]}</span>`:''}</button>`).join('')}</nav>`;
+<nav class="bar">${navFor(rk()).map(t=>`<button data-a="tab" data-t="${t[0]}" class="${tab===t[0]||(t[0]==='home'&&['svc','deal','gp','immo'].includes(tab))?'on':''}"><i>${ic(t[1])}</i>${t[2]}${B[t[0]]?`<span class="bd">${B[t[0]]}</span>`:''}</button>`).join('')}</nav>`;
 }
-const tile=(i,l,t,n,soon,isNew)=>`<button class="tile${soon?' soon':''}" ${soon?'disabled':`data-a="tab" data-t="${t}"`}><i>${i}</i><span>${l}</span>${soon?'<em>Bientôt</em>':isNew?'<em class="nv">NOUVEAU</em>':n?`<b class="bd2">${n}</b>`:''}</button>`;
-const ttile=t=>`<button class="tile" data-a="trade" data-tr="${t}"><i>${EM[t]}</i><span>${t}</span></button>`;
+const tile=(i,l,t,n,soon,isNew)=>`<button class="tile${soon?' soon':''}" ${soon?'disabled':`data-a="tab" data-t="${t}"`}><i>${ico(i)}</i><span>${l}</span>${soon?'<em>Bientôt</em>':isNew?'<em class="nv">NOUVEAU</em>':n?`<b class="bd2">${n}</b>`:''}</button>`;
+const ttile=t=>`<button class="tile" data-a="trade" data-tr="${t}"><i>${catIc(t)}</i><span>${t}</span></button>`;
 const kpi=(n,l,t)=>`<button class="tile kpi" data-a="tab" data-t="${t}"><b>${n}</b><span>${l}</span></button>`;
 async function homeView(){
   const art=P.role==='artisan';
   let rec='',chk='',tiles='';
   if(!art){
     const r=await api('/rest/v1/requests?select=id,trade,status,created_at&client_id=eq.'+S.uid+'&order=created_at.desc&limit=3');
-    rec=r.length?r.map(q=>`<div class="act"><div class="ci">${EM[q.trade]||'🛠'}</div><div><b>${esc(q.trade)}</b><span class="mut">${dt(q.created_at)}</span></div><span class="st">${esc(q.status)}</span></div>`).join(''):'<p class="mut">Aucune demande pour le moment. Choisis une catégorie ci-dessus pour commencer.</p>';
-    tiles=REQC().map(t=>ttile(t)).join('')+MODS.filter(m=>MODCAT[m.name]||m.id==='gp'||m.id==='immo'||m.id==='deal').map(m=>tile(m.ico,m.name,m.tab,0,m.soon,m.isNew)).join('')+tile('🧩','Services','svc');
+    rec=r.length?r.map(q=>`<div class="act"><div class="ci">${catIc(q.trade,30)}</div><div><b>${esc(q.trade)}</b><span class="mut">${dt(q.created_at)}</span></div><span class="st">${esc(q.status)}</span></div>`).join(''):'<p class="mut">Aucune demande pour le moment. Choisis une catégorie ci-dessus pour commencer.</p>';
+    tiles=REQC().map(t=>ttile(t)).join('')+MODS.filter(m=>MODCAT[m.name]||m.id==='gp'||m.id==='immo'||m.id==='deal').map(m=>tile(m.ico,m.name,m.tab,0,m.soon,m.isNew)).join('')+tile('apps','Services','svc');
   }else{
     RT=await ratings([S.uid]);
     const r=await api('/rest/v1/wallet_tx?select=*&artisan_id=eq.'+S.uid+'&order=created_at.desc&limit=3');
-    rec=r.length?r.map(t=>`<div class="act"><div class="ci">${t.amount>0?'⬆️':'⬇️'}</div><div><b>${esc(t.kind)}</b><span class="mut">${dt(t.created_at)}</span></div><span class="${t.amount>0?'plus':'minus'}">${t.amount>0?'+':''}${fcfa(t.amount)}</span></div>`).join(''):'<p class="mut">Aucun mouvement pour le moment.</p>';
+    rec=r.length?r.map(t=>`<div class="act"><div class="ci">${ic('wallet',30)}</div><div><b>${esc(t.kind)}</b><span class="mut">${dt(t.created_at)}</span></div><span class="${t.amount>0?'plus':'minus'}">${t.amount>0?'+':''}${fcfa(t.amount)}</span></div>`).join(''):'<p class="mut">Aucun mouvement pour le moment.</p>';
     const k=P.kyc_status,it=[[!!P.avatar_url,'Ajoute ta photo de profil','me'],[k==='valide'||k==='en_attente','Vérifie ton identité (visage + pièce)','me'],[W>0,'Recharge ton portefeuille','wallet']];
     if(it.some(i=>!i[0]))chk=`<div class="card warn"><h3>Complète ton profil</h3>${it.map(i=>`<button class="chk" data-a="tab" data-t="${i[2]}"><span>${i[0]?'✅':'⭕'}</span>${i[1]}</button>`).join('')}</div>`;
     try{await badges()}catch(e){}
@@ -380,7 +414,7 @@ async function homeView(){
     }
   }
   const rt=RT[S.uid],k=P.kyc_status;
-  const badge=art?(k==='valide'?'<span class="tag">✔ Vérifié</span>':k==='en_attente'?'<span class="tag w">Vérification en cours</span>':'<span class="tag w">Non vérifié</span>'):'<span class="tag">Client</span>';
+  const badge=art?(k==='valide'?'<span class="tag">✔ Vérifié</span>':k==='en_attente'?'<span class="tag w">En vérification</span>':'<span class="tag w">Non vérifié</span>'):'<span class="tag">Client</span>';
   const bal=art?`<div class="pill"><button class="eye" data-a="eye" aria-label="Afficher ou masquer le solde">${SHOWBAL?'🙈':'👁'}</button><b>${SHOWBAL?fcfa(W):'Solde masqué'}</b><span>🔒</span></div><button class="sw ${P.online?'on':''}" data-a="online">${P.online?'🟢 En ligne':'⚪ Hors ligne'}</button>`:'';
   const zn=/dakar/i.test(P.zone||'')?P.zone:P.zone+', Dakar';const loc=art&&P.zone?`<div class="loc">📍 ${esc(zn)} · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(zn)}" target="_blank" rel="noopener">Voir sur Google Maps ›</a></div>`:'';
   return `<div class="pc"><div class="who"><div class="av lg">${avatar(P)}</div><div class="pi"><b>${esc(P.full_name)}</b>${art&&rt?`<span class="stars">${star(rt.s/rt.n)}</span>`:''}<div class="r2">${badge}<span class="phn">📞 ${esc(mask(P.phone))}</span></div></div></div>${bal}${loc}</div>
@@ -412,7 +446,7 @@ ${ok?(c?`<p><b>Prestataire choisi.</b> Appelle ${esc(c.full_name)} au <a href="t
 async function mineView(){
   const [r,its]=await Promise.all([
     api('/rest/v1/requests?select=*,reviews(id,rating),quotes(id,artisan_id,price,delay,message,status,profiles:artisan_id(full_name,verified,bio,zone,portfolio,avatar_url))&client_id=eq.'+S.uid+'&order=created_at.desc'),
-    api('/rest/v1/interests?select=*,listings(title,kind,price,city)&client_id=eq.'+S.uid+'&order=created_at.desc&limit=30')
+    api('/rest/v1/interests?select=*,listings(title,kind,price,city,data)&client_id=eq.'+S.uid+'&order=created_at.desc&limit=30')
   ]);
   if(!r.length&&!its.length)return '<div class="card"><b>Aucune demande pour le moment.</b><p class="mut">Touche « Demander » pour créer ta première demande, ou découvre les annonces dans Services.</p></div>';
   RT=await ratings([...new Set(r.flatMap(q=>(q.quotes||[]).map(x=>x.artisan_id)))]);
@@ -434,7 +468,7 @@ ${q.status==='annulée'?'':qs.length?qs.map(x=>quoteLine(x,q,ct[q.id])).join('')
   }).join('');
   const ints=its.length?'<div class="sec"><h3>Mes demandes d’annonces</h3></div>'+its.map(x=>{
     const l=x.listings||{},c=ict[x.id];
-    return `<div class="card"><span class="tag">${esc(l.title)}</span> <span class="mut">${esc(x.status)}</span><p>${fcfa(l.price)}${l.city?' · '+esc(l.city):''}</p>
+    return `<div class="card"><span class="tag">${esc(l.title)}</span> <span class="mut">${esc(x.status)}</span><p>${l.kind==='gp'?esc(gpRoute(l))+' · '+fcfa(l.price)+'/kg':fcfa(l.price)+(l.city?' · '+esc(l.city):'')}</p>${gpDet(x,true)}
 ${x.status==='en_attente'?`<p class="mut">En attente de la réponse du fournisseur.</p><button class="btn s g" data-a="icancel" data-id="${esc(x.id)}">Annuler</button>`:''}
 ${x.status==='acceptée'?(c?`<p><b>Demande acceptée.</b> Appelle ${esc(c.full_name)} au <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>.</p>`:'<p class="mut">Numéro en cours de déblocage…</p>'):''}</div>`;
   }).join(''):'';
@@ -529,12 +563,23 @@ ${f('🪪 Comment être vérifié ?','Dans Profil, touche « Scanner mon visage 
 ${f('🤝 Comment payer le prestataire ?','Directement, à la fin du travail, par Wave, Orange Money ou en espèces. Mibévla ne détient pas l’argent des clients.')}
 ${f('📄 Conditions d’utilisation (version provisoire)','<b>1. Rôle.</b> Mibévla met en relation des clients et des prestataires. Mibévla n’est pas partie aux contrats conclus entre eux et ne garantit ni l’exécution des prestations, ni la qualité, la livraison ou la conformité des biens et colis.<br><b>2. Compte.</b> Les informations fournies doivent être exactes. Un compte par personne. Les prestataires sont vérifiés par selfie et pièce d’identité.<br><b>3. Commission.</b> Le crédit du portefeuille sert uniquement à payer la commission de Mibévla. Il ne peut être ni retiré ni transféré.<br><b>4. Paiement.</b> Il se fait directement entre client et prestataire. Les numéros sont partagés seulement après le choix du prestataire et le prélèvement de la commission ; il est interdit de contourner ce principe.<br><b>5. Colis et articles.</b> Il est interdit de proposer ou transporter des armes, drogues, produits contrefaits ou tout objet interdit par la loi.<br><b>6. Données personnelles.</b> Mibévla collecte nom, téléphone et, pour les prestataires, selfie et pièce d’identité, afin de fournir le service et de vérifier l’identité. Ces données ne sont pas vendues. Tu peux demander l’accès, la correction ou la suppression de tes données via l’assistance WhatsApp.<br><b>7. Comportement.</b> Les avis et messages doivent rester respectueux. Tout abus ou fraude peut entraîner la suspension du compte.')}
 </div>
-<p class="mut" style="text-align:center">Mibévla · version 5.0</p>
+<p class="mut" style="text-align:center">Mibévla · version 6.0</p>
 <button class="btn g" data-a="out">Déconnexion</button>`;
 }
+const CO_RAW='SN|Sénégal|221|a;BJ|Bénin|229|a;BF|Burkina Faso|226|a;CV|Cap-Vert|238|a;CI|Côte d’Ivoire|225|a;GM|Gambie|220|a;GH|Ghana|233|a;GN|Guinée|224|a;GW|Guinée-Bissau|245|a;LR|Liberia|231|a;ML|Mali|223|a;MR|Mauritanie|222|a;NE|Niger|227|a;NG|Nigeria|234|a;SL|Sierra Leone|232|a;TG|Togo|228|a;CM|Cameroun|237|a;CF|Centrafrique|236|a;CG|Congo|242|a;CD|RD Congo|243|a;GA|Gabon|241|a;GQ|Guinée équatoriale|240|a;TD|Tchad|235|a;ST|Sao Tomé-et-Príncipe|239|a;AO|Angola|244|a;BI|Burundi|257|a;FR|France|33|i;BE|Belgique|32|i;CH|Suisse|41|i;DE|Allemagne|49|i;IT|Italie|39|i;ES|Espagne|34|i;PT|Portugal|351|i;GB|Royaume-Uni|44|i;NL|Pays-Bas|31|i;LU|Luxembourg|352|i;IE|Irlande|353|i;SE|Suède|46|i;NO|Norvège|47|i;DK|Danemark|45|i;AT|Autriche|43|i;PL|Pologne|48|i;GR|Grèce|30|i;TR|Turquie|90|i;US|États-Unis|1|i;CA|Canada|1|i;BR|Brésil|55|i;MX|Mexique|52|i;AE|Émirats arabes unis|971|i;SA|Arabie saoudite|966|i;QA|Qatar|974|i;CN|Chine|86|i;IN|Inde|91|i;JP|Japon|81|i';
+const CO=CO_RAW.split(';').map(x=>{const a=x.split('|');return{cc:a[0],n:a[1],d:a[2],z:a[3]}});
+const flag=cc=>String(cc||'').replace(/./g,ch=>String.fromCodePoint(127397+ch.charCodeAt(0)));
+const zoneOf=cc=>(CO.find(c=>c.cc===cc)||{}).z;
+const cos=sel=>CO.map(c=>`<option value="${c.cc}"${c.cc===sel?' selected':''}>${flag(c.cc)} ${esc(c.n)}</option>`).join('');
+const fdt=s=>{const d=new Date(s);return isNaN(d)?'—':d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+const gpRoute=l=>{const d=l.data||{};return flag(d.from_country||'SN')+' '+(d.from_city||'')+' → '+flag(d.to_country||'FR')+' '+(d.to_city||'')};
+const IMMO_TYPES=['Maison','Appartement','Terrain','Local'];
+let GPQ={mode:'a',cc:''},IQ={q:'',cat:'',mode:''};
+const supBlock=(o,id)=>`<div class="who"><div class="av sm">${avatar(o)}</div><div><b>${esc(o.full_name)}</b>${o.verified?' <span class="tag">✔ Vérifié</span>':''}<br>${avg(RT,id)}</div></div>`;
+const gpDet=(x,showPhone)=>{const g=x.details||{};if(!g.kg)return '';return `<p class="mut">⚖️ ${esc(g.kg)} kg · Destinataire : <b>${esc(g.first)} ${esc(g.last)}</b><br>📍 ${esc(g.address)}${g.note?'<br>📦 '+esc(g.note):''}${showPhone?'<br>📞 +'+esc(g.dial)+' '+esc(g.phone):''}</p>`};
 async function svcView(){
   const pins=getPins();
-  const row=m=>`<div class="app" data-n="${esc((m.name+' '+m.sub).toLowerCase())}"><button class="open" data-a="mod" data-id="${m.id}"><span class="ci">${m.ico}</span><span><b>${esc(m.name)}</b><span class="mut">${esc(m.sub)}</span></span>${m.isNew?'<em class="nv">NOUVEAU</em>':''}${m.soon?'<em class="nv s">Bientôt</em>':''}</button><button class="pin" data-a="pin" data-id="${m.id}" aria-label="Épingler ${esc(m.name)}">${pins.includes(m.id)?'★':'☆'}</button></div>`;
+  const row=m=>`<div class="app" data-n="${esc((m.name+' '+m.sub).toLowerCase())}"><button class="open" data-a="mod" data-id="${m.id}"><span class="ci">${ico(m.ico)}</span><span><b>${esc(m.name)}</b><span class="mut">${esc(m.sub)}</span></span>${m.isNew?'<em class="nv">NOUVEAU</em>':''}${m.soon?'<em class="nv s">Bientôt</em>':''}</button><button class="pin" data-a="pin" data-id="${m.id}" aria-label="Épingler ${esc(m.name)}">${pins.includes(m.id)?'★':'☆'}</button></div>`;
   const fav=MODS.filter(m=>pins.includes(m.id));
   return `<h3 style="margin-top:6px">Services</h3>
 <input name="svq" type="search" placeholder="Rechercher un service" aria-label="Rechercher un service">
@@ -545,73 +590,137 @@ async function listingView(id){
   const l=(await api('/rest/v1/listings?select=*,profiles:owner_id(full_name,verified,avatar_url)&id=eq.'+encodeURIComponent(id)))[0];
   if(!l)return '<button class="lnk" data-a="back">‹ Retour</button><p class="mut">Annonce introuvable.</p>';
   RT=await ratings([l.owner_id]);
+  const d=l.data||{},o=l.profiles||{},k=l.kind;
   let act='';
   if(P.role==='client'){
     const it=(await api('/rest/v1/interests?select=*&listing_id=eq.'+encodeURIComponent(id)+'&client_id=eq.'+S.uid+'&status=in.('+encodeURIComponent('en_attente,acceptée')+')'))[0];
-    if(!it)act=`<form data-f="interest" data-id="${esc(l.id)}" class="card"><h3>Ça t’intéresse ?</h3><p class="mut">Le fournisseur reçoit ta demande et la valide. Vos numéros sont ensuite échangés.</p><label for="im">Message (facultatif)</label><textarea id="im" name="message" placeholder="Ex : l’article est-il toujours disponible ?"></textarea><button class="btn">Je suis intéressé</button></form>`;
-    else if(it.status==='en_attente')act=`<div class="card warn"><b>Demande envoyée.</b><p class="mut">En attente de la réponse du fournisseur.</p><button class="btn s g" data-a="icancel" data-id="${esc(it.id)}">Annuler ma demande</button></div>`;
-    else{const c=(await rpc('contact_of_interest',{p_id:it.id}))[0];act=`<div class="card"><b>Demande acceptée.</b>${c?`<p>Appelle ${esc(c.full_name)} au <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>.</p>`:''}</div>`}
+    if(it&&it.status==='en_attente')act=`<div class="card warn"><b>Demande envoyée.</b><p class="mut">En attente de la réponse du fournisseur.</p>${gpDet(it,true)}<button class="btn s g" data-a="icancel" data-id="${esc(it.id)}">Annuler ma demande</button></div>`;
+    else if(it){const c=(await rpc('contact_of_interest',{p_id:it.id}))[0];act=`<div class="card"><b>Demande acceptée.</b>${c?`<p>Appelle ${esc(c.full_name)} au <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>.</p>`:''}${gpDet(it,true)}</div>`}
+    else if(k==='gp'){
+      if(!(d.kg_left>0))act='<div class="card"><b>Plus de kilos disponibles.</b></div>';
+      else act=`<form data-f="interest" data-id="${esc(l.id)}" data-kind="gp" data-price="${l.price}" class="card"><h3>Réserver des kilos</h3>
+<label for="gk">Kilos à envoyer (maximum ${d.kg_left})</label><input id="gk" name="kg" type="number" min="1" max="${d.kg_left}" required>
+<p class="mut" data-est></p>
+<div class="two"><label>Prénom du destinataire<input name="first" required></label><label>Nom du destinataire<input name="last" required></label></div>
+<label for="ga">Adresse de livraison</label><textarea id="ga" name="address" required placeholder="Quartier, rue, ville"></textarea>
+<label>Téléphone du destinataire</label>
+<div class="two"><select name="dial" aria-label="Indicatif du pays" style="flex:0 0 46%">${CO.map(c=>`<option value="${c.d}"${c.cc===d.to_country?' selected':''}>${flag(c.cc)} +${c.d} ${esc(c.n)}</option>`).join('')}</select><input name="phone" type="tel" placeholder="Numéro" required></div>
+<label for="gn">Nature du colis (facultatif)</label><input id="gn" name="note" placeholder="Ex : vêtements, documents">
+<p class="mut">Le fournisseur valide ou refuse ta demande. Vos numéros sont ensuite échangés.</p>
+<button class="btn">Envoyer ma demande</button></form>`;
+    }else act=`<form data-f="interest" data-id="${esc(l.id)}" data-kind="${esc(k)}" class="card"><h3>Ça t’intéresse ?</h3><p class="mut">Le fournisseur reçoit ta demande et la valide. Vos numéros sont ensuite échangés.</p><label for="im">Message (facultatif)</label><textarea id="im" name="message" placeholder="Ex : est-ce toujours disponible ?"></textarea><button class="btn">Je suis intéressé</button></form>`;
   }
-  const o=l.profiles||{};
-  return `<button class="lnk" data-a="back">‹ Retour</button>
-${l.photos&&l.photos.length?`<div class="pbig">${l.photos.map(u=>`<img src="${esc(u)}" alt="Photo de l’article">`).join('')}</div>`:''}
-<div class="card"><h3>${esc(l.title)}</h3><p><b class="plus" style="font-size:22px">${fcfa(l.price)}</b></p>
-<p class="mut">${esc(l.category||'')}${(l.data||{}).condition?' · '+esc(l.data.condition):''}${l.city?' · 📍 '+esc(l.city):''}</p><p>${esc(l.description||'')}</p>
-<div class="who"><div class="av sm">${avatar(o)}</div><div><b>${esc(o.full_name)}</b>${o.verified?' <span class="tag">✔ Vérifié</span>':''}<br>${avg(RT,l.owner_id)}</div></div></div>${act}`;
+  const photos=l.photos&&l.photos.length?`<div class="pbig">${l.photos.map(u=>`<img src="${esc(u)}" alt="Photo">`).join('')}</div>`:'';
+  let info;
+  if(k==='gp')info=`<div class="card"><h3>${esc(gpRoute(l))}</h3><p>🛫 Départ : <b>${esc(fdt(d.depart_at))}</b><br>🛬 Arrivée : <b>${esc(fdt(d.arrive_at))}</b></p><p>⚖️ <b>${esc(d.kg_left)}</b> kg disponibles sur ${esc(d.kg_total)} · 💰 <b class="plus">${fcfa(l.price)}</b> / kg</p>${l.description?`<p class="mut">${esc(l.description)}</p>`:''}${supBlock(o,l.owner_id)}</div>`;
+  else info=`<div class="card"><h3>${esc(l.title)}</h3><p><b class="plus" style="font-size:22px">${fcfa(l.price)}${k==='immo'&&d.mode==='Location'?' / mois':''}</b></p>
+<p class="mut">${[l.category,d.mode,d.condition,d.rooms?d.rooms+' chambre(s)':'',d.surface?d.surface+' m²':'',l.city?'📍 '+l.city:''].filter(Boolean).map(esc).join(' · ')}</p><p>${esc(l.description||'')}</p>${supBlock(o,l.owner_id)}</div>`;
+  return `<button class="lnk" data-a="back">‹ Retour</button>${photos}${info}${act}`;
 }
-async function dealView(){
+async function browseView(kind){
   if(OL)return listingView(OL);
-  let url='/rest/v1/listings?select=*&kind=eq.deal&status=eq.active&order=created_at.desc&limit=60';
-  if(DQ.cat)url+='&category=eq.'+encodeURIComponent(DQ.cat);
-  const q=DQ.q.replace(/[,()*%]/g,' ').trim();
-  if(q)url+='&or=(title.ilike.*'+encodeURIComponent(q)+'*,description.ilike.*'+encodeURIComponent(q)+'*)';
-  const r=await api(url);
+  const Q=kind==='deal'?DQ:IQ,cats=kind==='deal'?DEAL_CATS:IMMO_TYPES;
+  let url='/rest/v1/listings?select=*&kind=eq.'+kind+'&status=eq.active&order=created_at.desc&limit=60';
+  if(Q.cat)url+='&category=eq.'+encodeURIComponent(Q.cat);
+  const q=Q.q.replace(/[,()*%]/g,' ').trim();
+  if(q)url+='&or=(title.ilike.*'+encodeURIComponent(q)+'*,description.ilike.*'+encodeURIComponent(q)+'*,city.ilike.*'+encodeURIComponent(q)+'*)';
+  let r=await api(url);
+  if(kind==='immo'&&Q.mode)r=r.filter(l=>(l.data||{}).mode===Q.mode);
+  const price=l=>fcfa(l.price)+(kind==='immo'&&(l.data||{}).mode==='Location'?' / mois':'');
+  const sub=l=>(kind==='immo'?[l.category,(l.data||{}).mode,l.city]:[l.city,(l.data||{}).condition]).filter(Boolean).join(' · ');
   return `<button class="lnk" data-a="tab" data-t="svc">‹ Services</button>
-<form data-f="dealq" class="card"><h3>🛍️ DEAL-High</h3><div class="two"><input name="q" type="search" value="${esc(DQ.q)}" placeholder="Ex : iPhone, ordinateur, voiture" aria-label="Rechercher un article"><button class="btn s" style="margin:0">OK</button></div></form>
-<div class="chips">${['Tous'].concat(DEAL_CATS).map(c=>`<button class="chp${(DQ.cat||'Tous')===c?' on':''}" data-a="dcat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>
-${r.length?`<div class="grid2">${r.map(l=>`<button class="li" data-a="listing" data-id="${esc(l.id)}">${l.photos&&l.photos[0]?`<img src="${esc(l.photos[0])}" alt="" loading="lazy">`:'<span class="ph0">🛍️</span>'}<b>${fcfa(l.price)}</b><span>${esc(l.title)}</span><span class="mut">${esc(l.city||'')}${(l.data||{}).condition?' · '+esc(l.data.condition):''}</span></button>`).join('')}</div>`:'<div class="card"><b>Aucune annonce pour le moment.</b><p class="mut">Les fournisseurs publient régulièrement : reviens bientôt.</p></div>'}`;
+<form data-f="bq" data-k="${kind}" class="card"><h3>${kind==='deal'?'🛍️ DEAL-High':'🏡 Immobilier'}</h3><div class="two"><input name="q" type="search" value="${esc(Q.q)}" placeholder="${kind==='deal'?'Ex : iPhone, ordinateur, voiture':'Ex : villa, Almadies, terrain'}" aria-label="Rechercher"><button class="btn s" style="margin:0">OK</button></div></form>
+${kind==='immo'?`<div class="chips">${['Tous','Location','Vente'].map(c=>`<button class="chp${(Q.mode||'Tous')===c?' on':''}" data-a="bmode" data-v="${c}">${c}</button>`).join('')}</div>`:''}
+<div class="chips">${['Tous'].concat(cats).map(c=>`<button class="chp${(Q.cat||'Tous')===c?' on':''}" data-a="bcat" data-k="${kind}" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+${r.length?`<div class="grid2">${r.map(l=>`<button class="li" data-a="listing" data-id="${esc(l.id)}">${l.photos&&l.photos[0]?`<img src="${esc(l.photos[0])}" alt="" loading="lazy">`:`<span class="ph0">${ic(kind==='deal'?'bag':'house',60)}</span>`}<b>${esc(price(l))}</b><span>${esc(l.title)}</span><span class="mut">${esc(sub(l))}</span></button>`).join('')}</div>`:'<div class="card"><b>Aucune annonce pour le moment.</b><p class="mut">Les fournisseurs publient régulièrement : reviens bientôt.</p></div>'}`;
+}
+const dealView=()=>browseView('deal'),immoView=()=>browseView('immo');
+async function gpView(){
+  if(OL)return listingView(OL);
+  const all=await api('/rest/v1/listings?select=*,profiles:owner_id(full_name,verified)&kind=eq.gp&status=eq.active&order=created_at.desc&limit=100');
+  const now=new Date();
+  const r=all.filter(l=>{const d=l.data||{};const mode=(zoneOf(d.from_country)==='a'&&zoneOf(d.to_country)==='a')?'a':'i';return (!d.depart_at||new Date(d.depart_at)>=now)&&mode===GPQ.mode&&(!GPQ.cc||d.to_country===GPQ.cc||d.from_country===GPQ.cc)}).sort((a,b)=>new Date((a.data||{}).depart_at)-new Date((b.data||{}).depart_at));
+  const chips=CO.filter(c=>c.z===GPQ.mode).map(c=>`<button class="cc${GPQ.cc===c.cc?' on':''}" data-a="gcc" data-v="${c.cc}">${flag(c.cc)} ${esc(c.n)}</button>`).join('');
+  return `<button class="lnk" data-a="tab" data-t="svc">‹ Services</button>
+<div class="card"><h3>📦 GP & Colis</h3><p class="mut">Des voyageurs proposent leurs kilos disponibles. Choisis une offre, renseigne le destinataire, le voyageur valide.</p>
+<div class="chips"><button class="chp${GPQ.mode==='a'?' on':''}" data-a="gmode" data-v="a">🌍 Afrique</button><button class="chp${GPQ.mode==='i'?' on':''}" data-a="gmode" data-v="i">✈️ International</button></div></div>
+<div class="tick" aria-label="Pays"><div class="trk">${chips}${chips}</div></div>
+${GPQ.cc?`<button class="chp on" data-a="gcc" data-v="${GPQ.cc}">${flag(GPQ.cc)} ${esc(CO.find(c=>c.cc===GPQ.cc).n)} ✕</button>`:''}
+${r.length?r.map(l=>{const d=l.data||{};return `<button class="card gpc" data-a="listing" data-id="${esc(l.id)}"><b class="rt">${esc(gpRoute(l))}</b><span class="mut">🛫 ${esc(fdt(d.depart_at))} · 🛬 ${esc(fdt(d.arrive_at))}</span><br>⚖️ <b>${esc(d.kg_left)} kg</b> dispo · 💰 <b class="plus">${fcfa(l.price)}</b>/kg<br><span class="mut">${esc((l.profiles||{}).full_name||'')}${(l.profiles||{}).verified?' · ✔ Vérifié':''}</span></button>`}).join(''):'<div class="card"><b>Aucune offre pour le moment.</b><p class="mut">Essaie un autre pays ou reviens bientôt : les voyageurs publient régulièrement.</p></div>'}`;
 }
 async function annView(){
   const kind=MODCAT[P.trade];
   const r=await api('/rest/v1/listings?select=*,interests(status)&owner_id=eq.'+S.uid+'&order=created_at.desc');
   const fee=Number(SET['fee_'+kind]||0);
   const low=W<fee?`<div class="card warn"><b>Solde insuffisant pour publier.</b><p>Il faut au moins ${fcfa(fee)} dans ton portefeuille.</p><button class="btn s" data-a="tab" data-t="wallet">Recharger</button></div>`:'';
-  const form=kind==='deal'?`<details class="card"${r.length?'':' open'}><summary>➕ Publier un article</summary><form data-f="newl" data-kind="deal">
-<label for="nt">Titre</label><input id="nt" name="title" placeholder="Ex : iPhone 13 128 Go" required>
+  const forms={
+    deal:`<label for="nt">Titre</label><input id="nt" name="title" placeholder="Ex : iPhone 13 128 Go" required>
 <label for="nc">Catégorie</label><select id="nc" name="category">${DEAL_CATS.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
 <label for="ns">État</label><select id="ns" name="condition"><option>Neuf</option><option>Occasion</option></select>
 <label for="np">Prix (FCFA)</label><input id="np" name="price" type="number" min="0" required>
 <label for="ny">Ville ou quartier</label><input id="ny" name="city">
 <label for="nd">Description</label><textarea id="nd" name="description"></textarea>
-<label for="nf">Photos (4 maximum)</label><input id="nf" name="photos" type="file" accept="image/*" multiple>
-<button class="btn">Publier</button></form></details>`:`<div class="card"><b>${esc(P.trade)} arrive bientôt.</b><p class="mut">Cette section sera disponible très prochainement.</p></div>`;
+<label for="nf">Photos (4 maximum)</label><input id="nf" name="photos" type="file" accept="image/*" multiple>`,
+    gp:`<label>Pays de départ</label><select name="fc">${cos('SN')}</select>
+<label for="gf">Ville de départ</label><input id="gf" name="fcity" placeholder="Ex : Dakar" required>
+<label>Pays d’arrivée</label><select name="tc">${cos('FR')}</select>
+<label for="gt">Ville d’arrivée</label><input id="gt" name="tcity" placeholder="Ex : Paris" required>
+<label for="gd">Départ (date et heure)</label><input id="gd" name="dep" type="datetime-local" required>
+<label for="gr">Arrivée (date et heure)</label><input id="gr" name="arr" type="datetime-local" required>
+<label for="gk">Kilos disponibles</label><input id="gk" name="kg" type="number" min="1" required>
+<label for="gp">Tarif par kilo (FCFA)</label><input id="gp" name="price" type="number" min="0" required>
+<label for="gx">Conditions, colis acceptés (facultatif)</label><textarea id="gx" name="description" placeholder="Ex : pas de liquides, documents acceptés"></textarea>`,
+    immo:`<label for="it">Titre</label><input id="it" name="title" placeholder="Ex : Villa 4 chambres" required>
+<label for="ic">Type de bien</label><select id="ic" name="category">${IMMO_TYPES.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+<label for="im2">Offre</label><select id="im2" name="mode"><option>Location</option><option>Vente</option></select>
+<label for="ip">Prix en FCFA (par mois pour une location)</label><input id="ip" name="price" type="number" min="0" required>
+<label for="iz">Zone ou quartier</label><input id="iz" name="city" placeholder="Ex : Almadies" required>
+<div class="two"><label>Chambres<input name="rooms" type="number" min="0"></label><label>Surface (m²)<input name="surface" type="number" min="0"></label></div>
+<label for="id2">Description</label><textarea id="id2" name="description"></textarea>
+<label for="if">Photos (8 maximum)</label><input id="if" name="photos" type="file" accept="image/*" multiple>`
+  };
+  const lab={deal:'un article',gp:'une offre de kilos',immo:'un bien'}[kind];
+  const form=`<details class="card"${r.length?'':' open'}><summary>➕ Publier ${lab}</summary><form data-f="newl" data-kind="${kind}">${forms[kind]}<button class="btn">Publier</button></form></details>`;
+  const head=l=>{const d=l.data||{};return kind==='gp'?`<b>${esc(gpRoute(l))}</b><br><span class="plus">${fcfa(l.price)}/kg</span> <span class="mut">${esc(d.kg_left)} kg restants</span>`:`<b>${esc(l.title)}</b><br><span class="plus">${fcfa(l.price)}${kind==='immo'&&d.mode==='Location'?' / mois':''}</span>`};
   return low+form+r.map(l=>{
     const pend=(l.interests||[]).filter(x=>x.status==='en_attente').length;
-    return `<div class="card"><div class="who">${l.photos&&l.photos[0]?`<img src="${esc(l.photos[0])}" alt="" style="width:64px;height:64px;border-radius:12px;object-fit:cover">`:'<div class="ci">🛍️</div>'}<div><b>${esc(l.title)}</b><br><span class="plus">${fcfa(l.price)}</span> <span class="mut">${esc(l.status==='active'?'en ligne':l.status==='paused'?'en pause':'clôturée')}${pend?' · '+pend+' demande(s)':''}</span></div></div>
+    return `<div class="card"><div class="who">${l.photos&&l.photos[0]?`<img src="${esc(l.photos[0])}" alt="" style="width:64px;height:64px;border-radius:12px;object-fit:cover">`:`<div class="ci">${ic(kind==='gp'?'box':kind==='immo'?'house':'bag',30)}</div>`}<div>${head(l)} <span class="mut">· ${esc(l.status==='active'?'en ligne':l.status==='paused'?'en pause':'clôturée')}${pend?' · '+pend+' demande(s)':''}</span></div></div>
 <div class="two">${l.status==='active'?`<button class="btn s g" data-a="lst" data-id="${esc(l.id)}" data-s="paused">Mettre en pause</button>`:l.status==='paused'?`<button class="btn s" data-a="lst" data-id="${esc(l.id)}" data-s="active">Remettre en ligne</button>`:''}${l.status!=='closed'?`<button class="btn s g" data-a="lst" data-id="${esc(l.id)}" data-s="closed">Clôturer</button>`:''}</div></div>`;
   }).join('');
 }
 async function recView(){
-  const r=await api('/rest/v1/interests?select=*,listings(title,kind,price),profiles:client_id(full_name)&owner_id=eq.'+S.uid+'&order=created_at.desc&limit=50');
+  const r=await api('/rest/v1/interests?select=*,listings(title,kind,price,data),profiles:client_id(full_name)&owner_id=eq.'+S.uid+'&order=created_at.desc&limit=50');
   if(!r.length)return '<div class="card"><b>Aucune demande reçue.</b><p class="mut">Tu seras prévenu ici dès qu’un client s’intéresse à une annonce.</p></div>';
   const ct={};
   await Promise.all(r.filter(x=>x.status==='acceptée').map(async x=>{try{ct[x.id]=(await rpc('contact_of_interest',{p_id:x.id}))[0]}catch(e){}}));
   return r.map(x=>{
     const l=x.listings||{},c=ct[x.id],fee=Number(SET['fee_'+l.kind]||0);
-    return `<div class="card"><span class="tag">${esc(l.title)}</span> <span class="mut">${esc(x.status)}</span><p><b>${esc((x.profiles||{}).full_name)}</b> est intéressé · ${fcfa(l.price)}</p>${x.message?`<p class="mut">« ${esc(x.message)} »</p>`:''}
-${x.status==='en_attente'?`<p class="mut">Accepter prélève ${fcfa(fee)} sur ton portefeuille et partage vos numéros.</p><div class="two"><button class="btn s" data-a="idec" data-id="${esc(x.id)}" data-ok="1">Accepter</button><button class="btn s g" data-a="idec" data-id="${esc(x.id)}" data-ok="0">Refuser</button></div>`:''}
+    return `<div class="card"><span class="tag">${esc(l.kind==='gp'?gpRoute(l):l.title)}</span> <span class="mut">${esc(x.status)}</span><p><b>${esc((x.profiles||{}).full_name)}</b> est intéressé · ${fcfa(l.price)}${l.kind==='gp'?'/kg':''}</p>${gpDet(x,x.status==='acceptée')}${x.message?`<p class="mut">« ${esc(x.message)} »</p>`:''}
+${x.status==='en_attente'?`<p class="mut">${l.kind==='gp'?'Accepter':'Accepter'} prélève ${fcfa(fee)} sur ton portefeuille et partage vos numéros.</p><div class="two"><button class="btn s" data-a="idec" data-id="${esc(x.id)}" data-ok="1">Accepter</button><button class="btn s g" data-a="idec" data-id="${esc(x.id)}" data-ok="0">Refuser</button></div>`:''}
 ${x.status==='acceptée'?(c?`<p>Client : ${esc(c.full_name)}, <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></p>`:'<p class="mut">Numéro en cours de déblocage…</p>'):''}</div>`;
   }).join('');
 }
 async function sendInterest(f){
   const v=Object.fromEntries(new FormData(f));
-  await rpc('create_interest',{p_listing:f.dataset.id,p_message:v.message||'',p_details:{}});
+  let det={};
+  if(f.dataset.kind==='gp')det={kg:parseInt(v.kg,10),first:v.first,last:v.last,address:v.address,dial:v.dial,phone:v.phone,note:v.note||''};
+  await rpc('create_interest',{p_listing:f.dataset.id,p_message:v.message||'',p_details:det});
   msg('Demande envoyée au fournisseur.',1);render();
 }
 async function newListing(f){
-  const v=Object.fromEntries(new FormData(f));
-  const ph=await upload(f.photos.files,4);
-  await rpc('create_listing',{p_kind:f.dataset.kind,p_title:v.title,p_description:v.description||'',p_category:v.category,p_price:parseInt(v.price,10),p_city:v.city||'',p_photos:ph,p_data:{condition:v.condition}});
+  const v=Object.fromEntries(new FormData(f)),k=f.dataset.kind;
+  let a={p_kind:k,p_title:v.title,p_description:v.description||'',p_category:v.category||'',p_price:parseInt(v.price,10),p_city:v.city||'',p_photos:[],p_data:{}};
+  if(k==='gp'){
+    const kg=parseInt(v.kg,10);
+    if(!(new Date(v.arr)>new Date(v.dep)))throw new Error('L’arrivée doit être après le départ.');
+    const mode=(zoneOf(v.fc)==='a'&&zoneOf(v.tc)==='a')?'a':'i';
+    a.p_title=v.fcity+' → '+v.tcity;a.p_category=mode==='a'?'Afrique':'International';a.p_city=v.fcity;
+    a.p_data={mode,from_country:v.fc,from_city:v.fcity,to_country:v.tc,to_city:v.tcity,depart_at:v.dep,arrive_at:v.arr,kg_total:kg,kg_left:kg};
+  }else{
+    a.p_photos=await upload(f.photos.files,k==='immo'?8:4);
+    a.p_data=k==='immo'?{mode:v.mode,rooms:v.rooms||'',surface:v.surface||''}:{condition:v.condition};
+  }
+  await rpc('create_listing',a);
   msg('Annonce publiée.',1);render();
 }
 async function topView(){
@@ -630,7 +739,7 @@ async function kycView(){
 <p class="mut">Compare le visage du selfie avec la photo de la pièce, et vérifie que le nom correspond.</p>
 <div class="two"><button class="btn s" data-a="kycdec" data-u="${esc(x.id)}" data-ok="1">Valider</button><button class="btn s g" data-a="kycdec" data-u="${esc(x.id)}" data-ok="0">Refuser</button></div></div>`).join('');
 }
-const VIEWS={client:{home:homeView,new:newView,mine:mineView,me:meView,set:setView,svc:svcView,deal:dealView},lister:{home:homeView,ann:annView,rec:recView,wallet:walletView,me:meView,set:setView},artisan:{home:homeView,open:openView,quotes:quotesView,wallet:walletView,me:meView,set:setView},admin:{top:topView,kyc:kycView,me:meView,set:setView}};
+const VIEWS={client:{home:homeView,new:newView,mine:mineView,me:meView,set:setView,svc:svcView,deal:dealView,gp:gpView,immo:immoView},lister:{home:homeView,ann:annView,rec:recView,wallet:walletView,me:meView,set:setView},artisan:{home:homeView,open:openView,quotes:quotesView,wallet:walletView,me:meView,set:setView},admin:{top:topView,kyc:kycView,me:meView,set:setView}};
 const DEF={client:'home',artisan:'home',lister:'home',admin:'top'};
 async function render(){
   clearInterval(carT);
@@ -727,7 +836,7 @@ async function setAvatar(inp){
 document.addEventListener('submit',async e=>{
   e.preventDefault();
   const f=e.target,b=f.querySelector('button');
-  const fn={auth:doAuth,req:newReq,quote:sendQuote,review:sendReview,profile:saveProfile,topup:sendTopup,dealq:(f)=>{const v=Object.fromEntries(new FormData(f));DQ.q=v.q||'';render()},interest:sendInterest,newl:newListing,wfilter:(f)=>{const v=Object.fromEntries(new FormData(f));WF={from:v.from,to:v.to};render()}}[f.dataset.f];
+  const fn={auth:doAuth,req:newReq,quote:sendQuote,review:sendReview,profile:saveProfile,topup:sendTopup,bq:(f)=>{const v=Object.fromEntries(new FormData(f));(f.dataset.k==='deal'?DQ:IQ).q=v.q||'';render()},interest:sendInterest,newl:newListing,wfilter:(f)=>{const v=Object.fromEntries(new FormData(f));WF={from:v.from,to:v.to};render()}}[f.dataset.f];
   if(!fn||(b&&b.disabled))return;
   if(b)b.disabled=true;
   try{await fn(f)}catch(err){msg(err.message)}
@@ -744,7 +853,10 @@ document.addEventListener('click',async e=>{
     else if(a==='trade'){PRE=d.tr;tab='new';render()}
     else if(a==='mod'){const m=MODS.find(x=>x.id===d.id);if(!m)return;if(m.soon){msg(m.name+' : bientôt disponible.');return}OL='';PRE='';tab=m.tab;render()}
     else if(a==='pin'){let p=getPins();if(p.includes(d.id))p=p.filter(x=>x!==d.id);else if(p.length>=3){msg('3 favoris maximum.');return}else p.push(d.id);setPins(p);render()}
-    else if(a==='dcat'){DQ.cat=d.v==='Tous'?'':d.v;render()}
+    else if(a==='bcat'){(d.k==='deal'?DQ:IQ).cat=d.v==='Tous'?'':d.v;render()}
+    else if(a==='bmode'){IQ.mode=d.v==='Tous'?'':d.v;render()}
+    else if(a==='gmode'){GPQ.mode=d.v;GPQ.cc='';render()}
+    else if(a==='gcc'){GPQ.cc=GPQ.cc===d.v?'':d.v;render()}
     else if(a==='listing'){OL=d.id;render()}
     else if(a==='back'){OL='';render()}
     else if(a==='icancel'){await rpc('cancel_interest',{p_id:d.id});msg('Demande annulée.',1);render()}
@@ -773,6 +885,7 @@ document.addEventListener('change',async e=>{
 });
 document.addEventListener('input',e=>{
   if(e.target.name==='svq'){const v=e.target.value.toLowerCase().trim();document.querySelectorAll('.app').forEach(r=>{r.hidden=!!v&&!r.dataset.n.includes(v)});return}
+  if(e.target.name==='kg'){const f=e.target.form,el=f&&f.querySelector('[data-est]'),pr=Number(f&&f.dataset.price),n=parseInt(e.target.value,10);if(el)el.textContent=n>0&&pr>=0?'Estimation : '+fcfa(n*pr)+' ('+n+' kg × '+fcfa(pr)+')':'';return}
   if(e.target.name!=='price')return;
   const f=e.target.form,c=f&&f.querySelector('[data-calc]'),p=parseInt(e.target.value,10);
   if(!c)return;
