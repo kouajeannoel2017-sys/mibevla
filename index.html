@@ -258,6 +258,26 @@ html[data-theme=light] .tile .i3{filter:drop-shadow(0 3px 4px rgba(10,27,65,.3))
 .vr{margin:6px 0}
 .vr audio{width:100%;margin:6px 0}
 .btn.bad2{background:var(--bad);color:#fff}
+.wel{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 70% at 50% 0%,#14498F 0%,#07111F 70%);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#fff;animation:wf .6s ease both;transition:opacity .7s}
+.wel.out{opacity:0;pointer-events:none}
+@keyframes wf{from{opacity:0;transform:scale(1.04)}}
+.welb svg{width:92px;height:56px;margin:0 auto}
+.welb h1{font-size:26px;line-height:1.3;margin:10px 0 24px}
+.welb h1 span,.dh h2 span{display:inline-block;font-size:1.25em;background:linear-gradient(90deg,#2CC4FF,#8BDBFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wels{margin:14px 0 0;opacity:.85;text-transform:capitalize}
+.dh{background:linear-gradient(135deg,#0D2B4D,#0A1C33);border:1px solid var(--line);border-radius:24px;padding:18px;margin:8px 0}
+html[data-theme=light] .dh{background:linear-gradient(135deg,#E8F2FF,#D5E6FB)}
+.dh h2{margin:6px 0 14px;font-size:20px;line-height:1.35}
+.hs{display:flex;align-items:center;gap:14px}
+.hr{--p:80;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--s2) 0);display:flex;align-items:center;justify-content:center;flex:none}
+.hr b{width:50px;height:50px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:18px}
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.kc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border:1px solid var(--line);border-radius:18px;background:var(--s1);color:var(--t);font:inherit;text-align:left;cursor:pointer}
+.kc b{font-size:22px;margin-top:4px}
+.kc span{font-size:13px;font-weight:600}
+.kc small{font-size:11px;color:var(--m);line-height:1.3}
+.bars{width:100%;height:84px;display:block;margin:8px 0 2px}
+.bl{display:flex;justify-content:space-between;font-size:11px;color:var(--m)}
 </style>
 </head>
 <body>
@@ -287,6 +307,7 @@ const LOGO='<svg viewBox="0 0 500 305" aria-hidden="true"><defs><linearGradient 
 const ICONS={"home": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"13\" y=\"29\" width=\"38\" height=\"28\" rx=\"5\" fill=\"url(#gW)\" stroke=\"#8FA6C6\" stroke-opacity=\".55\" stroke-width=\"1.6\"/><path d=\"M6 31 32 9l26 22\" fill=\"none\" stroke=\"url(#gB)\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"26\" y=\"39\" width=\"12\" height=\"18\" rx=\"4\" fill=\"url(#gA)\"/><rect x=\"17\" y=\"35\" width=\"7\" height=\"7\" rx=\"2\" fill=\"#8FD3FF\"/><path d=\"M13 25 27 14\" stroke=\"#fff\" stroke-opacity=\".55\" stroke-width=\"3\" stroke-linecap=\"round\"/>", "plus": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"9\" y=\"7\" width=\"46\" height=\"46\" rx=\"14\" fill=\"url(#gB)\"/><path d=\"M32 20v20M22 30h20\" stroke=\"#fff\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><path d=\"M15 19a11 11 0 0 1 9-9\" stroke=\"#fff\" stroke-opacity=\".55\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>", "list": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"12\" y=\"10\" width=\"40\" height=\"47\" rx=\"8\" fill=\"url(#gW)\" stroke=\"#8FA6C6\" stroke-opacity=\".55\" stroke-width=\"1.6\"/><rect x=\"21\" y=\"5\" width=\"22\" height=\"11\" rx=\"5\" fill=\"url(#gB)\"/><circle cx=\"21\" cy=\"28\" r=\"3\" fill=\"url(#gA)\"/><circle cx=\"21\" cy=\"38\" r=\"3\" fill=\"url(#gG)\"/><circle cx=\"21\" cy=\"48\" r=\"3\" fill=\"url(#gP)\"/><path d=\"M29 28h14M29 38h14M29 48h9\" stroke=\"#8CA3C4\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>", "user": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M9 57c0-13 9-20 23-20s23 7 23 20z\" fill=\"url(#gB)\"/><circle cx=\"32\" cy=\"22\" r=\"12\" fill=\"url(#gW)\" stroke=\"#8FA6C6\" stroke-opacity=\".55\" stroke-width=\"1.6\"/><path d=\"M24 17a9 9 0 0 1 8-5\" stroke=\"#fff\" stroke-opacity=\".7\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>", "bell": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M32 9c-10 0-16 7-16 17v8l-5 9h42l-5-9v-8C48 16 42 9 32 9z\" fill=\"url(#gA)\"/><circle cx=\"32\" cy=\"53\" r=\"5.5\" fill=\"url(#gR)\"/><circle cx=\"32\" cy=\"8\" r=\"3.5\" fill=\"#F59E0B\"/><path d=\"M22 22c2-5 6-8 11-9\" stroke=\"#fff\" stroke-opacity=\".65\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>", "gear": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><circle cx=\"32\" cy=\"31\" r=\"20.5\" fill=\"none\" stroke=\"url(#gS)\" stroke-width=\"8\" stroke-dasharray=\"8 8.1\"/><circle cx=\"32\" cy=\"31\" r=\"16\" fill=\"url(#gS)\"/><circle cx=\"32\" cy=\"31\" r=\"7\" fill=\"url(#gN)\"/><path d=\"M21 24a13 13 0 0 1 9-7\" stroke=\"#fff\" stroke-opacity=\".8\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>", "wallet": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"7\" y=\"13\" width=\"50\" height=\"40\" rx=\"10\" fill=\"url(#gB)\"/><path d=\"M12 13h30l-4-6H21z\" fill=\"url(#gN)\"/><rect x=\"36\" y=\"28\" width=\"23\" height=\"15\" rx=\"7\" fill=\"url(#gA)\"/><circle cx=\"46\" cy=\"35.5\" r=\"3\" fill=\"#fff\"/><path d=\"M14 22a8 8 0 0 1 8-6\" stroke=\"#fff\" stroke-opacity=\".55\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>", "briefcase": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"22\" y=\"8\" width=\"20\" height=\"14\" rx=\"5\" fill=\"none\" stroke=\"url(#gN)\" stroke-width=\"4.5\"/><rect x=\"7\" y=\"17\" width=\"50\" height=\"38\" rx=\"10\" fill=\"url(#gA)\"/><path d=\"M7 33h50\" stroke=\"#D98200\" stroke-opacity=\".55\" stroke-width=\"3\"/><rect x=\"27\" y=\"28\" width=\"10\" height=\"10\" rx=\"3\" fill=\"url(#gW)\"/><path d=\"M14 25a7 7 0 0 1 7-4\" stroke=\"#fff\" stroke-opacity=\".6\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>", "paint": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"8\" y=\"8\" width=\"42\" height=\"18\" rx=\"8\" fill=\"url(#gR)\"/><path d=\"M14 14h26\" stroke=\"#fff\" stroke-opacity=\".55\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M50 17h4a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H32v8\" fill=\"none\" stroke=\"url(#gN)\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"27\" y=\"39\" width=\"10\" height=\"19\" rx=\"5\" fill=\"url(#gB)\"/>", "pipe": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M11 18h22a13 13 0 0 1 13 13v8\" fill=\"none\" stroke=\"url(#gS)\" stroke-width=\"13\" stroke-linejoin=\"round\"/><rect x=\"6\" y=\"9\" width=\"10\" height=\"18\" rx=\"4\" fill=\"url(#gN)\"/><rect x=\"38\" y=\"37\" width=\"16\" height=\"9\" rx=\"3.5\" fill=\"url(#gN)\"/><path d=\"M46 59c-4-5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6-6 11z\" fill=\"url(#gB)\"/><path d=\"M14 13h18\" stroke=\"#fff\" stroke-opacity=\".7\" stroke-width=\"3\" stroke-linecap=\"round\"/>", "bolt": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><circle cx=\"32\" cy=\"31\" r=\"25\" fill=\"url(#gN)\"/><path d=\"M37 8 19 35h11l-3 21 19-30H34z\" fill=\"url(#gA)\" stroke=\"#FFF1B0\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/>", "sparkle": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M26 7c2 13 7 19 20 21-13 2-18 8-20 21-2-13-7-19-20-21 13-2 18-8 20-21z\" fill=\"url(#gA)\"/><path d=\"M48 36c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z\" fill=\"url(#gB)\"/><circle cx=\"51\" cy=\"14\" r=\"5\" fill=\"url(#gP)\"/>", "bag": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M21 24c0-8 5-14 11-14s11 6 11 14\" fill=\"none\" stroke=\"url(#gN)\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><path d=\"M9 23h46l-3 31a5 5 0 0 1-5 4H17a5 5 0 0 1-5-4z\" fill=\"url(#gP)\"/><path d=\"M24 39c3 6 13 6 16 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M14 30l-1.5 14\" stroke=\"#fff\" stroke-opacity=\".45\" stroke-width=\"3\" stroke-linecap=\"round\"/>", "box": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M32 9 55 20v25L32 56 9 45V20z\" fill=\"url(#gA)\"/><path d=\"M32 9 55 20 32 31 9 20z\" fill=\"#FFE9A8\"/><path d=\"M55 20 32 31v25l23-11z\" fill=\"#E08A00\"/><path d=\"M21 14.5 44 25.5\" stroke=\"#fff\" stroke-opacity=\".75\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"49\" cy=\"15\" r=\"10\" fill=\"url(#gB)\"/><path d=\"M43.5 16.5 55 10.5 51.5 21.5 48.5 17.5z\" fill=\"#fff\"/>", "house": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"8\" y=\"30\" width=\"36\" height=\"27\" rx=\"5\" fill=\"url(#gW)\" stroke=\"#8FA6C6\" stroke-opacity=\".55\" stroke-width=\"1.6\"/><path d=\"M8 32 26 13l18 19\" fill=\"none\" stroke=\"url(#gR)\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"21\" y=\"40\" width=\"11\" height=\"17\" rx=\"4\" fill=\"url(#gB)\"/><rect x=\"11\" y=\"36\" width=\"7\" height=\"7\" rx=\"2\" fill=\"#8FD3FF\"/><circle cx=\"51\" cy=\"38\" r=\"10\" fill=\"url(#gG)\"/><rect x=\"49\" y=\"45\" width=\"4\" height=\"12\" rx=\"2\" fill=\"#9A6A33\"/>", "apps": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"7\" y=\"6\" width=\"24\" height=\"24\" rx=\"8\" fill=\"url(#gB)\"/><rect x=\"35\" y=\"6\" width=\"22\" height=\"24\" rx=\"8\" fill=\"url(#gA)\"/><rect x=\"7\" y=\"34\" width=\"24\" height=\"22\" rx=\"8\" fill=\"url(#gG)\"/><rect x=\"35\" y=\"34\" width=\"22\" height=\"22\" rx=\"8\" fill=\"url(#gP)\"/><path d=\"M12 14a7 7 0 0 1 7-4\" stroke=\"#fff\" stroke-opacity=\".6\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>", "card": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"5\" y=\"12\" width=\"54\" height=\"40\" rx=\"9\" fill=\"url(#gB)\"/><rect x=\"5\" y=\"21\" width=\"54\" height=\"9\" fill=\"url(#gN)\"/><rect x=\"12\" y=\"38\" width=\"16\" height=\"7\" rx=\"3.5\" fill=\"url(#gA)\"/><path d=\"M12 16h14\" stroke=\"#fff\" stroke-opacity=\".6\" stroke-width=\"3\" stroke-linecap=\"round\"/>", "shield": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M32 6 52 14v16c0 13-8 22-20 28C20 52 12 43 12 30V14z\" fill=\"url(#gG)\"/><path d=\"M32 6 52 14v16c0 13-8 22-20 28z\" fill=\"#0B7D55\" opacity=\".25\"/><path d=\"M22 31l7 7 13-14\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>", "mega": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M10 27h12l26-13v36L22 37H10z\" fill=\"url(#gA)\"/><rect x=\"8\" y=\"25\" width=\"14\" height=\"14\" rx=\"4\" fill=\"url(#gN)\"/><path d=\"M19 39l3 15h9l-3-15\" fill=\"url(#gB)\"/><path d=\"M53 25c4 5 4 12 0 17\" stroke=\"#7DD3FF\" stroke-width=\"4.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M28 24l14-7\" stroke=\"#fff\" stroke-opacity=\".6\" stroke-width=\"3\" stroke-linecap=\"round\"/>", "inbox": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M7 38 15 17h34l8 21v13a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6z\" fill=\"url(#gB)\"/><path d=\"M7 38h15a4 4 0 0 1 4 4 6 6 0 0 0 12 0 4 4 0 0 1 4-4h15\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".85\" stroke-width=\"3.5\"/><path d=\"M32 4v18M25 15l7 7 7-7\" fill=\"none\" stroke=\"url(#gA)\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"};
 Object.assign(ICONS,{"cap": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M16 32v11c0 5 7 9 16 9s16-4 16-9V32L32 40z\" fill=\"url(#gN)\"/><path d=\"M32 10 60 23 32 36 4 23z\" fill=\"url(#gB)\"/><path d=\"M32 10 60 23 32 36z\" fill=\"#1F6FEA\" opacity=\".35\"/><path d=\"M54 27v15\" stroke=\"url(#gA)\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><circle cx=\"54\" cy=\"45\" r=\"4.5\" fill=\"url(#gA)\"/><path d=\"M14 22 30 14\" stroke=\"#fff\" stroke-opacity=\".6\" stroke-width=\"3\" stroke-linecap=\"round\"/>", "book": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"6\" y=\"9\" width=\"52\" height=\"43\" rx=\"9\" fill=\"url(#gB)\"/><path d=\"M32 17c-5-3-13-4-20-2v30c7-2 15-1 20 2z\" fill=\"url(#gW)\"/><path d=\"M32 17c5-3 13-4 20-2v30c-7-2-15-1-20 2z\" fill=\"url(#gS)\"/><path d=\"M32 17v30\" stroke=\"#1F6FEA\" stroke-width=\"2.5\"/><path d=\"M16 24c4-1 8-1 12 1M16 31c4-1 8-1 12 1M36 25c4-2 8-2 12-1\" stroke=\"#8CA3C4\" stroke-width=\"2.5\" stroke-linecap=\"round\" fill=\"none\"/>"});
 Object.assign(ICONS,{"burger": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M10 28c0-11 10-18 22-18s22 7 22 18z\" fill=\"url(#gA)\"/><circle cx=\"24\" cy=\"19\" r=\"1.7\" fill=\"#FFF3C4\"/><circle cx=\"33\" cy=\"16\" r=\"1.7\" fill=\"#FFF3C4\"/><circle cx=\"41\" cy=\"22\" r=\"1.7\" fill=\"#FFF3C4\"/><path d=\"M8 31h48c0 3-3 5-6 5H14c-3 0-6-2-6-5z\" fill=\"url(#gG)\"/><rect x=\"9\" y=\"37\" width=\"46\" height=\"8\" rx=\"4\" fill=\"#8A4B2A\"/><path d=\"M10 47h44c0 6-5 10-11 10H21c-6 0-11-4-11-10z\" fill=\"url(#gA)\"/>", "cloche": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M8 44c0-14 10-24 24-24s24 10 24 24z\" fill=\"url(#gS)\"/><circle cx=\"32\" cy=\"16\" r=\"4.5\" fill=\"url(#gA)\"/><rect x=\"4\" y=\"44\" width=\"56\" height=\"7\" rx=\"3.5\" fill=\"url(#gN)\"/><path d=\"M16 38c1-6 5-10 10-12\" stroke=\"#fff\" stroke-opacity=\".85\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>", "lock": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><path d=\"M20 28v-7a12 12 0 0 1 24 0v7\" fill=\"none\" stroke=\"url(#gS)\" stroke-width=\"6\" stroke-linecap=\"round\"/><rect x=\"11\" y=\"28\" width=\"42\" height=\"28\" rx=\"9\" fill=\"url(#gA)\"/><circle cx=\"32\" cy=\"40\" r=\"4\" fill=\"#B45F00\"/><rect x=\"30\" y=\"41\" width=\"4\" height=\"8\" rx=\"2\" fill=\"#B45F00\"/>"});
+Object.assign(ICONS,{"chart": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"7\" y=\"34\" width=\"14\" height=\"22\" rx=\"5\" fill=\"url(#gB)\"/><rect x=\"25\" y=\"20\" width=\"14\" height=\"36\" rx=\"5\" fill=\"url(#gG)\"/><rect x=\"43\" y=\"7\" width=\"14\" height=\"49\" rx=\"5\" fill=\"url(#gA)\"/><path d=\"M9 26 28 13l17-7\" fill=\"none\" stroke=\"url(#gP)\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>", "users": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><circle cx=\"22\" cy=\"21\" r=\"10\" fill=\"url(#gW)\" stroke=\"#8FA6C6\" stroke-opacity=\".55\" stroke-width=\"1.6\"/><path d=\"M3 56c0-12 8-19 19-19s19 7 19 19z\" fill=\"url(#gB)\"/><circle cx=\"44\" cy=\"25\" r=\"8\" fill=\"url(#gA)\"/><path d=\"M31 56c0-9 5-15 14-15s14 6 14 15z\" fill=\"url(#gP)\"/>"});
 const ic=(n,s)=>ICONS[n]?`<svg class="i3" viewBox="0 0 64 64"${s?` width="${s}" height="${s}"`:''} aria-hidden="true">${ICONS[n]}</svg>`:'';
 const ico=(n,s)=>ICONS[n]?ic(n,s):`<span class="em">${esc(n||'')}</span>`;
 const CATICON={'Peinture':'paint','Plomberie':'pipe','Électricité':'bolt','Autre':'sparkle','DEAL-High':'bag','GP & colis':'box','Immobilier':'house','Cours à domicile':'cap','Restaurant & Fast-food':'burger'};
@@ -407,6 +428,7 @@ async function badges(){
   }else{
     b.top=(await api('/rest/v1/topups?select=id&status=eq.en_attente')).length;
     b.kyc=(await rpc('kyc_queue')).length;
+    b.val=b.top+b.kyc;
   }
   B=b;
   document.querySelectorAll('.bar [data-t]').forEach(n=>{
@@ -450,7 +472,7 @@ function navFor(role){
   return role==='client'?[['home','home','Accueil'],['new','plus','Demander'],['mine','list','Activité'],['me','user','Profil']]
   :role==='lister'?[['home','home','Accueil'],['ann','mega','Annonces'],['rec','inbox','Demandes'],['wallet','wallet','Solde'],['me','user','Profil']]
   :role==='artisan'?[['home','home','Accueil'],['open','bell','Demandes'],['quotes','briefcase','Devis'],['wallet','wallet','Solde'],['me','user','Profil']]
-  :[['top','card','Recharges'],['kyc','shield','Identités'],['me','user','Profil']];
+  :[['dash','chart','Dashboard'],['val','shield','Validations'],['usr','users','Membres'],['fin','card','Finances'],['me','user','Profil']];
 }
 function shell(inner){
   const tot=Object.values(B).reduce((x,y)=>x+y,0);
@@ -637,7 +659,7 @@ ${f('🪪 Comment être vérifié ?','Dans Profil, touche « Scanner mon visage 
 ${f('🤝 Comment payer le prestataire ?','Directement, à la fin du travail, par Wave, Orange Money ou en espèces. Mibévla ne détient pas l’argent des clients.')}
 ${f('📄 Conditions d’utilisation (version provisoire)','<b>1. Rôle.</b> Mibévla met en relation des clients et des prestataires. Mibévla n’est pas partie aux contrats conclus entre eux et ne garantit ni l’exécution des prestations, ni la qualité, la livraison ou la conformité des biens et colis.<br><b>2. Compte.</b> Les informations fournies doivent être exactes. Un compte par personne. Les prestataires sont vérifiés par selfie et pièce d’identité.<br><b>3. Commission.</b> Le crédit du portefeuille sert uniquement à payer la commission de Mibévla. Il ne peut être ni retiré ni transféré.<br><b>4. Paiement.</b> Il se fait directement entre client et prestataire. Les numéros sont partagés seulement après le choix du prestataire et le prélèvement de la commission ; il est interdit de contourner ce principe.<br><b>5. Colis et articles.</b> Il est interdit de proposer ou transporter des armes, drogues, produits contrefaits ou tout objet interdit par la loi.<br><b>6. Données personnelles.</b> Mibévla collecte nom, téléphone et, pour les prestataires, selfie et pièce d’identité, afin de fournir le service et de vérifier l’identité. Ces données ne sont pas vendues. Tu peux demander l’accès, la correction ou la suppression de tes données via l’assistance WhatsApp.<br><b>7. Comportement.</b> Les avis et messages doivent rester respectueux. Tout abus ou fraude peut entraîner la suspension du compte.')}
 </div>
-<p class="mut" style="text-align:center">Mibévla · version 8.0</p>
+<p class="mut" style="text-align:center">Mibévla · version 9.0</p>
 <button class="btn g" data-a="out">Déconnexion</button>`;
 }
 const CO_RAW='SN|Sénégal|221|a;BJ|Bénin|229|a;BF|Burkina Faso|226|a;CV|Cap-Vert|238|a;CI|Côte d’Ivoire|225|a;GM|Gambie|220|a;GH|Ghana|233|a;GN|Guinée|224|a;GW|Guinée-Bissau|245|a;LR|Liberia|231|a;ML|Mali|223|a;MR|Mauritanie|222|a;NE|Niger|227|a;NG|Nigeria|234|a;SL|Sierra Leone|232|a;TG|Togo|228|a;CM|Cameroun|237|a;CF|Centrafrique|236|a;CG|Congo|242|a;CD|RD Congo|243|a;GA|Gabon|241|a;GQ|Guinée équatoriale|240|a;TD|Tchad|235|a;ST|Sao Tomé-et-Príncipe|239|a;AO|Angola|244|a;BI|Burundi|257|a;FR|France|33|i;BE|Belgique|32|i;CH|Suisse|41|i;DE|Allemagne|49|i;IT|Italie|39|i;ES|Espagne|34|i;PT|Portugal|351|i;GB|Royaume-Uni|44|i;NL|Pays-Bas|31|i;LU|Luxembourg|352|i;IE|Irlande|353|i;SE|Suède|46|i;NO|Norvège|47|i;DK|Danemark|45|i;AT|Autriche|43|i;PL|Pologne|48|i;GR|Grèce|30|i;TR|Turquie|90|i;US|États-Unis|1|i;CA|Canada|1|i;BR|Brésil|55|i;MX|Mexique|52|i;AE|Émirats arabes unis|971|i;SA|Arabie saoudite|966|i;QA|Qatar|974|i;CN|Chine|86|i;IN|Inde|91|i;JP|Japon|81|i';
@@ -1008,6 +1030,83 @@ async function newListing(f){
   await rpc('create_listing',a);
   msg('Annonce publiée.',1);render();
 }
+const greet=()=>{const h=new Date().getHours();return h<5||h>=18?'Bonsoir':'Bonjour'};
+function showWelcome(){
+  try{sessionStorage.setItem('mbw','1')}catch(e){}
+  const o=document.createElement('div');o.className='wel';o.id='wel';
+  o.innerHTML=`<div class="welb">${LOGO}<p class="wels">${greet()} · ${new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</p><h1>Bienvenue Monsieur le Directeur<br><span>${esc(P.full_name)}</span><br>dans le Dashboard</h1><button class="btn" data-a="welx">Entrer</button></div>`;
+  document.body.appendChild(o);
+  setTimeout(()=>{const e=$('#wel');if(e){e.classList.add('out');setTimeout(()=>{const x=$('#wel');if(x)x.remove()},700)}},6000);
+}
+const barsSvg=(arr,color)=>{const mx=Math.max(1,...arr.map(x=>x.n)),w=300,h=84,bw=w/Math.max(1,arr.length);return `<svg class="bars" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${arr.map((x,i)=>{const hh=Math.max(2,(x.n/mx)*h);return `<rect x="${(i*bw+2).toFixed(1)}" y="${(h-hh).toFixed(1)}" width="${(bw-4).toFixed(1)}" height="${hh.toFixed(1)}" rx="3" fill="${color}"/>`}).join('')}</svg><div class="bl"><span>${esc(arr[0]?arr[0].d:'')}</span><span>${esc(arr.length?arr[arr.length-1].d:'')}</span></div>`};
+const kc=(ico,n,l,sub,t)=>`<button class="kc" ${t?`data-a="tab" data-t="${t}"`:'disabled'}>${ic(ico,34)}<b>${n}</b><span>${l}</span>${sub?`<small>${sub}</small>`:''}</button>`;
+async function dashView(){
+  const st=await rpc('admin_stats');
+  const u=st.users||{},m=st.money||{},rq=st.requests||{},dl=st.deals||{},ls=st.listings||{};
+  const sg=(st.series||{}).signups||[],rv=(st.series||{}).revenue||[];
+  const sum=(a,i,j)=>a.slice(i,j).reduce((x,y)=>x+Number(y.n||0),0);
+  const last7=sum(rv,7,14),prev7=sum(rv,0,7),trend=prev7>0?Math.round((last7-prev7)/prev7*100):null,proj=Math.round(last7/7*30);
+  const dues=Number(m.dues_total||0),com=Number(m.commissions_total||0);
+  const health=Math.max(0,Math.min(100,100-(u.kyc_pending||0)*3-(m.topups_pending||0)*3-(m.blocked||0)*5-(dues>0&&com>0?Math.min(25,Math.round(dues/com*25)):0)));
+  const ins=[],sup=st.supply||{},dem=st.demand||{};
+  if(u.kyc_pending)ins.push(['🪪',`${u.kyc_pending} profil(s) attendent la validation d’identité.`,'val','Valider']);
+  if(m.topups_pending)ins.push(['💳',`${m.topups_pending} recharge(s) à confirmer (${fcfa(m.topups_pending_amount)}).`,'val','Confirmer']);
+  if(dues>0)ins.push(['⏳',`${fcfa(dues)} de commissions à recouvrer${m.blocked?' · '+m.blocked+' prestataire(s) bloqué(s)':''}.`,'usr','Relancer']);
+  Object.keys(dem).sort((a,b)=>dem[b]-dem[a]).slice(0,2).forEach(t=>{const n=sup[t]||0;if(n*4<dem[t])ins.push(['📈',`Forte demande en ${t} : ${dem[t]} demande(s) en 30 jours pour ${n} prestataire(s). Recrute dans cette catégorie.`,'usr','Membres'])});
+  TR.filter(t=>MODCAT[t]&&!(sup[t]>0)).forEach(t=>ins.push(['🧭',`Aucun prestataire en « ${t} » pour l’instant.`,'usr','Membres']));
+  if(trend!==null)ins.push([trend>=0?'🚀':'📉',`Commissions des 7 derniers jours : ${trend>=0?'+':''}${trend} % par rapport à la semaine précédente.`,'fin','Détails']);
+  ins.push(['🔮',`Projection sur 30 jours : environ ${fcfa(proj)} de commissions, au rythme actuel.`,'fin','Finances']);
+  const lk=Object.keys(ls).map(k=>`${esc({deal:'DEAL-High',gp:'GP',immo:'Immobilier',cours:'Cours',food:'Food',book:'Livres'}[k]||k)} ${ls[k]}`).join(' · ');
+  return `<div class="dh"><p class="wels">${greet()} · ${new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</p><h2>Bienvenue Monsieur le Directeur<br><span>${esc(P.full_name)}</span><br>dans le Dashboard</h2>
+<div class="hs"><div class="hr" style="--p:${health}"><b>${health}</b></div><div><b>Santé de la plateforme</b><p class="mut" style="margin:2px 0 0">${health>=80?'Excellente : tout est sous contrôle.':health>=50?'Correcte : quelques points demandent ton attention.':'À surveiller : des actions urgentes t’attendent.'}</p></div></div></div>
+<div class="kg">${kc('users',(u.clients||0)+(u.providers||0),'Membres',`${u.clients||0} clients · ${u.providers||0} prestataires · +${u.new7||0} cette semaine`,'usr')}${kc('wallet',fcfa(com),'Commissions encaissées',`${fcfa(m.commissions_7d||0)} sur 7 jours`,'fin')}${kc('shield',(u.kyc_pending||0)+(m.topups_pending||0),'À valider',`${u.kyc_pending||0} identités · ${m.topups_pending||0} recharges`,'val')}${kc('inbox',dl.interests_ok||0,'Mises en relation',`${dl.interests_pending||0} en attente · ${dl.quotes||0} devis`,'')}${kc('list',rq.open||0,'Demandes ouvertes',`${rq.done||0} terminées sur ${rq.total||0}`,'')}${kc('mega',Object.values(ls).reduce((a,b)=>a+Number(b),0),'Annonces actives',lk||'—','val')}</div>
+<div class="card"><h3>Inscriptions · 14 jours</h3>${barsSvg(sg,'#2CC4FF')}</div>
+<div class="card"><h3>Commissions · 14 jours</h3>${barsSvg(rv,'#3DDC97')}</div>
+<div class="card"><h3>💡 Pistes et alertes</h3>${ins.map(i=>`<div class="act"><div class="ci">${i[0]}</div><div style="flex:1"><span>${esc(i[1])}</span></div><button class="mini" data-a="tab" data-t="${i[2]}">${esc(i[3])}</button></div>`).join('')}</div>
+<div class="qa"><button data-a="tab" data-t="val"><i>🪪</i>Valider</button><button data-a="tab" data-t="usr"><i>👥</i>Membres</button><button data-a="admcsv"><i>📤</i>Export CSV</button><button data-a="tab" data-t="fin"><i>💰</i>Finances</button></div>`;
+}
+let VQ='kyc',UQ='';
+async function annModView(){
+  const r=await rpc('admin_listings',{p_limit:40});
+  if(!r.length)return '<div class="card"><b>Aucune annonce publiée.</b></div>';
+  return r.map(l=>`<div class="card"><span class="tag">${esc(l.kind)}</span> <span class="mut">${esc(l.status)}</span><p><b>${esc(l.title)}</b> · ${fcfa(l.price)}<br><span class="mut">${esc(l.owner_name)} · ${dt(l.created_at)}</span></p><div class="two">${l.status!=='active'?`<button class="btn s" data-a="admls" data-id="${esc(l.id)}" data-s="active">Réactiver</button>`:`<button class="btn s g" data-a="admls" data-id="${esc(l.id)}" data-s="paused">Mettre en pause</button>`}${l.status!=='closed'?`<button class="btn s g" data-a="admls" data-id="${esc(l.id)}" data-s="closed">Clôturer</button>`:''}</div></div>`).join('');
+}
+async function valView(){
+  const body=VQ==='kyc'?await kycView():VQ==='top'?await topView():await annModView();
+  const ch=(k,l,n)=>`<button class="chp${VQ===k?' on':''}" data-a="vq" data-v="${k}">${l}${n?' ('+n+')':''}</button>`;
+  return `<div class="chips">${ch('kyc','🪪 Identités',B.kyc)}${ch('top','💳 Recharges',B.top)}${ch('ann','📢 Annonces',0)}</div>${body}`;
+}
+async function usrView(){
+  const r=await rpc('admin_users',{p_q:UQ});
+  return `<form data-f="usq" class="card two"><input name="q" type="search" value="${esc(UQ)}" placeholder="Nom, téléphone ou catégorie" aria-label="Rechercher un membre"><button class="btn s" style="margin:0">OK</button></form>
+${r.length?r.map(x=>`<div class="card"><div class="who"><div class="av sm">${esc((x.full_name||'?').charAt(0).toUpperCase())}</div><div style="flex:1"><b>${esc(x.full_name)}</b>${x.verified?' <span class="tag">✔ Vérifié</span>':''}<br><span class="mut">${esc(x.role==='client'?'Client':(x.trade||'Prestataire'))} · ${esc(x.phone||'')}</span></div></div>
+${x.role==='artisan'?`<p>💰 <b class="${(x.balance||0)<0?'minus':'plus'}">${fcfa(x.balance||0)}</b> <span class="mut">· identité : ${esc(x.kyc_status)}</span></p>`:''}
+<div class="two"><button class="btn s ${x.verified?'g':''}" data-a="admver" data-id="${esc(x.id)}" data-ok="${x.verified?0:1}">${x.verified?'Retirer le badge':'✔ Vérifier'}</button>${x.role==='artisan'?`<button class="btn s g" data-a="admcr" data-id="${esc(x.id)}" data-n="${esc(x.full_name)}">💰 Créditer</button>`:''}<button class="btn s g" data-a="admpin" data-id="${esc(x.id)}">🔑 PIN</button></div></div>`).join(''):'<div class="card"><b>Aucun membre trouvé.</b></div>'}`;
+}
+async function finView(){
+  const [st,tx]=await Promise.all([rpc('admin_stats'),rpc('admin_tx',{p_days:7})]);
+  const m=st.money||{},rv=(st.series||{}).revenue||[];
+  const cell=(l,v,c)=>`<div class="card" style="flex:1;min-width:140px;margin:0"><span class="mut">${l}</span><br><b class="${c||''}" style="font-size:19px">${v}</b></div>`;
+  return `<div class="two" style="flex-wrap:wrap">${cell('Commissions totales',fcfa(m.commissions_total||0),'plus')}${cell('Sur 7 jours',fcfa(m.commissions_7d||0),'plus')}</div>
+<div class="two" style="flex-wrap:wrap;margin-top:10px">${cell('Recharges cumulées',fcfa(m.recharges_total||0))}${cell('À recouvrer',fcfa(m.dues_total||0),(m.dues_total||0)>0?'minus':'')}</div>
+<div class="two" style="flex-wrap:wrap;margin-top:10px">${cell('Soldes détenus',fcfa(m.balance_total||0))}${cell('Prestataires bloqués',m.blocked||0,(m.blocked||0)>0?'minus':'')}</div>
+<div class="card"><h3>Commissions · 14 jours</h3>${barsSvg(rv,'#3DDC97')}</div>
+<button class="btn" data-a="admcsv">📤 Exporter les transactions (CSV, 30 jours)</button>
+<div class="card"><h3>Dernières opérations</h3>${tx.length?tx.slice(0,25).map(t=>`<div class="row"><span>${esc(t.name)} · ${esc(t.kind)}<br><span class="mut">${dt(t.created_at)}${t.note?' · '+esc(t.note):''}</span></span><span class="${t.amount>0?'plus':'minus'}">${t.amount>0?'+':''}${fcfa(t.amount)}</span></div>`).join(''):'<p class="mut">Aucune opération sur 7 jours.</p>'}</div>`;
+}
+async function admCreditSubmit(f){
+  const v=Object.fromEntries(new FormData(f));
+  await rpc('admin_adjust_wallet',{p_user:f.dataset.id,p_amount:parseInt(v.amount,10),p_note:v.note||''});
+  sheet('');msg('Portefeuille mis à jour.',1);render();
+}
+async function admCsv(){
+  const r=await rpc('admin_tx',{p_days:30});
+  const rows=[['Date','Membre','Type','Montant','Note']].concat(r.map(x=>[x.created_at,x.name,x.kind,x.amount,x.note||'']));
+  const csv=rows.map(c=>c.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+  const l=document.createElement('a');l.href=url;l.download='mibevla-transactions.csv';document.body.appendChild(l);l.click();l.remove();
+  msg('Export prêt : '+r.length+' opération(s).',1);
+}
 async function topView(){
   const r=await api('/rest/v1/topups?select=*,profiles:artisan_id(full_name)&status=eq.en_attente&order=created_at.asc');
   if(!r.length)return '<div class="card"><b>Aucune recharge en attente.</b></div>';
@@ -1024,8 +1123,8 @@ async function kycView(){
 <p class="mut">Compare le visage du selfie avec la photo de la pièce, et vérifie que le nom correspond.</p>
 <div class="two"><button class="btn s" data-a="kycdec" data-u="${esc(x.id)}" data-ok="1">Valider</button><button class="btn s g" data-a="kycdec" data-u="${esc(x.id)}" data-ok="0">Refuser</button></div></div>`).join('');
 }
-const VIEWS={client:{home:homeView,new:newView,mine:mineView,me:meView,set:setView,svc:svcView,deal:dealView,gp:gpView,immo:immoView,cours:coursView,foodh:()=>foodView('high'),foodm:()=>foodView('middle')},lister:{home:homeView,ann:annView,rec:recView,wallet:walletView,me:meView,set:setView},artisan:{home:homeView,open:openView,quotes:quotesView,wallet:walletView,me:meView,set:setView},admin:{top:topView,kyc:kycView,me:meView,set:setView}};
-const DEF={client:'home',artisan:'home',lister:'home',admin:'top'};
+const VIEWS={client:{home:homeView,new:newView,mine:mineView,me:meView,set:setView,svc:svcView,deal:dealView,gp:gpView,immo:immoView,cours:coursView,foodh:()=>foodView('high'),foodm:()=>foodView('middle')},lister:{home:homeView,ann:annView,rec:recView,wallet:walletView,me:meView,set:setView},artisan:{home:homeView,open:openView,quotes:quotesView,wallet:walletView,me:meView,set:setView},admin:{dash:dashView,val:valView,usr:usrView,fin:finView,me:meView,set:setView}};
+const DEF={client:'home',artisan:'home',lister:'home',admin:'dash'};
 async function render(){
   clearInterval(carT);
   const a=$('#app');
@@ -1046,6 +1145,7 @@ async function render(){
   try{a.querySelector('main').innerHTML=await V[tab]()}
   catch(e){a.querySelector('main').innerHTML='<p class="err">'+esc(e.message)+'</p>'}
   if(tab==='home')startCar();
+  if(P.role==='admin'){let w='';try{w=sessionStorage.getItem('mbw')}catch(e){}if(!w)showWelcome()}
   badges().catch(()=>{});
 }
 async function doAuth(f){
@@ -1125,7 +1225,7 @@ async function setAvatar(inp){
 document.addEventListener('submit',async e=>{
   e.preventDefault();
   const f=e.target,b=f.querySelector('button');
-  const fn={auth:doAuth,req:newReq,quote:sendQuote,review:sendReview,profile:saveProfile,topup:sendTopup,cq:(f)=>{const v=Object.fromEntries(new FormData(f));CQ.q=v.q||'';render()},fq:(f)=>{const v=Object.fromEntries(new FormData(f));FQ[f.dataset.t].q=v.q||'';render()},spadd:spAddSubmit,bq:(f)=>{const v=Object.fromEntries(new FormData(f));(f.dataset.k==='deal'?DQ:IQ).q=v.q||'';render()},interest:sendInterest,newl:newListing,wfilter:(f)=>{const v=Object.fromEntries(new FormData(f));WF={from:v.from,to:v.to};render()}}[f.dataset.f];
+  const fn={auth:doAuth,req:newReq,quote:sendQuote,review:sendReview,profile:saveProfile,topup:sendTopup,cq:(f)=>{const v=Object.fromEntries(new FormData(f));CQ.q=v.q||'';render()},fq:(f)=>{const v=Object.fromEntries(new FormData(f));FQ[f.dataset.t].q=v.q||'';render()},spadd:spAddSubmit,usq:(f)=>{UQ=new FormData(f).get('q')||'';render()},admcr:admCreditSubmit,bq:(f)=>{const v=Object.fromEntries(new FormData(f));(f.dataset.k==='deal'?DQ:IQ).q=v.q||'';render()},interest:sendInterest,newl:newListing,wfilter:(f)=>{const v=Object.fromEntries(new FormData(f));WF={from:v.from,to:v.to};render()}}[f.dataset.f];
   if(!fn||(b&&b.disabled))return;
   if(b)b.disabled=true;
   try{await fn(f)}catch(err){msg(err.message)}
@@ -1144,6 +1244,13 @@ document.addEventListener('click',async e=>{
     else if(a==='pin'){let p=getPins();if(p.includes(d.id))p=p.filter(x=>x!==d.id);else if(p.length>=3){msg('3 favoris maximum.');return}else p.push(d.id);setPins(p);render()}
     else if(a==='bcat'){(d.k==='deal'?DQ:IQ).cat=d.v==='Tous'?'':d.v;render()}
     else if(a==='bmode'){IQ.mode=d.v==='Tous'?'':d.v;render()}
+    else if(a==='welx'){const e=$('#wel');if(e)e.remove()}
+    else if(a==='vq'){VQ=d.v;render()}
+    else if(a==='admls'){await rpc('admin_set_listing_status',{p_id:d.id,p_status:d.s});msg('Annonce mise à jour.',1);render()}
+    else if(a==='admver'){await rpc('admin_set_verified',{p_user:d.id,p_ok:d.ok==='1'});msg(d.ok==='1'?'Profil vérifié.':'Badge retiré.',1);render()}
+    else if(a==='admcr'){sheet(`<h3>Créditer ${esc(d.n)}</h3><form data-f="admcr" data-id="${esc(d.id)}"><label>Montant en FCFA (négatif pour débiter)</label><input name="amount" type="number" required><label>Motif</label><input name="note" placeholder="Ex : bonus de bienvenue"><button class="btn">Valider</button></form><button class="lnk" data-a="sheetx">Annuler</button>`)}
+    else if(a==='admpin'){if(confirm('Réinitialiser les codes PIN de ce membre ?')){const n=await rpc('admin_reset_pin',{p_user:d.id});msg(n+' code(s) PIN réinitialisé(s).',1)}}
+    else if(a==='admcsv')await admCsv();
     else if(a==='spaces'){if(!SP.length){msg('Les espaces seront disponibles après la mise à jour de la base de données.');return}SPSHOW=true;SPEDIT=false;render()}
     else if(a==='spmode'){SPEDIT=!SPEDIT;render()}
     else if(a==='spopen')await openSpaceFlow(d.id);
@@ -1175,7 +1282,7 @@ document.addEventListener('click',async e=>{
     else if(a==='invite'){const u=location.origin+location.pathname;if(navigator.share){try{await navigator.share({title:'Mibévla',text:'Trouve le bon prestataire à Dakar avec Mibévla.',url:u})}catch(x){}}else{try{await navigator.clipboard.writeText(u);msg('Lien copié.',1)}catch(x){msg(u)}}}
     else if(a==='cancel'){if(confirm('Annuler cette demande ?')){await api('/rest/v1/requests?id=eq.'+encodeURIComponent(d.r),{m:'PATCH',h:{Prefer:'return=minimal'},b:{status:'annulée'}});msg('Demande annulée.',1);render()}}
     else if(a==='closecar'){PRH=1;render()}
-    else if(a==='bell'){tab=Object.keys(B).find(k=>B[k])||'home';render()}
+    else if(a==='bell'){tab=P.role==='admin'?(B.val?'val':'dash'):(Object.keys(B).find(k=>B[k])||'home');render()}
     else if(a==='eye'){SHOWBAL=!SHOWBAL;try{localStorage.setItem('mbv',SHOWBAL?'1':'0')}catch(x){}render()}
     else if(a==='online'){await patchMe({online:!P.online});render()}
     else if(a==='done')await finish(d.r);
