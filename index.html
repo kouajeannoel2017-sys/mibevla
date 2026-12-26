@@ -278,6 +278,7 @@ html[data-theme=light] .dh{background:linear-gradient(135deg,#E8F2FF,#D5E6FB)}
 .kc small{font-size:11px;color:var(--m);line-height:1.3}
 .bars{width:100%;height:84px;display:block;margin:8px 0 2px}
 .bl{display:flex;justify-content:space-between;font-size:11px;color:var(--m)}
+.li img.cov,.li .ph0.cov{height:190px}
 </style>
 </head>
 <body>
@@ -287,14 +288,14 @@ html[data-theme=light] .dh{background:linear-gradient(135deg,#E8F2FF,#D5E6FB)}
 <script>
 const U='https://legfsrctsgwmohklfvno.supabase.co';
 const K='sb_publishable_wGf9yVCh_tYMQh1OK4n4KA_D6_ZZDFz';
-const DEFC=[['Peinture','🎨','Ex : repeindre un salon de 20 m², murs et plafond'],['Plomberie','🔧','Ex : fuite sous l’évier, installation d’un chauffe-eau'],['Électricité','⚡','Ex : panne de courant, pose de prises et d’un tableau'],['Immobilier','🏡','Ex : je cherche une maison à louer ou à acheter : quartier, budget, nombre de chambres'],['GP & colis','📦','Ex : colis de 5 kg Dakar → Paris, départ avant le 20 janvier'],['DEAL-High','🛍️','Vends tes articles : téléphones, ordinateurs, véhicules…'],['Autre','✨','Décris précisément ton besoin'],['Cours à domicile','🎓','Propose tes cours à domicile aux parents d’élèves'],['Restaurant & Fast-food','🍔','Présente tes plats, ton restaurant ou ton fast-food']];
+const DEFC=[['Peinture','🎨','Ex : repeindre un salon de 20 m², murs et plafond'],['Plomberie','🔧','Ex : fuite sous l’évier, installation d’un chauffe-eau'],['Électricité','⚡','Ex : panne de courant, pose de prises et d’un tableau'],['Immobilier','🏡','Ex : je cherche une maison à louer ou à acheter : quartier, budget, nombre de chambres'],['GP & colis','📦','Ex : colis de 5 kg Dakar → Paris, départ avant le 20 janvier'],['DEAL-High','🛍️','Vends tes articles : téléphones, ordinateurs, véhicules…'],['Autre','✨','Décris précisément ton besoin'],['Cours à domicile','🎓','Propose tes cours à domicile aux parents d’élèves'],['Restaurant & Fast-food','🍔','Présente tes plats, ton restaurant ou ton fast-food'],['Auteur','📚','Publie tes ouvrages littéraires et scientifiques']];
 const TR=[],EM={},HINT={};
 function setCats(l){TR.length=0;Object.keys(EM).forEach(k=>{delete EM[k]});l.forEach(c=>{TR.push(c.name);EM[c.name]=c.emoji||'🧩';HINT[c.name]=c.hint||''})}
 setCats(DEFC.map(c=>({name:c[0],emoji:c[1],hint:c[2]})));
 const getTheme=()=>{try{return localStorage.getItem('mbt')||'dark'}catch(e){return 'dark'}};
 function applyTheme(){const m=getTheme(),eff=m==='auto'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'):m;document.documentElement.setAttribute('data-theme',eff);const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=eff==='light'?'#F3F7FC':'#07111F'}
-const MODCAT={'DEAL-High':'deal','GP & colis':'gp','Immobilier':'immo','Cours à domicile':'cours','Restaurant & Fast-food':'food'};
-const MODS=[{id:'req',ico:'pipe',name:'Artisans & Services',sub:'Peinture, plomberie, électricité…',tab:'new'},{id:'deal',ico:'bag',name:'DEAL-High',sub:'Téléphones, ordinateurs, véhicules…',tab:'deal',isNew:1},{id:'gp',ico:'box',name:'GP & Colis',sub:'Envoie un colis à l’étranger',tab:'gp',isNew:1},{id:'immo',ico:'house',name:'Immobilier',sub:'Maisons, appartements, terrains',tab:'immo',isNew:1},{id:'cours',ico:'cap',name:'Cours à domicile',sub:'Professeurs vérifiés : collège, lycée, université',tab:'cours',isNew:1},{id:'foodh',ico:'cloche',name:'Food High',sub:'Restaurants haut de gamme',tab:'foodh',isNew:1},{id:'foodm',ico:'burger',name:'Food Middle',sub:'Restaurants et fast-foods du quotidien',tab:'foodm',isNew:1},{id:'lib',ico:'book',name:'Bibliothèque',sub:'Ouvrages littéraires et scientifiques',tab:'',soon:1},{id:'pay',ico:'card',name:'Paiement',sub:'Payer en ligne',tab:'',soon:1}];
+const MODCAT={'DEAL-High':'deal','GP & colis':'gp','Immobilier':'immo','Cours à domicile':'cours','Restaurant & Fast-food':'food','Auteur':'book'};
+const MODS=[{id:'req',ico:'pipe',name:'Artisans & Services',sub:'Peinture, plomberie, électricité…',tab:'new'},{id:'deal',ico:'bag',name:'DEAL-High',sub:'Téléphones, ordinateurs, véhicules…',tab:'deal',isNew:1},{id:'gp',ico:'box',name:'GP & Colis',sub:'Envoie un colis à l’étranger',tab:'gp',isNew:1},{id:'immo',ico:'house',name:'Immobilier',sub:'Maisons, appartements, terrains',tab:'immo',isNew:1},{id:'cours',ico:'cap',name:'Cours à domicile',sub:'Professeurs vérifiés : collège, lycée, université',tab:'cours',isNew:1},{id:'foodh',ico:'cloche',name:'Food High',sub:'Restaurants haut de gamme',tab:'foodh',isNew:1},{id:'foodm',ico:'burger',name:'Food Middle',sub:'Restaurants et fast-foods du quotidien',tab:'foodm',isNew:1},{id:'lib',ico:'book',name:'Bibliothèque',sub:'Ouvrages littéraires et scientifiques',tab:'lib',isNew:1},{id:'pay',ico:'card',name:'Paiement',sub:'Payer en ligne',tab:'',soon:1}];
 const DEAL_CATS=['Téléphones','Ordinateurs','Véhicules','Autres'];
 const REQC=()=>TR.filter(t=>!MODCAT[t]);
 const rk=()=>P.role==='artisan'&&MODCAT[P.trade]?'lister':P.role;
@@ -310,7 +311,7 @@ Object.assign(ICONS,{"burger": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" 
 Object.assign(ICONS,{"chart": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><rect x=\"7\" y=\"34\" width=\"14\" height=\"22\" rx=\"5\" fill=\"url(#gB)\"/><rect x=\"25\" y=\"20\" width=\"14\" height=\"36\" rx=\"5\" fill=\"url(#gG)\"/><rect x=\"43\" y=\"7\" width=\"14\" height=\"49\" rx=\"5\" fill=\"url(#gA)\"/><path d=\"M9 26 28 13l17-7\" fill=\"none\" stroke=\"url(#gP)\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>", "users": "<ellipse cx=\"32\" cy=\"59\" rx=\"18\" ry=\"3\" fill=\"#000\" opacity=\".22\"/><circle cx=\"22\" cy=\"21\" r=\"10\" fill=\"url(#gW)\" stroke=\"#8FA6C6\" stroke-opacity=\".55\" stroke-width=\"1.6\"/><path d=\"M3 56c0-12 8-19 19-19s19 7 19 19z\" fill=\"url(#gB)\"/><circle cx=\"44\" cy=\"25\" r=\"8\" fill=\"url(#gA)\"/><path d=\"M31 56c0-9 5-15 14-15s14 6 14 15z\" fill=\"url(#gP)\"/>"});
 const ic=(n,s)=>ICONS[n]?`<svg class="i3" viewBox="0 0 64 64"${s?` width="${s}" height="${s}"`:''} aria-hidden="true">${ICONS[n]}</svg>`:'';
 const ico=(n,s)=>ICONS[n]?ic(n,s):`<span class="em">${esc(n||'')}</span>`;
-const CATICON={'Peinture':'paint','Plomberie':'pipe','Électricité':'bolt','Autre':'sparkle','DEAL-High':'bag','GP & colis':'box','Immobilier':'house','Cours à domicile':'cap','Restaurant & Fast-food':'burger'};
+const CATICON={'Peinture':'paint','Plomberie':'pipe','Électricité':'bolt','Autre':'sparkle','DEAL-High':'bag','GP & colis':'box','Immobilier':'house','Cours à domicile':'cap','Restaurant & Fast-food':'burger','Auteur':'book'};
 const catIc=(t,s)=>CATICON[t]?ic(CATICON[t],s):`<span class="em">${esc(EM[t]||'🧩')}</span>`;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -478,7 +479,7 @@ function shell(inner){
   const tot=Object.values(B).reduce((x,y)=>x+y,0);
   return `<header class="top"><div class="logo">${LOGO}<b>MIB<em>É</em>VLA</b></div><div><button class="ic" data-a="bell" aria-label="Notifications">${ic('bell')}${tot?`<span class="bd">${tot}</span>`:''}</button><button class="ic" data-a="tab" data-t="set" aria-label="Réglages">${ic('gear')}</button></div></header>
 <main>${inner}</main>
-<nav class="bar">${navFor(rk()).map(t=>`<button data-a="tab" data-t="${t[0]}" class="${tab===t[0]||(t[0]==='home'&&['svc','deal','gp','immo','cours','foodh','foodm'].includes(tab))?'on':''}"><i>${ic(t[1])}</i>${t[2]}${B[t[0]]?`<span class="bd">${B[t[0]]}</span>`:''}</button>`).join('')}</nav>`;
+<nav class="bar">${navFor(rk()).map(t=>`<button data-a="tab" data-t="${t[0]}" class="${tab===t[0]||(t[0]==='home'&&['svc','deal','gp','immo','cours','foodh','foodm','lib'].includes(tab))?'on':''}"><i>${ic(t[1])}</i>${t[2]}${B[t[0]]?`<span class="bd">${B[t[0]]}</span>`:''}</button>`).join('')}</nav>`;
 }
 const tile=(i,l,t,n,soon,isNew)=>`<button class="tile${soon?' soon':''}" ${soon?'disabled':`data-a="tab" data-t="${t}"`}><i>${ico(i)}</i><span>${l}</span>${soon?'<em>Bientôt</em>':isNew?'<em class="nv">NOUVEAU</em>':n?`<b class="bd2">${n}</b>`:''}</button>`;
 const ttile=t=>`<button class="tile" data-a="trade" data-tr="${t}"><i>${catIc(t)}</i><span>${t}</span></button>`;
@@ -659,7 +660,7 @@ ${f('🪪 Comment être vérifié ?','Dans Profil, touche « Scanner mon visage 
 ${f('🤝 Comment payer le prestataire ?','Directement, à la fin du travail, par Wave, Orange Money ou en espèces. Mibévla ne détient pas l’argent des clients.')}
 ${f('📄 Conditions d’utilisation (version provisoire)','<b>1. Rôle.</b> Mibévla met en relation des clients et des prestataires. Mibévla n’est pas partie aux contrats conclus entre eux et ne garantit ni l’exécution des prestations, ni la qualité, la livraison ou la conformité des biens et colis.<br><b>2. Compte.</b> Les informations fournies doivent être exactes. Un compte par personne. Les prestataires sont vérifiés par selfie et pièce d’identité.<br><b>3. Commission.</b> Le crédit du portefeuille sert uniquement à payer la commission de Mibévla. Il ne peut être ni retiré ni transféré.<br><b>4. Paiement.</b> Il se fait directement entre client et prestataire. Les numéros sont partagés seulement après le choix du prestataire et le prélèvement de la commission ; il est interdit de contourner ce principe.<br><b>5. Colis et articles.</b> Il est interdit de proposer ou transporter des armes, drogues, produits contrefaits ou tout objet interdit par la loi.<br><b>6. Données personnelles.</b> Mibévla collecte nom, téléphone et, pour les prestataires, selfie et pièce d’identité, afin de fournir le service et de vérifier l’identité. Ces données ne sont pas vendues. Tu peux demander l’accès, la correction ou la suppression de tes données via l’assistance WhatsApp.<br><b>7. Comportement.</b> Les avis et messages doivent rester respectueux. Tout abus ou fraude peut entraîner la suspension du compte.')}
 </div>
-<p class="mut" style="text-align:center">Mibévla · version 9.0</p>
+<p class="mut" style="text-align:center">Mibévla · version 10.0</p>
 <button class="btn g" data-a="out">Déconnexion</button>`;
 }
 const CO_RAW='SN|Sénégal|221|a;BJ|Bénin|229|a;BF|Burkina Faso|226|a;CV|Cap-Vert|238|a;CI|Côte d’Ivoire|225|a;GM|Gambie|220|a;GH|Ghana|233|a;GN|Guinée|224|a;GW|Guinée-Bissau|245|a;LR|Liberia|231|a;ML|Mali|223|a;MR|Mauritanie|222|a;NE|Niger|227|a;NG|Nigeria|234|a;SL|Sierra Leone|232|a;TG|Togo|228|a;CM|Cameroun|237|a;CF|Centrafrique|236|a;CG|Congo|242|a;CD|RD Congo|243|a;GA|Gabon|241|a;GQ|Guinée équatoriale|240|a;TD|Tchad|235|a;ST|Sao Tomé-et-Príncipe|239|a;AO|Angola|244|a;BI|Burundi|257|a;FR|France|33|i;BE|Belgique|32|i;CH|Suisse|41|i;DE|Allemagne|49|i;IT|Italie|39|i;ES|Espagne|34|i;PT|Portugal|351|i;GB|Royaume-Uni|44|i;NL|Pays-Bas|31|i;LU|Luxembourg|352|i;IE|Irlande|353|i;SE|Suède|46|i;NO|Norvège|47|i;DK|Danemark|45|i;AT|Autriche|43|i;PL|Pologne|48|i;GR|Grèce|30|i;TR|Turquie|90|i;US|États-Unis|1|i;CA|Canada|1|i;BR|Brésil|55|i;MX|Mexique|52|i;AE|Émirats arabes unis|971|i;SA|Arabie saoudite|966|i;QA|Qatar|974|i;CN|Chine|86|i;IN|Inde|91|i;JP|Japon|81|i';
@@ -795,7 +796,8 @@ async function listingView(id){
   let act='';
   if(P.role==='client'){
     const it=(await api('/rest/v1/interests?select=*&listing_id=eq.'+encodeURIComponent(id)+'&client_id=eq.'+S.uid+'&status=in.('+encodeURIComponent('en_attente,acceptée')+')'))[0];
-    if(it&&it.status==='en_attente')act=`<div class="card warn"><b>Demande envoyée.</b><p class="mut">En attente de la réponse du fournisseur.</p>${gpDet(it,true)}${crsDet(it)}${foodDet(it)}<button class="btn s g" data-a="icancel" data-id="${esc(it.id)}">Annuler ma demande</button></div>`;
+    if(k==='book')act=await bookAct(l,d,it);
+    else if(it&&it.status==='en_attente')act=`<div class="card warn"><b>Demande envoyée.</b><p class="mut">En attente de la réponse du fournisseur.</p>${gpDet(it,true)}${crsDet(it)}${foodDet(it)}<button class="btn s g" data-a="icancel" data-id="${esc(it.id)}">Annuler ma demande</button></div>`;
     else if(it){const c=(await rpc('contact_of_interest',{p_id:it.id}))[0];act=`<div class="card"><b>Demande acceptée.</b>${c?`<p>Appelle ${esc(c.full_name)} au <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>.</p>`:''}${gpDet(it,true)}${crsDet(it)}${foodDet(it)}</div>`}
     else if(k==='gp'){
       if(!(d.kg_left>0))act='<div class="card"><b>Plus de kilos disponibles.</b></div>';
@@ -835,6 +837,7 @@ async function listingView(id){
   const photos=l.photos&&l.photos.length?`<div class="pbig">${l.photos.map(u=>`<img src="${esc(u)}" alt="Photo">`).join('')}</div>`:'';
   let info;
   if(k==='gp')info=`<div class="card"><h3>${esc(gpRoute(l))}</h3><p>🛫 Départ : <b>${esc(fdt(d.depart_at))}</b><br>🛬 Arrivée : <b>${esc(fdt(d.arrive_at))}</b></p><p>⚖️ <b>${esc(d.kg_left)}</b> kg disponibles sur ${esc(d.kg_total)} · 💰 <b class="plus">${fcfa(l.price)}</b> / kg</p>${l.description?`<p class="mut">${esc(l.description)}</p>`:''}${supBlock(o,l.owner_id)}</div>`;
+  else if(k==='book')info=`<div class="card"><h3>${esc(l.title)}</h3><p class="mut">✍️ ${esc(d.author||o.full_name)} · ${esc(l.category||'')}${d.year?' · '+esc(d.year):''}${d.pages?' · '+esc(d.pages)+' p.':''}${d.lang?' · '+esc(d.lang):''}</p><p><b class="plus" style="font-size:22px">${l.price>0?fcfa(l.price):'Gratuit'}</b> <span class="tag">PDF</span></p><p>${esc(l.description||'')}</p>${d.excerpt?`<details><summary>Lire un extrait gratuit</summary><p class="mut" style="white-space:pre-wrap">${esc(d.excerpt)}</p></details>`:''}${supBlock(o,l.owner_id)}<a class="lnk" href="${esc(waLink('Signalement de l’ouvrage '+String(l.id).slice(0,8)))}" target="_blank" rel="noopener">⚠️ Signaler cet ouvrage</a></div>`;
   else if(k==='food')info=`<div class="card"><h3>${esc(l.title)}</h3><p><b class="plus" style="font-size:22px">${fcfa(l.price)}</b></p><p class="mut">🍽 ${esc(d.resto||'')} · ${esc(d.cuisine||'')} · ${d.tier==='high'?'Food High':'Food Middle'}${l.city?'<br>📍 '+esc(l.city):''}${d.open?'<br>🕒 '+esc(d.open)+' – '+esc(d.close||''):''} ${openTag(d.open,d.close)}<br>🛵 ${esc((d.modes||[]).join(' · '))}</p><p>${esc(l.description||'')}</p>${supBlock(o,l.owner_id)}</div>`;
   else if(k==='cours')info=`<div class="card"><div class="who"><div class="av lg">${avatar(o)}</div><div><b style="font-size:19px">${esc(o.full_name)}</b><br>${o.verified?'<span class="tag">✔ Identité vérifiée</span>':'<span class="tag w">Non vérifié</span>'}<br>${avg(RT,l.owner_id)}</div></div>
 <p><b>${esc((d.subjects||[]).join(' · '))}</b></p><p class="mut">🎓 ${esc((d.levels||[]).join(' · '))}</p>
@@ -844,6 +847,7 @@ ${d.exp?`<p class="mut">🏅 ${esc(d.exp)} an(s) d’expérience</p>`:''}${d.dip
 <div class="card"><h3>🛡️ Pour ta sécurité</h3><p class="mut">• Profil vérifié par pièce d’identité et selfie.<br>• Le numéro du professeur n’est partagé qu’après son acceptation.<br>• Ne paie jamais à l’avance : règle les séances à la fin, une période à la fois.<br>• Un adulte reste présent à la maison pendant les séances.</p><a class="btn s g" href="${esc(waLink('Signalement du profil professeur '+String(l.id).slice(0,8)))}" target="_blank" rel="noopener">Signaler ce profil</a></div>`;
   else info=`<div class="card"><h3>${esc(l.title)}</h3><p><b class="plus" style="font-size:22px">${fcfa(l.price)}${k==='immo'&&d.mode==='Location'?' / mois':''}</b></p>
 <p class="mut">${[l.category,d.mode,d.condition,d.rooms?d.rooms+' chambre(s)':'',d.surface?d.surface+' m²':'',l.city?'📍 '+l.city:''].filter(Boolean).map(esc).join(' · ')}</p><p>${esc(l.description||'')}</p>${supBlock(o,l.owner_id)}</div>`;
+  if(k==='book'&&l.owner_id===S.uid)act=`<div class="card"><button class="btn" data-a="readbook" data-p="${esc(d.file||'')}">📖 Ouvrir mon fichier</button></div>`;
   return `<button class="lnk" data-a="back">‹ Retour</button>${photos}${info}${act}`;
 }
 async function browseView(kind){
@@ -903,6 +907,54 @@ async function spAddSubmit(f){
   sheet('');SP=await rpc('my_spaces');SPSHOW=true;SPEDIT=true;
   msg('Espace ajouté. Touche ✎ pour le protéger par un code PIN.',1);render();
 }
+const BTYPES=['Roman','Poésie','Essai','Scientifique','Scolaire','Mémoire / Thèse','Jeunesse','Autre'];
+let LQ={q:'',cat:''},PUBS=[];
+async function bookAct(l,d,it){
+  const acc=(await api('/rest/v1/book_access?select=listing_id&listing_id=eq.'+encodeURIComponent(l.id)+'&client_id=eq.'+S.uid)).length>0;
+  if(acc)return `<div class="card"><b>✅ Tu as accès à cet ouvrage.</b><button class="btn" data-a="readbook" data-p="${esc(d.file||'')}">📖 Lire / Télécharger</button><p class="mut">Le lien est temporaire (2 minutes) et personnel. Merci de respecter les droits de l’auteur : ne partage pas le fichier.</p></div>`;
+  if(l.price<=0)return `<div class="card"><b>Ouvrage gratuit</b><button class="btn" data-a="getfree" data-id="${esc(l.id)}">Obtenir gratuitement</button></div>`;
+  if(it&&it.status==='en_attente')return `<div class="card warn"><b>Demande envoyée à l’auteur.</b><p class="mut">Tu seras contacté après son acceptation.</p><button class="btn s g" data-a="icancel" data-id="${esc(it.id)}">Annuler ma demande</button></div>`;
+  if(it){const c=(await rpc('contact_of_interest',{p_id:it.id}))[0];return `<div class="card"><b>Demande acceptée.</b>${c?`<p>Contacte ${esc(c.full_name)} au <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a> pour régler l’achat.</p>`:''}<p class="mut">L’auteur débloquera ton accès au fichier dès réception du paiement.</p></div>`}
+  return `<form data-f="interest" data-id="${esc(l.id)}" data-kind="book" class="card"><h3>Acheter cet ouvrage</h3><p class="mut">Ta demande est envoyée à l’auteur. Après son acceptation, vos numéros sont échangés : tu paies l’auteur directement, puis il débloque ton accès au fichier.</p><button class="btn">Acheter pour ${fcfa(l.price)}</button></form>`;
+}
+async function libView(){
+  if(OL)return listingView(OL);
+  let url='/rest/v1/listings?select=*,profiles:owner_id(full_name,verified)&kind=eq.book&status=eq.active&order=created_at.desc&limit=80';
+  if(LQ.cat)url+='&category=eq.'+encodeURIComponent(LQ.cat);
+  let r=await api(url);
+  const q=LQ.q.toLowerCase().trim();
+  if(q)r=r.filter(l=>(l.title+' '+((l.data||{}).author||'')).toLowerCase().includes(q));
+  return `<button class="lnk" data-a="tab" data-t="svc">‹ Services</button>
+<div class="card"><div class="who">${ic('book',48)}<div><h3 style="margin:0">Bibliothèque</h3><p class="mut" style="margin:2px 0 0">Ouvrages littéraires et scientifiques d’auteurs identifiés.</p></div></div>
+<form data-f="lq" class="two" style="margin-top:12px"><input name="q" type="search" value="${esc(LQ.q)}" placeholder="Titre ou auteur" aria-label="Rechercher un ouvrage"><button class="btn s" style="margin:0">OK</button></form></div>
+<div class="chips">${['Tous'].concat(BTYPES).map(c=>`<button class="chp${(LQ.cat||'Tous')===c?' on':''}" data-a="lcat" data-v="${c==='Tous'?'':esc(c)}">${esc(c)}</button>`).join('')}</div>
+${r.length?`<div class="grid2">${r.map(l=>{const d=l.data||{};return `<button class="li" data-a="listing" data-id="${esc(l.id)}">${l.photos&&l.photos[0]?`<img class="cov" src="${esc(l.photos[0])}" alt="" loading="lazy">`:`<span class="ph0 cov">${ic('book',60)}</span>`}<b>${l.price>0?fcfa(l.price):'Gratuit'}</b><span>${esc(l.title)}</span><span class="mut">${esc(d.author||'')} · ${esc(l.category||'')}</span></button>`}).join('')}</div>`:'<div class="card"><b>Aucun ouvrage pour le moment.</b><p class="mut">Les auteurs publient ici leurs livres : reviens bientôt.</p></div>'}`;
+}
+async function pubView(){
+  PUBS=await rpc('admin_promos');
+  return `<button class="btn" data-a="pubedit" data-id="">➕ Nouvelle publicité</button>
+${PUBS.length?PUBS.map(p=>`<div class="card"><div class="who">${p.image_url?`<img src="${esc(p.image_url)}" alt="" style="width:64px;height:64px;border-radius:12px;object-fit:cover">`:'<div class="ci">📣</div>'}<div style="flex:1"><b>${esc(p.title)}</b><br><span class="mut">${esc(p.subtitle||'')}</span></div></div>
+<p class="mut">Ordre ${esc(p.position)} · ${p.active?'<span class="plus">visible</span>':'masquée'}${p.link_url?' · lien : '+esc(p.link_url):''}</p>
+<div class="two"><button class="btn s g" data-a="pubedit" data-id="${esc(p.id)}">Modifier</button><button class="btn s g" data-a="pubtoggle" data-id="${esc(p.id)}" data-ok="${p.active?0:1}">${p.active?'Masquer':'Afficher'}</button><button class="btn s g" data-a="pubdel" data-id="${esc(p.id)}">Supprimer</button></div></div>`).join(''):'<div class="card"><b>Aucune publicité.</b><p class="mut">Crée la première avec le bouton ci-dessus.</p></div>'}`;
+}
+function pubSheet(id){
+  const p=PUBS.find(x=>x.id===id)||{};
+  sheet(`<h3>${id?'Modifier la publicité':'Nouvelle publicité'}</h3><form data-f="admpromo" data-id="${esc(id||'')}">
+<label for="pt1">Titre</label><input id="pt1" name="title" required value="${esc(p.title||'')}" placeholder="Ex : Soldes de fin d’année">
+<label for="ps1">Sous-titre</label><input id="ps1" name="subtitle" value="${esc(p.subtitle||'')}" placeholder="Ex : -20 % chez nos partenaires">
+<label>Image (facultatif)</label>${p.image_url?`<p class="mut">Image actuelle conservée si tu n’en choisis pas une nouvelle.</p>`:''}${fp('pimg','Choisir une image',0,0)}<input type="hidden" name="image" value="${esc(p.image_url||'')}">
+<label for="pl1">Lien (https://…, facultatif)</label><input id="pl1" name="link" type="url" value="${esc(p.link_url||'')}" placeholder="https://">
+<label for="pp1">Ordre d’affichage (0 = en premier)</label><input id="pp1" name="position" type="number" value="${esc(p.position==null?0:p.position)}">
+<label class="cbl"><input type="checkbox" name="active"${p.active===false?'':' checked'}> Publicité visible par les utilisateurs</label>
+<button class="btn">Enregistrer</button></form><button class="lnk" data-a="sheetx">Annuler</button>`);
+}
+async function admPromoSubmit(f){
+  const v=Object.fromEntries(new FormData(f));
+  let img=v.image||'';
+  if(f.pimg&&f.pimg.files&&f.pimg.files.length)img=(await upload(f.pimg.files,1))[0];
+  await rpc('admin_save_promo',{p_id:f.dataset.id||null,p_title:v.title,p_subtitle:v.subtitle||'',p_image:img,p_link:v.link||'',p_active:!!v.active,p_position:parseInt(v.position,10)||0});
+  sheet('');PRL=0;msg('Publicité enregistrée.',1);render();
+}
 async function coursView(){
   if(OL)return listingView(OL);
   const all=await api('/rest/v1/listings?select=*,profiles:owner_id(full_name,verified,avatar_url)&kind=eq.cours&status=eq.active&order=created_at.desc&limit=100');
@@ -951,6 +1003,18 @@ async function annView(){
 <div class="two"><label>Chambres<input name="rooms" type="number" min="0"></label><label>Surface (m²)<input name="surface" type="number" min="0"></label></div>
 <label for="id2">Description</label><textarea id="id2" name="description"></textarea>
 <label>Photos (8 maximum)</label>${fp('photos','Ajouter des photos',1,1)}`,
+    book:`<label for="bt">Titre</label><input id="bt" name="title" required>
+<label for="ba">Nom d’auteur</label><input id="ba" name="author" value="${esc(P.full_name)}" required>
+<label for="bc">Genre</label><select id="bc" name="category">${BTYPES.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+<label for="bp">Prix en FCFA (0 = gratuit)</label><input id="bp" name="price" type="number" min="0" value="0" required>
+<div class="two"><label>Pages<input name="pages" type="number" min="1"></label><label>Année<input name="year" type="number" min="1900" max="2100"></label></div>
+<div class="two"><label>Langue<input name="lang" placeholder="Français"></label><label>ISBN (facultatif)<input name="isbn"></label></div>
+<label for="bd">Résumé</label><textarea id="bd" name="description" required></textarea>
+<label for="bx">Extrait gratuit (1 500 caractères maximum)</label><textarea id="bx" name="excerpt" maxlength="1500"></textarea>
+<label>Couverture</label>${fp('photos','Ajouter la couverture',0,1)}
+<label>Fichier de l’ouvrage (PDF, 15 Mo maximum)</label><label class="fp"><input type="file" name="bookfile" accept="application/pdf,.pdf" required><span>${ic('book',24)} Choisir le PDF</span></label><p class="mut" id="bfn"></p>
+<label class="cbl"><input type="checkbox" name="rights" required> Je certifie être l’auteur ou détenir les droits de diffusion de cet ouvrage.</label>
+<p class="mut">Ton fichier reste privé : seuls les lecteurs à qui tu donnes accès peuvent l’ouvrir, via un lien temporaire.</p>`,
     food:`<label for="fr">Nom du restaurant</label><input id="fr" name="resto" required placeholder="Ex : Chez Fatou">
 <label for="ftr">Gamme</label><select id="ftr" name="tier"><option value="high">Food High : haut de gamme</option><option value="middle">Food Middle : restaurant ou fast-food</option></select>
 <label for="fcu">Type de cuisine</label><select id="fcu" name="cuisine">${CUISINES.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
@@ -973,12 +1037,12 @@ async function annView(){
 <label class="cbl"><input type="checkbox" name="report"> Je m’engage à faire un compte rendu après chaque séance</label>
 <label for="cde">Présentation et méthode</label><textarea id="cde" name="description" placeholder="Ta façon d’enseigner, tes résultats…"></textarea>`
   };
-  const lab={deal:'un article',gp:'une offre de kilos',immo:'un bien',cours:'mon offre de cours',food:'un plat ou un menu'}[kind];
+  const lab={deal:'un article',gp:'une offre de kilos',immo:'un bien',cours:'mon offre de cours',food:'un plat ou un menu',book:'un ouvrage'}[kind];
   const form=`<details class="card"${r.length?'':' open'}><summary>➕ Publier ${lab}</summary><form data-f="newl" data-kind="${kind}">${forms[kind]}<button class="btn">Publier</button></form></details>`;
-  const head=l=>{const d=l.data||{};return kind==='food'?`<b>${esc(l.title)}</b><br><span class="plus">${fcfa(l.price)}</span> <span class="mut">${esc(d.resto||'')} · ${d.tier==='high'?'Food High':'Food Middle'}</span>`:kind==='gp'?`<b>${esc(gpRoute(l))}</b><br><span class="plus">${fcfa(l.price)}/kg</span> <span class="mut">${esc(d.kg_left)} kg restants</span>`:kind==='cours'?`<b>${esc(l.title)}</b><br><span class="plus">${fcfa(l.price)}/h</span> <span class="mut">${esc((d.levels||[]).join(', '))}</span>`:`<b>${esc(l.title)}</b><br><span class="plus">${fcfa(l.price)}${kind==='immo'&&d.mode==='Location'?' / mois':''}</span>`};
+  const head=l=>{const d=l.data||{};return kind==='book'?`<b>${esc(l.title)}</b><br><span class="plus">${l.price>0?fcfa(l.price):'Gratuit'}</span> <span class="mut">${esc(l.category||'')}</span>`:kind==='food'?`<b>${esc(l.title)}</b><br><span class="plus">${fcfa(l.price)}</span> <span class="mut">${esc(d.resto||'')} · ${d.tier==='high'?'Food High':'Food Middle'}</span>`:kind==='gp'?`<b>${esc(gpRoute(l))}</b><br><span class="plus">${fcfa(l.price)}/kg</span> <span class="mut">${esc(d.kg_left)} kg restants</span>`:kind==='cours'?`<b>${esc(l.title)}</b><br><span class="plus">${fcfa(l.price)}/h</span> <span class="mut">${esc((d.levels||[]).join(', '))}</span>`:`<b>${esc(l.title)}</b><br><span class="plus">${fcfa(l.price)}${kind==='immo'&&d.mode==='Location'?' / mois':''}</span>`};
   return low+form+r.map(l=>{
     const pend=(l.interests||[]).filter(x=>x.status==='en_attente').length;
-    return `<div class="card"><div class="who">${l.photos&&l.photos[0]?`<img src="${esc(l.photos[0])}" alt="" style="width:64px;height:64px;border-radius:12px;object-fit:cover">`:`<div class="ci">${ic(kind==='gp'?'box':kind==='immo'?'house':kind==='cours'?'cap':kind==='food'?'burger':'bag',30)}</div>`}<div>${head(l)} <span class="mut">· ${esc(l.status==='active'?'en ligne':l.status==='paused'?'en pause':'clôturée')}${pend?' · '+pend+' demande(s)':''}</span></div></div>
+    return `<div class="card"><div class="who">${l.photos&&l.photos[0]?`<img src="${esc(l.photos[0])}" alt="" style="width:64px;height:64px;border-radius:12px;object-fit:cover">`:`<div class="ci">${ic(kind==='gp'?'box':kind==='immo'?'house':kind==='cours'?'cap':kind==='food'?'burger':kind==='book'?'book':'bag',30)}</div>`}<div>${head(l)} <span class="mut">· ${esc(l.status==='active'?'en ligne':l.status==='paused'?'en pause':'clôturée')}${pend?' · '+pend+' demande(s)':''}</span></div></div>
 <div class="two">${l.status==='active'?`<button class="btn s g" data-a="lst" data-id="${esc(l.id)}" data-s="paused">Mettre en pause</button>`:l.status==='paused'?`<button class="btn s" data-a="lst" data-id="${esc(l.id)}" data-s="active">Remettre en ligne</button>`:''}${l.status!=='closed'?`<button class="btn s g" data-a="lst" data-id="${esc(l.id)}" data-s="closed">Clôturer</button>`:''}</div></div>`;
   }).join('');
 }
@@ -987,12 +1051,13 @@ async function recView(){
   const low=walletBanner();
   if(!r.length)return low+'<div class="card"><b>Aucune demande reçue.</b><p class="mut">Tu seras prévenu ici dès qu’un client s’intéresse à une annonce.</p></div>';
   const ct={};
+  const bka=r.some(x=>x.listings&&x.listings.kind==='book'&&x.status==='acceptée')?await api('/rest/v1/book_access?select=listing_id,client_id'):[];
   await Promise.all(r.filter(x=>x.status==='acceptée').map(async x=>{try{ct[x.id]=(await rpc('contact_of_interest',{p_id:x.id}))[0]}catch(e){}}));
   return low+r.map(x=>{
     const l=x.listings||{},c=ct[x.id],fee=Number(SET['fee_'+l.kind]||0);
     return `<div class="card"><span class="tag">${esc(l.kind==='gp'?gpRoute(l):l.title)}</span> <span class="mut">${esc(x.status)}</span><p><b>${esc((x.profiles||{}).full_name)}</b> est intéressé · ${fcfa(l.price)}${l.kind==='gp'?'/kg':l.kind==='cours'?'/h':''}</p>${gpDet(x,x.status==='acceptée')}${crsDet(x)}${foodDet(x)}${x.message?`<p class="mut">« ${esc(x.message)} »</p>`:''}
 ${x.status==='en_attente'?`<p class="mut">Accepter ajoute ${fcfa(fee)} de commission à ton compte et partage vos numéros.</p><div class="two"><button class="btn s" data-a="idec" data-id="${esc(x.id)}" data-ok="1">Accepter</button><button class="btn s g" data-a="idec" data-id="${esc(x.id)}" data-ok="0">Refuser</button></div>`:''}
-${x.status==='acceptée'?(c?`<p>Client : ${esc(c.full_name)}, <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></p>`:'<p class="mut">Numéro en cours de déblocage…</p>'):''}</div>`;
+${x.status==='acceptée'?(c?`<p>Client : ${esc(c.full_name)}, <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></p>`:'<p class="mut">Numéro en cours de déblocage…</p>'):''}${l.kind==='book'&&x.status==='acceptée'?(bka.some(z=>z.listing_id===x.listing_id&&z.client_id===x.client_id)?'<p class="plus">✅ Accès au fichier débloqué</p>':`<button class="btn s" data-a="grantbook" data-id="${esc(x.id)}">🔓 Débloquer l’accès (paiement reçu)</button>`):''}</div>`;
   }).join('');
 }
 async function sendInterest(f){
@@ -1013,6 +1078,13 @@ async function newListing(f){
     const mode=(zoneOf(v.fc)==='a'&&zoneOf(v.tc)==='a')?'a':'i';
     a.p_title=v.fcity+' → '+v.tcity;a.p_category=mode==='a'?'Afrique':'International';a.p_city=v.fcity;
     a.p_data={mode,from_country:v.fc,from_city:v.fcity,to_country:v.tc,to_city:v.tcity,depart_at:v.dep,arrive_at:v.arr,kg_total:kg,kg_left:kg};
+  }else if(k==='book'){
+    const bf=f.bookfile.files[0];
+    if(!bf)throw new Error('Choisis le fichier PDF.');
+    if(bf.size>15*1024*1024)throw new Error('Le PDF dépasse 15 Mo.');
+    a.p_photos=await upload(f.photos.files,1);
+    const path=await putFile('books',bf,'book-','pdf','application/pdf');
+    a.p_data={author:v.author,pages:v.pages||'',year:v.year||'',lang:v.lang||'',isbn:v.isbn||'',excerpt:String(v.excerpt||'').slice(0,1500),file:path,rights:true};
   }else if(k==='food'){
     const fm=new FormData(f).getAll('fm');
     a.p_category=v.cuisine;a.p_photos=await upload(f.photos.files,4);
@@ -1063,6 +1135,7 @@ async function dashView(){
 <div class="card"><h3>Inscriptions · 14 jours</h3>${barsSvg(sg,'#2CC4FF')}</div>
 <div class="card"><h3>Commissions · 14 jours</h3>${barsSvg(rv,'#3DDC97')}</div>
 <div class="card"><h3>💡 Pistes et alertes</h3>${ins.map(i=>`<div class="act"><div class="ci">${i[0]}</div><div style="flex:1"><span>${esc(i[1])}</span></div><button class="mini" data-a="tab" data-t="${i[2]}">${esc(i[3])}</button></div>`).join('')}</div>
+<button class="btn a" data-a="pubs">📣 Gérer les publicités</button>
 <div class="qa"><button data-a="tab" data-t="val"><i>🪪</i>Valider</button><button data-a="tab" data-t="usr"><i>👥</i>Membres</button><button data-a="admcsv"><i>📤</i>Export CSV</button><button data-a="tab" data-t="fin"><i>💰</i>Finances</button></div>`;
 }
 let VQ='kyc',UQ='';
@@ -1072,9 +1145,9 @@ async function annModView(){
   return r.map(l=>`<div class="card"><span class="tag">${esc(l.kind)}</span> <span class="mut">${esc(l.status)}</span><p><b>${esc(l.title)}</b> · ${fcfa(l.price)}<br><span class="mut">${esc(l.owner_name)} · ${dt(l.created_at)}</span></p><div class="two">${l.status!=='active'?`<button class="btn s" data-a="admls" data-id="${esc(l.id)}" data-s="active">Réactiver</button>`:`<button class="btn s g" data-a="admls" data-id="${esc(l.id)}" data-s="paused">Mettre en pause</button>`}${l.status!=='closed'?`<button class="btn s g" data-a="admls" data-id="${esc(l.id)}" data-s="closed">Clôturer</button>`:''}</div></div>`).join('');
 }
 async function valView(){
-  const body=VQ==='kyc'?await kycView():VQ==='top'?await topView():await annModView();
+  const body=VQ==='kyc'?await kycView():VQ==='top'?await topView():VQ==='pub'?await pubView():await annModView();
   const ch=(k,l,n)=>`<button class="chp${VQ===k?' on':''}" data-a="vq" data-v="${k}">${l}${n?' ('+n+')':''}</button>`;
-  return `<div class="chips">${ch('kyc','🪪 Identités',B.kyc)}${ch('top','💳 Recharges',B.top)}${ch('ann','📢 Annonces',0)}</div>${body}`;
+  return `<div class="chips">${ch('kyc','🪪 Identités',B.kyc)}${ch('top','💳 Recharges',B.top)}${ch('ann','📢 Annonces',0)}${ch('pub','📣 Publicités',0)}</div>${body}`;
 }
 async function usrView(){
   const r=await rpc('admin_users',{p_q:UQ});
@@ -1123,7 +1196,7 @@ async function kycView(){
 <p class="mut">Compare le visage du selfie avec la photo de la pièce, et vérifie que le nom correspond.</p>
 <div class="two"><button class="btn s" data-a="kycdec" data-u="${esc(x.id)}" data-ok="1">Valider</button><button class="btn s g" data-a="kycdec" data-u="${esc(x.id)}" data-ok="0">Refuser</button></div></div>`).join('');
 }
-const VIEWS={client:{home:homeView,new:newView,mine:mineView,me:meView,set:setView,svc:svcView,deal:dealView,gp:gpView,immo:immoView,cours:coursView,foodh:()=>foodView('high'),foodm:()=>foodView('middle')},lister:{home:homeView,ann:annView,rec:recView,wallet:walletView,me:meView,set:setView},artisan:{home:homeView,open:openView,quotes:quotesView,wallet:walletView,me:meView,set:setView},admin:{dash:dashView,val:valView,usr:usrView,fin:finView,me:meView,set:setView}};
+const VIEWS={client:{home:homeView,new:newView,mine:mineView,me:meView,set:setView,svc:svcView,deal:dealView,gp:gpView,immo:immoView,cours:coursView,foodh:()=>foodView('high'),foodm:()=>foodView('middle'),lib:libView},lister:{home:homeView,ann:annView,rec:recView,wallet:walletView,me:meView,set:setView},artisan:{home:homeView,open:openView,quotes:quotesView,wallet:walletView,me:meView,set:setView},admin:{dash:dashView,val:valView,usr:usrView,fin:finView,me:meView,set:setView}};
 const DEF={client:'home',artisan:'home',lister:'home',admin:'dash'};
 async function render(){
   clearInterval(carT);
@@ -1225,7 +1298,7 @@ async function setAvatar(inp){
 document.addEventListener('submit',async e=>{
   e.preventDefault();
   const f=e.target,b=f.querySelector('button');
-  const fn={auth:doAuth,req:newReq,quote:sendQuote,review:sendReview,profile:saveProfile,topup:sendTopup,cq:(f)=>{const v=Object.fromEntries(new FormData(f));CQ.q=v.q||'';render()},fq:(f)=>{const v=Object.fromEntries(new FormData(f));FQ[f.dataset.t].q=v.q||'';render()},spadd:spAddSubmit,usq:(f)=>{UQ=new FormData(f).get('q')||'';render()},admcr:admCreditSubmit,bq:(f)=>{const v=Object.fromEntries(new FormData(f));(f.dataset.k==='deal'?DQ:IQ).q=v.q||'';render()},interest:sendInterest,newl:newListing,wfilter:(f)=>{const v=Object.fromEntries(new FormData(f));WF={from:v.from,to:v.to};render()}}[f.dataset.f];
+  const fn={auth:doAuth,req:newReq,quote:sendQuote,review:sendReview,profile:saveProfile,topup:sendTopup,cq:(f)=>{const v=Object.fromEntries(new FormData(f));CQ.q=v.q||'';render()},fq:(f)=>{const v=Object.fromEntries(new FormData(f));FQ[f.dataset.t].q=v.q||'';render()},spadd:spAddSubmit,lq:(f)=>{LQ.q=new FormData(f).get('q')||'';render()},admpromo:admPromoSubmit,usq:(f)=>{UQ=new FormData(f).get('q')||'';render()},admcr:admCreditSubmit,bq:(f)=>{const v=Object.fromEntries(new FormData(f));(f.dataset.k==='deal'?DQ:IQ).q=v.q||'';render()},interest:sendInterest,newl:newListing,wfilter:(f)=>{const v=Object.fromEntries(new FormData(f));WF={from:v.from,to:v.to};render()}}[f.dataset.f];
   if(!fn||(b&&b.disabled))return;
   if(b)b.disabled=true;
   try{await fn(f)}catch(err){msg(err.message)}
@@ -1251,6 +1324,14 @@ document.addEventListener('click',async e=>{
     else if(a==='admcr'){sheet(`<h3>Créditer ${esc(d.n)}</h3><form data-f="admcr" data-id="${esc(d.id)}"><label>Montant en FCFA (négatif pour débiter)</label><input name="amount" type="number" required><label>Motif</label><input name="note" placeholder="Ex : bonus de bienvenue"><button class="btn">Valider</button></form><button class="lnk" data-a="sheetx">Annuler</button>`)}
     else if(a==='admpin'){if(confirm('Réinitialiser les codes PIN de ce membre ?')){const n=await rpc('admin_reset_pin',{p_user:d.id});msg(n+' code(s) PIN réinitialisé(s).',1)}}
     else if(a==='admcsv')await admCsv();
+    else if(a==='lcat'){LQ.cat=d.v;render()}
+    else if(a==='getfree'){await rpc('get_free_book',{p_listing:d.id});msg('Ouvrage ajouté à ta bibliothèque.',1);render()}
+    else if(a==='grantbook'){await rpc('grant_book_access',{p_interest:d.id});msg('Accès débloqué pour l’acheteur.',1);render()}
+    else if(a==='readbook'){const w=window.open('','_blank');try{const r=await api('/storage/v1/object/sign/books/'+d.p,{m:'POST',b:{expiresIn:120}});const u=U+'/storage/v1'+r.signedURL;if(w)w.location.href=u;else location.href=u}catch(x){if(w)w.close();throw x}}
+    else if(a==='pubs'){VQ='pub';tab='val';render()}
+    else if(a==='pubedit'){PUBS=PUBS.length?PUBS:[];pubSheet(d.id)}
+    else if(a==='pubtoggle'){const p=PUBS.find(x=>x.id===d.id);if(p){await rpc('admin_save_promo',{p_id:p.id,p_title:p.title,p_subtitle:p.subtitle||'',p_image:p.image_url||'',p_link:p.link_url||'',p_active:d.ok==='1',p_position:p.position||0});PRL=0;msg('Publicité mise à jour.',1);render()}}
+    else if(a==='pubdel'){if(confirm('Supprimer cette publicité ?')){await rpc('admin_delete_promo',{p_id:d.id});PRL=0;msg('Publicité supprimée.',1);render()}}
     else if(a==='spaces'){if(!SP.length){msg('Les espaces seront disponibles après la mise à jour de la base de données.');return}SPSHOW=true;SPEDIT=false;render()}
     else if(a==='spmode'){SPEDIT=!SPEDIT;render()}
     else if(a==='spopen')await openSpaceFlow(d.id);
@@ -1293,6 +1374,7 @@ document.addEventListener('click',async e=>{
   }catch(err){msg(err.message)}
 });
 document.addEventListener('change',async e=>{
+  if(e.target.name==='bookfile'){const t=$('#bfn');if(t)t.textContent=e.target.files[0]?'📄 '+e.target.files[0].name:'';return}
   if(e.target.classList&&e.target.classList.contains('fpi')){const box=e.target.closest('label').nextElementSibling;if(box)box.innerHTML=Array.from(e.target.files).slice(0,8).map(x=>`<img src="${URL.createObjectURL(x)}" alt="">`).join('');return}
   const n=e.target.name;
   if(n==='pf'||n==='av'){try{await(n==='pf'?addPortfolio:setAvatar)(e.target)}catch(err){msg(err.message)}e.target.value='';return}
