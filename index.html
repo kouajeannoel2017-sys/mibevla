@@ -279,6 +279,7 @@ html[data-theme=light] .dh{background:linear-gradient(135deg,#E8F2FF,#D5E6FB)}
 .bars{width:100%;height:84px;display:block;margin:8px 0 2px}
 .bl{display:flex;justify-content:space-between;font-size:11px;color:var(--m)}
 .li img.cov,.li .ph0.cov{height:190px}
+.sl.pv{min-height:120px;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -295,7 +296,7 @@ setCats(DEFC.map(c=>({name:c[0],emoji:c[1],hint:c[2]})));
 const getTheme=()=>{try{return localStorage.getItem('mbt')||'dark'}catch(e){return 'dark'}};
 function applyTheme(){const m=getTheme(),eff=m==='auto'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'):m;document.documentElement.setAttribute('data-theme',eff);const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=eff==='light'?'#F3F7FC':'#07111F'}
 const MODCAT={'DEAL-High':'deal','GP & colis':'gp','Immobilier':'immo','Cours à domicile':'cours','Restaurant & Fast-food':'food','Auteur':'book'};
-const MODS=[{id:'req',ico:'pipe',name:'Artisans & Services',sub:'Peinture, plomberie, électricité…',tab:'new'},{id:'deal',ico:'bag',name:'DEAL-High',sub:'Téléphones, ordinateurs, véhicules…',tab:'deal',isNew:1},{id:'gp',ico:'box',name:'GP & Colis',sub:'Envoie un colis à l’étranger',tab:'gp',isNew:1},{id:'immo',ico:'house',name:'Immobilier',sub:'Maisons, appartements, terrains',tab:'immo',isNew:1},{id:'cours',ico:'cap',name:'Cours à domicile',sub:'Professeurs vérifiés : collège, lycée, université',tab:'cours',isNew:1},{id:'foodh',ico:'cloche',name:'Food High',sub:'Restaurants haut de gamme',tab:'foodh',isNew:1},{id:'foodm',ico:'burger',name:'Food Middle',sub:'Restaurants et fast-foods du quotidien',tab:'foodm',isNew:1},{id:'lib',ico:'book',name:'Bibliothèque',sub:'Ouvrages littéraires et scientifiques',tab:'lib',isNew:1},{id:'pay',ico:'card',name:'Paiement',sub:'Payer en ligne',tab:'',soon:1}];
+const MODS=[{id:'req',ico:'pipe',name:'Artisans & Services',sub:'Peinture, plomberie, électricité…',tab:'new'},{id:'deal',ico:'bag',name:'DEAL-High',sub:'Téléphones, ordinateurs, véhicules…',tab:'deal',isNew:1},{id:'gp',ico:'box',name:'GP & Colis',sub:'Envoie un colis à l’étranger',tab:'gp',isNew:1},{id:'immo',ico:'house',name:'Immobilier',sub:'Maisons, appartements, terrains',tab:'immo',isNew:1},{id:'cours',ico:'cap',name:'Cours à domicile',sub:'Professeurs vérifiés : collège, lycée, université',tab:'cours',isNew:1},{id:'foodh',ico:'cloche',name:'Food High',sub:'Restaurants haut de gamme',tab:'foodh',isNew:1},{id:'foodm',ico:'burger',name:'Food Middle',sub:'Restaurants et fast-foods du quotidien',tab:'foodm',isNew:1},{id:'lib',ico:'book',name:'Librairie',sub:'Ouvrages littéraires et scientifiques',tab:'lib',isNew:1},{id:'pay',ico:'card',name:'Paiement',sub:'Payer en ligne',tab:'',soon:1}];
 const DEAL_CATS=['Téléphones','Ordinateurs','Véhicules','Autres'];
 const REQC=()=>TR.filter(t=>!MODCAT[t]);
 const rk=()=>P.role==='artisan'&&MODCAT[P.trade]?'lister':P.role;
@@ -660,7 +661,7 @@ ${f('🪪 Comment être vérifié ?','Dans Profil, touche « Scanner mon visage 
 ${f('🤝 Comment payer le prestataire ?','Directement, à la fin du travail, par Wave, Orange Money ou en espèces. Mibévla ne détient pas l’argent des clients.')}
 ${f('📄 Conditions d’utilisation (version provisoire)','<b>1. Rôle.</b> Mibévla met en relation des clients et des prestataires. Mibévla n’est pas partie aux contrats conclus entre eux et ne garantit ni l’exécution des prestations, ni la qualité, la livraison ou la conformité des biens et colis.<br><b>2. Compte.</b> Les informations fournies doivent être exactes. Un compte par personne. Les prestataires sont vérifiés par selfie et pièce d’identité.<br><b>3. Commission.</b> Le crédit du portefeuille sert uniquement à payer la commission de Mibévla. Il ne peut être ni retiré ni transféré.<br><b>4. Paiement.</b> Il se fait directement entre client et prestataire. Les numéros sont partagés seulement après le choix du prestataire et le prélèvement de la commission ; il est interdit de contourner ce principe.<br><b>5. Colis et articles.</b> Il est interdit de proposer ou transporter des armes, drogues, produits contrefaits ou tout objet interdit par la loi.<br><b>6. Données personnelles.</b> Mibévla collecte nom, téléphone et, pour les prestataires, selfie et pièce d’identité, afin de fournir le service et de vérifier l’identité. Ces données ne sont pas vendues. Tu peux demander l’accès, la correction ou la suppression de tes données via l’assistance WhatsApp.<br><b>7. Comportement.</b> Les avis et messages doivent rester respectueux. Tout abus ou fraude peut entraîner la suspension du compte.')}
 </div>
-<p class="mut" style="text-align:center">Mibévla · version 10.0</p>
+<p class="mut" style="text-align:center">Mibévla · version 10.1</p>
 <button class="btn g" data-a="out">Déconnexion</button>`;
 }
 const CO_RAW='SN|Sénégal|221|a;BJ|Bénin|229|a;BF|Burkina Faso|226|a;CV|Cap-Vert|238|a;CI|Côte d’Ivoire|225|a;GM|Gambie|220|a;GH|Ghana|233|a;GN|Guinée|224|a;GW|Guinée-Bissau|245|a;LR|Liberia|231|a;ML|Mali|223|a;MR|Mauritanie|222|a;NE|Niger|227|a;NG|Nigeria|234|a;SL|Sierra Leone|232|a;TG|Togo|228|a;CM|Cameroun|237|a;CF|Centrafrique|236|a;CG|Congo|242|a;CD|RD Congo|243|a;GA|Gabon|241|a;GQ|Guinée équatoriale|240|a;TD|Tchad|235|a;ST|Sao Tomé-et-Príncipe|239|a;AO|Angola|244|a;BI|Burundi|257|a;FR|France|33|i;BE|Belgique|32|i;CH|Suisse|41|i;DE|Allemagne|49|i;IT|Italie|39|i;ES|Espagne|34|i;PT|Portugal|351|i;GB|Royaume-Uni|44|i;NL|Pays-Bas|31|i;LU|Luxembourg|352|i;IE|Irlande|353|i;SE|Suède|46|i;NO|Norvège|47|i;DK|Danemark|45|i;AT|Autriche|43|i;PL|Pologne|48|i;GR|Grèce|30|i;TR|Turquie|90|i;US|États-Unis|1|i;CA|Canada|1|i;BR|Brésil|55|i;MX|Mexique|52|i;AE|Émirats arabes unis|971|i;SA|Arabie saoudite|966|i;QA|Qatar|974|i;CN|Chine|86|i;IN|Inde|91|i;JP|Japon|81|i';
@@ -925,21 +926,22 @@ async function libView(){
   const q=LQ.q.toLowerCase().trim();
   if(q)r=r.filter(l=>(l.title+' '+((l.data||{}).author||'')).toLowerCase().includes(q));
   return `<button class="lnk" data-a="tab" data-t="svc">‹ Services</button>
-<div class="card"><div class="who">${ic('book',48)}<div><h3 style="margin:0">Bibliothèque</h3><p class="mut" style="margin:2px 0 0">Ouvrages littéraires et scientifiques d’auteurs identifiés.</p></div></div>
+<div class="card"><div class="who">${ic('book',48)}<div><h3 style="margin:0">Librairie</h3><p class="mut" style="margin:2px 0 0">Ouvrages littéraires et scientifiques d’auteurs identifiés.</p></div></div>
 <form data-f="lq" class="two" style="margin-top:12px"><input name="q" type="search" value="${esc(LQ.q)}" placeholder="Titre ou auteur" aria-label="Rechercher un ouvrage"><button class="btn s" style="margin:0">OK</button></form></div>
 <div class="chips">${['Tous'].concat(BTYPES).map(c=>`<button class="chp${(LQ.cat||'Tous')===c?' on':''}" data-a="lcat" data-v="${c==='Tous'?'':esc(c)}">${esc(c)}</button>`).join('')}</div>
 ${r.length?`<div class="grid2">${r.map(l=>{const d=l.data||{};return `<button class="li" data-a="listing" data-id="${esc(l.id)}">${l.photos&&l.photos[0]?`<img class="cov" src="${esc(l.photos[0])}" alt="" loading="lazy">`:`<span class="ph0 cov">${ic('book',60)}</span>`}<b>${l.price>0?fcfa(l.price):'Gratuit'}</b><span>${esc(l.title)}</span><span class="mut">${esc(d.author||'')} · ${esc(l.category||'')}</span></button>`}).join('')}</div>`:'<div class="card"><b>Aucun ouvrage pour le moment.</b><p class="mut">Les auteurs publient ici leurs livres : reviens bientôt.</p></div>'}`;
 }
+const pubPrev=(p,live)=>`<div class="sl pv"${live?' id="pvw"':''}><span class="pub">PUBLICITÉ</span>${p.image_url?`<img${live?' id="pvi"':''} src="${esc(p.image_url)}" alt="">`:''}<b${live?' id="pvt"':''}>${esc(p.title||'Titre de la publicité')}</b><span class="s"${live?' id="pvs"':''}>${esc(p.subtitle||'')}</span></div>`;
 async function pubView(){
   PUBS=await rpc('admin_promos');
   return `<button class="btn" data-a="pubedit" data-id="">➕ Nouvelle publicité</button>
-${PUBS.length?PUBS.map(p=>`<div class="card"><div class="who">${p.image_url?`<img src="${esc(p.image_url)}" alt="" style="width:64px;height:64px;border-radius:12px;object-fit:cover">`:'<div class="ci">📣</div>'}<div style="flex:1"><b>${esc(p.title)}</b><br><span class="mut">${esc(p.subtitle||'')}</span></div></div>
+${PUBS.length?PUBS.map(p=>`<div class="card">${pubPrev(p)}
 <p class="mut">Ordre ${esc(p.position)} · ${p.active?'<span class="plus">visible</span>':'masquée'}${p.link_url?' · lien : '+esc(p.link_url):''}</p>
 <div class="two"><button class="btn s g" data-a="pubedit" data-id="${esc(p.id)}">Modifier</button><button class="btn s g" data-a="pubtoggle" data-id="${esc(p.id)}" data-ok="${p.active?0:1}">${p.active?'Masquer':'Afficher'}</button><button class="btn s g" data-a="pubdel" data-id="${esc(p.id)}">Supprimer</button></div></div>`).join(''):'<div class="card"><b>Aucune publicité.</b><p class="mut">Crée la première avec le bouton ci-dessus.</p></div>'}`;
 }
 function pubSheet(id){
   const p=PUBS.find(x=>x.id===id)||{};
-  sheet(`<h3>${id?'Modifier la publicité':'Nouvelle publicité'}</h3><form data-f="admpromo" data-id="${esc(id||'')}">
+  sheet(`<h3>${id?'Modifier la publicité':'Nouvelle publicité'}</h3>${pubPrev(p,true)}<form data-f="admpromo" data-id="${esc(id||'')}">
 <label for="pt1">Titre</label><input id="pt1" name="title" required value="${esc(p.title||'')}" placeholder="Ex : Soldes de fin d’année">
 <label for="ps1">Sous-titre</label><input id="ps1" name="subtitle" value="${esc(p.subtitle||'')}" placeholder="Ex : -20 % chez nos partenaires">
 <label>Image (facultatif)</label>${p.image_url?`<p class="mut">Image actuelle conservée si tu n’en choisis pas une nouvelle.</p>`:''}${fp('pimg','Choisir une image',0,0)}<input type="hidden" name="image" value="${esc(p.image_url||'')}">
@@ -1325,7 +1327,7 @@ document.addEventListener('click',async e=>{
     else if(a==='admpin'){if(confirm('Réinitialiser les codes PIN de ce membre ?')){const n=await rpc('admin_reset_pin',{p_user:d.id});msg(n+' code(s) PIN réinitialisé(s).',1)}}
     else if(a==='admcsv')await admCsv();
     else if(a==='lcat'){LQ.cat=d.v;render()}
-    else if(a==='getfree'){await rpc('get_free_book',{p_listing:d.id});msg('Ouvrage ajouté à ta bibliothèque.',1);render()}
+    else if(a==='getfree'){await rpc('get_free_book',{p_listing:d.id});msg('Ouvrage ajouté à ta librairie.',1);render()}
     else if(a==='grantbook'){await rpc('grant_book_access',{p_interest:d.id});msg('Accès débloqué pour l’acheteur.',1);render()}
     else if(a==='readbook'){const w=window.open('','_blank');try{const r=await api('/storage/v1/object/sign/books/'+d.p,{m:'POST',b:{expiresIn:120}});const u=U+'/storage/v1'+r.signedURL;if(w)w.location.href=u;else location.href=u}catch(x){if(w)w.close();throw x}}
     else if(a==='pubs'){VQ='pub';tab='val';render()}
@@ -1374,6 +1376,7 @@ document.addEventListener('click',async e=>{
   }catch(err){msg(err.message)}
 });
 document.addEventListener('change',async e=>{
+  if(e.target.name==='pimg'){const f0=e.target.files[0];if(f0){let im=$('#pvi');if(!im){im=document.createElement('img');im.id='pvi';im.alt='';const w=$('#pvw');if(w)w.prepend(im)}im.src=URL.createObjectURL(f0)}return}
   if(e.target.name==='bookfile'){const t=$('#bfn');if(t)t.textContent=e.target.files[0]?'📄 '+e.target.files[0].name:'';return}
   if(e.target.classList&&e.target.classList.contains('fpi')){const box=e.target.closest('label').nextElementSibling;if(box)box.innerHTML=Array.from(e.target.files).slice(0,8).map(x=>`<img src="${URL.createObjectURL(x)}" alt="">`).join('');return}
   const n=e.target.name;
@@ -1382,6 +1385,7 @@ document.addEventListener('change',async e=>{
   if(n==='role'){const x=$('#art');if(x)x.style.display=e.target.value==='artisan'?'block':'none'}
 });
 document.addEventListener('input',e=>{
+  if(e.target.form&&e.target.form.dataset.f==='admpromo'){const t=$('#pvt'),u=$('#pvs');if(e.target.name==='title'&&t)t.textContent=e.target.value||'Titre de la publicité';if(e.target.name==='subtitle'&&u)u.textContent=e.target.value;return}
   if(e.target.name==='svq'){const v=e.target.value.toLowerCase().trim();document.querySelectorAll('.app').forEach(r=>{r.hidden=!!v&&!r.dataset.n.includes(v)});return}
   if(e.target.name==='kg'||e.target.name==='fqty'){const f=e.target.form,el=f&&f.querySelector('[data-est]'),pr=Number(f&&f.dataset.price),n=parseInt(e.target.value,10);if(el)el.textContent=n>0&&pr>=0?'Estimation : '+fcfa(n*pr)+' ('+n+' kg × '+fcfa(pr)+')':'';return}
   if(e.target.name!=='price')return;
