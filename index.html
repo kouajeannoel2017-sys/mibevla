@@ -280,6 +280,18 @@ html[data-theme=light] .dh{background:linear-gradient(135deg,#E8F2FF,#D5E6FB)}
 .bl{display:flex;justify-content:space-between;font-size:11px;color:var(--m)}
 .li img.cov,.li .ph0.cov{height:190px}
 .sl.pv{min-height:120px;margin-bottom:10px}
+.gl canvas{width:100%;height:300px;display:block;touch-action:none;border-radius:16px;background:radial-gradient(circle at 50% 40%,#0B2B55,#050C18)}
+.glc{display:flex;gap:8px;margin:8px 0}
+#gls{padding:0;height:34px;accent-color:var(--c)}
+.stg{display:flex;gap:4px;margin:10px 0}
+.stg span{flex:1;text-align:center;padding:8px 0;border-radius:10px;background:var(--s2);font-size:18px;filter:grayscale(1);opacity:.55}
+.stg span.d{filter:none;opacity:1;background:rgba(44,196,255,.2)}
+.evt{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.ei{font-size:22px}
+.codebox{display:flex;gap:10px;justify-content:center;margin:10px 0}
+.codebox b{width:52px;height:64px;border-radius:14px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:32px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:16px;background:var(--s1);color:var(--t);font:inherit;cursor:pointer}
+.opt.on{border-color:var(--c);background:rgba(44,196,255,.14)}
 </style>
 </head>
 <body>
@@ -649,6 +661,7 @@ async function setView(){
   return `<div class="card"><h3>Général</h3>
 <div class="row"><span>Thème</span><span class="seg">${[['light','☀️ Clair'],['auto','Auto'],['dark','🌙 Sombre']].map(x=>`<button class="${th===x[0]?'on':''}" data-a="theme" data-v="${x[0]}">${x[1]}</button>`).join('')}</span></div>
 <button class="chk" data-a="spaces">⇄ Changer d’espace ou définir un code PIN</button>
+<button class="chk" data-a="gpreset">📦 Réafficher le choix du mode GP & Colis</button>
 <button class="chk" data-a="invite">🔗 Inviter un proche sur Mibévla</button></div>
 <div class="card"><h3>Assistance</h3>
 <a class="chk" href="${esc(waLink('Bonjour Mibévla, j’ai besoin d’aide.'))}" target="_blank" rel="noopener">💬 Parler à un conseiller (WhatsApp)</a>
@@ -661,7 +674,7 @@ ${f('🪪 Comment être vérifié ?','Dans Profil, touche « Scanner mon visage 
 ${f('🤝 Comment payer le prestataire ?','Directement, à la fin du travail, par Wave, Orange Money ou en espèces. Mibévla ne détient pas l’argent des clients.')}
 ${f('📄 Conditions d’utilisation (version provisoire)','<b>1. Rôle.</b> Mibévla met en relation des clients et des prestataires. Mibévla n’est pas partie aux contrats conclus entre eux et ne garantit ni l’exécution des prestations, ni la qualité, la livraison ou la conformité des biens et colis.<br><b>2. Compte.</b> Les informations fournies doivent être exactes. Un compte par personne. Les prestataires sont vérifiés par selfie et pièce d’identité.<br><b>3. Commission.</b> Le crédit du portefeuille sert uniquement à payer la commission de Mibévla. Il ne peut être ni retiré ni transféré.<br><b>4. Paiement.</b> Il se fait directement entre client et prestataire. Les numéros sont partagés seulement après le choix du prestataire et le prélèvement de la commission ; il est interdit de contourner ce principe.<br><b>5. Colis et articles.</b> Il est interdit de proposer ou transporter des armes, drogues, produits contrefaits ou tout objet interdit par la loi.<br><b>6. Données personnelles.</b> Mibévla collecte nom, téléphone et, pour les prestataires, selfie et pièce d’identité, afin de fournir le service et de vérifier l’identité. Ces données ne sont pas vendues. Tu peux demander l’accès, la correction ou la suppression de tes données via l’assistance WhatsApp.<br><b>7. Comportement.</b> Les avis et messages doivent rester respectueux. Tout abus ou fraude peut entraîner la suspension du compte.')}
 </div>
-<p class="mut" style="text-align:center">Mibévla · version 10.1</p>
+<p class="mut" style="text-align:center">Mibévla · version 11.0</p>
 <button class="btn g" data-a="out">Déconnexion</button>`;
 }
 const CO_RAW='SN|Sénégal|221|a;BJ|Bénin|229|a;BF|Burkina Faso|226|a;CV|Cap-Vert|238|a;CI|Côte d’Ivoire|225|a;GM|Gambie|220|a;GH|Ghana|233|a;GN|Guinée|224|a;GW|Guinée-Bissau|245|a;LR|Liberia|231|a;ML|Mali|223|a;MR|Mauritanie|222|a;NE|Niger|227|a;NG|Nigeria|234|a;SL|Sierra Leone|232|a;TG|Togo|228|a;CM|Cameroun|237|a;CF|Centrafrique|236|a;CG|Congo|242|a;CD|RD Congo|243|a;GA|Gabon|241|a;GQ|Guinée équatoriale|240|a;TD|Tchad|235|a;ST|Sao Tomé-et-Príncipe|239|a;AO|Angola|244|a;BI|Burundi|257|a;FR|France|33|i;BE|Belgique|32|i;CH|Suisse|41|i;DE|Allemagne|49|i;IT|Italie|39|i;ES|Espagne|34|i;PT|Portugal|351|i;GB|Royaume-Uni|44|i;NL|Pays-Bas|31|i;LU|Luxembourg|352|i;IE|Irlande|353|i;SE|Suède|46|i;NO|Norvège|47|i;DK|Danemark|45|i;AT|Autriche|43|i;PL|Pologne|48|i;GR|Grèce|30|i;TR|Turquie|90|i;US|États-Unis|1|i;CA|Canada|1|i;BR|Brésil|55|i;MX|Mexique|52|i;AE|Émirats arabes unis|971|i;SA|Arabie saoudite|966|i;QA|Qatar|974|i;CN|Chine|86|i;IN|Inde|91|i;JP|Japon|81|i';
@@ -672,7 +685,7 @@ const cos=sel=>CO.map(c=>`<option value="${c.cc}"${c.cc===sel?' selected':''}>${
 const fdt=s=>{const d=new Date(s);return isNaN(d)?'—':d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
 const gpRoute=l=>{const d=l.data||{};return flag(d.from_country||'SN')+' '+(d.from_city||'')+' → '+flag(d.to_country||'FR')+' '+(d.to_city||'')};
 const IMMO_TYPES=['Maison','Appartement','Terrain','Local'];
-let GPQ={mode:'a',cc:''},IQ={q:'',cat:'',mode:''};
+let GPQ={mode:'a',cc:'',tab:'off',st:'cours'},IQ={q:'',cat:'',mode:''};
 const money=n=>Number(n||0).toLocaleString('fr-FR');
 const FREE=()=>Number(SET.free_actions||6);
 const eyeSvg=off=>`<svg class="eyei" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>${off?'<path d="M4 4l16 16"/>':''}</svg>`;
@@ -728,9 +741,9 @@ function drawPin(){
   if(!o){o=document.createElement('div');o.id='pinov';o.className='pinov';document.body.appendChild(o)}
   o.innerHTML=`<div class="pinbox"><h3>${esc(PINST.title)}</h3><div class="pdots${PINST.err?' bad':''}">${[0,1,2,3].map(i=>`<i class="${i<PINST.buf.length?'f':''}"></i>`).join('')}</div><p class="perr" role="alert">${esc(PINST.err)}</p>
 <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-a="pd" data-v="${n}">${n}</button>`).join('')}<span></span><button data-a="pd" data-v="0">0</button><button data-a="pd" data-v="x" aria-label="Effacer">⌫</button></div>
-<div class="two"><button class="lnk" data-a="pforgot">Code PIN oublié ?</button><button class="lnk" style="color:var(--bad)" data-a="pcancel">Annuler</button></div></div>`;
+<div class="two">${PINST.noForgot?'<span></span>':'<button class="lnk" data-a="pforgot">Code PIN oublié ?</button>'}<button class="lnk" style="color:var(--bad)" data-a="pcancel">Annuler</button></div></div>`;
 }
-const askPin=(title,cb,onCancel)=>{PINST={title,cb,buf:'',err:'',busy:0,onCancel};drawPin()};
+const askPin=(title,cb,onCancel,noForgot)=>{PINST={title,cb,buf:'',err:'',busy:0,onCancel,noForgot};drawPin()};
 const askPinP=title=>new Promise(res=>askPin(title,async pin=>{res(pin);return ''},()=>res(null)));
 function sheet(html){let o=$('#sheet');if(!html){if(o)o.remove();return}if(!o){o=document.createElement('div');o.id='sheet';o.className='pinov';document.body.appendChild(o)}o.innerHTML='<div class="pinbox" style="text-align:left">'+html+'</div>'}
 const spLabel=x=>x.kind==='client'?'Client':x.trade;
@@ -773,13 +786,13 @@ async function pinSet(id,remove){
   msg(remove?'Code PIN retiré.':'Code PIN enregistré.',1);
   SP=await rpc('my_spaces');render();
 }
-function addSpaceSheet(pro){
+function addSpaceSheet(pro,trade){
   sheet(`<h3>Ajouter un espace</h3><form data-f="spadd"><label class="cbl"><input type="radio" name="sk" value="client"${pro?'':' checked'}> Client : je cherche des services</label><label class="cbl"><input type="radio" name="sk" value="pro"${pro?' checked':''}> Professionnel : je propose une activité</label>
-<label>Catégorie (pour un espace professionnel)</label>${catPick('strade',TR,TR[0])}
+<label>Catégorie (pour un espace professionnel)</label>${catPick('strade',TR,trade||TR[0])}
 <label for="sl">Nom de l’espace (facultatif)</label><input id="sl" name="slabel" placeholder="Ex : Ma boutique"><button class="btn">Créer l’espace</button></form><button class="lnk" data-a="sheetx">Annuler</button>`);
 }
 const supBlock=(o,id)=>`<div class="who"><div class="av sm">${avatar(o)}</div><div><b>${esc(o.full_name)}</b>${o.verified?' <span class="tag">✔ Vérifié</span>':''}<br>${avg(RT,id)}</div></div>`;
-const gpDet=(x,showPhone)=>{const g=x.details||{};if(!g.kg)return '';return `<p class="mut">⚖️ ${esc(g.kg)} kg · Destinataire : <b>${esc(g.first)} ${esc(g.last)}</b><br>📍 ${esc(g.address)}${g.note?'<br>📦 '+esc(g.note):''}${showPhone?'<br>📞 +'+esc(g.dial)+' '+esc(g.phone):''}</p>`};
+const gpDet=(x,showPhone)=>{const g=x.details||{};if(!g.kg)return '';return `<p class="mut">⚖️ ${esc(g.kg)} kg · Destinataire : <b>${esc(g.first)} ${esc(g.last)}</b><br>📍 ${esc(g.address)}${g.note?'<br>📦 '+esc(g.note):''}${showPhone?'<br>📞 +'+esc(g.dial)+' '+esc(g.phone):''}</p>${x.status==='acceptée'&&x.id?`<button class="btn s" data-a="trkopen" data-id="${esc(x.id)}">📍 Suivre le colis en 3D</button>`:''}`};
 async function svcView(){
   const pins=getPins();
   const row=m=>`<div class="app" data-n="${esc((m.name+' '+m.sub).toLowerCase())}"><button class="open" data-a="mod" data-id="${m.id}"><span class="ci">${ico(m.ico)}</span><span><b>${esc(m.name)}</b><span class="mut">${esc(m.sub)}</span></span>${m.isNew?'<em class="nv">NOUVEAU</em>':''}${m.soon?'<em class="nv s">Bientôt</em>':''}</button><button class="pin" data-a="pin" data-id="${m.id}" aria-label="Épingler ${esc(m.name)}">${pins.includes(m.id)?'★':'☆'}</button></div>`;
@@ -871,16 +884,144 @@ ${r.length?`<div class="grid2">${r.map(l=>`<button class="li" data-a="listing" d
 const dealView=()=>browseView('deal'),immoView=()=>browseView('immo');
 async function gpView(){
   if(OL)return listingView(OL);
+  if(P.role==='client'&&!GPCH){GPCH=1;let m='';try{m=localStorage.getItem('mbgp')}catch(e){}if(!m)setTimeout(gpChooser,50)}
+  const head=`<button class="lnk" data-a="tab" data-t="svc">‹ Services</button>
+<div class="chips"><button class="chp${GPQ.tab==='mine'?'':' on'}" data-a="gptab" data-v="off">📦 Offres</button><button class="chp${GPQ.tab==='mine'?' on':''}" data-a="gptab" data-v="mine">📍 Mes colis</button></div>`;
+  if(GPQ.tab==='mine')return head+await gpMineView();
   const all=await api('/rest/v1/listings?select=*,profiles:owner_id(full_name,verified)&kind=eq.gp&status=eq.active&order=created_at.desc&limit=100');
   const now=new Date();
   const r=all.filter(l=>{const d=l.data||{};const mode=(zoneOf(d.from_country)==='a'&&zoneOf(d.to_country)==='a')?'a':'i';return (!d.depart_at||new Date(d.depart_at)>=now)&&mode===GPQ.mode&&(!GPQ.cc||d.to_country===GPQ.cc||d.from_country===GPQ.cc)}).sort((a,b)=>new Date((a.data||{}).depart_at)-new Date((b.data||{}).depart_at));
   const chips=CO.filter(c=>c.z===GPQ.mode).map(c=>`<button class="cc${GPQ.cc===c.cc?' on':''}" data-a="gcc" data-v="${c.cc}">${flag(c.cc)} ${esc(c.n)}</button>`).join('');
-  return `<button class="lnk" data-a="tab" data-t="svc">‹ Services</button>
-<div class="card"><h3>📦 GP & Colis</h3><p class="mut">Des voyageurs proposent leurs kilos disponibles. Choisis une offre, renseigne le destinataire, le voyageur valide.</p>
+  return head+`<div class="card"><h3>📦 GP & Colis</h3><p class="mut">Des voyageurs proposent leurs kilos disponibles. Réserve, puis suis ton colis en 3D jusqu’à la livraison.</p>
 <div class="chips"><button class="chp${GPQ.mode==='a'?' on':''}" data-a="gmode" data-v="a">🌍 Afrique</button><button class="chp${GPQ.mode==='i'?' on':''}" data-a="gmode" data-v="i">✈️ International</button></div></div>
 <div class="tick" aria-label="Pays"><div class="trk">${chips}${chips}</div></div>
 ${GPQ.cc?`<button class="chp on" data-a="gcc" data-v="${GPQ.cc}">${flag(GPQ.cc)} ${esc(CO.find(c=>c.cc===GPQ.cc).n)} ✕</button>`:''}
 ${r.length?r.map(l=>{const d=l.data||{};return `<button class="card gpc" data-a="listing" data-id="${esc(l.id)}"><b class="rt">${esc(gpRoute(l))}</b><span class="mut">🛫 ${esc(fdt(d.depart_at))} · 🛬 ${esc(fdt(d.arrive_at))}</span><br>⚖️ <b>${esc(d.kg_left)} kg</b> dispo · 💰 <b class="plus">${fcfa(l.price)}</b>/kg<br><span class="mut">${esc((l.profiles||{}).full_name||'')}${(l.profiles||{}).verified?' · ✔ Vérifié':''}</span></button>`}).join(''):'<div class="card"><b>Aucune offre pour le moment.</b><p class="mut">Essaie un autre pays ou reviens bientôt : les voyageurs publient régulièrement.</p></div>'}`;
+}
+const GEO={SN:[14.69,-17.45],BJ:[6.37,2.39],BF:[12.37,-1.52],CV:[14.93,-23.51],CI:[5.36,-4.01],GM:[13.45,-16.58],GH:[5.6,-0.19],GN:[9.64,-13.58],GW:[11.86,-15.6],LR:[6.3,-10.8],ML:[12.64,-8.0],MR:[18.08,-15.98],NE:[13.51,2.11],NG:[6.52,3.38],SL:[8.48,-13.23],TG:[6.13,1.22],CM:[4.05,9.77],CF:[4.36,18.56],CG:[-4.27,15.28],CD:[-4.44,15.27],GA:[0.39,9.45],GQ:[3.75,8.78],TD:[12.13,15.05],ST:[0.34,6.73],AO:[-8.84,13.23],BI:[-3.38,29.36],FR:[48.86,2.35],BE:[50.85,4.35],CH:[46.2,6.14],DE:[52.52,13.4],IT:[41.9,12.5],ES:[40.42,-3.7],PT:[38.72,-9.14],GB:[51.51,-0.13],NL:[52.37,4.9],LU:[49.61,6.13],IE:[53.35,-6.26],SE:[59.33,18.07],NO:[59.91,10.75],DK:[55.68,12.57],AT:[48.21,16.37],PL:[52.23,21.01],GR:[37.98,23.73],TR:[41.01,28.98],US:[40.71,-74.01],CA:[45.5,-73.57],BR:[-23.55,-46.63],MX:[19.43,-99.13],AE:[25.2,55.27],SA:[24.71,46.68],QA:[25.29,51.53],CN:[39.9,116.41],IN:[28.61,77.21],JP:[35.68,139.69]};
+const LAND=[
+[[35.8,-5.9],[37.3,10],[33,11.5],[32.8,20],[31.5,32],[22,36.9],[12,43.3],[11.8,51.2],[0,42.5],[-10,40.5],[-26,32.9],[-34.8,20],[-33.9,18.4],[-22,14.4],[-12,13.7],[-5,12],[4.4,9.7],[6,4],[4.4,-7.5],[7,-12.5],[14.7,-17.6],[21,-17],[27.7,-13],[35.8,-5.9]],
+[[36,-9],[43.6,-9.4],[48.4,-4.6],[51.2,1.6],[53.5,8.5],[57.5,8.2],[55.5,12.5],[59,11],[63,5],[69.5,15],[71,26],[69.7,33],[66.5,34],[64,40],[67,45],[68.5,60],[73,70],[77,104],[72,113],[73,128],[70,140],[69,170],[66,179],[62,179],[60,163],[53,156],[51,143],[43,135],[40,129],[35,129],[34.5,126],[39,121.5],[35,119],[30,122],[23,117],[21,110],[21,106],[16,108],[11,109],[8.7,105],[10,99],[1.3,104],[6,100],[14,98],[16,94],[22,91],[21.5,87],[15,80],[8,77.5],[14,74],[21,72.7],[25,66.5],[25.2,61.5],[37,36.5],[36.5,30],[37,27],[40,26.5],[41,29],[41.5,41.5],[45,37],[46,32],[45,29],[41.5,28],[40.5,23],[38,23.5],[36.5,22.5],[40,19],[45.5,13.5],[44,12.5],[40,18.2],[38,16],[38,15.5],[44,8.5],[43.3,3.2],[41,2],[37.5,-1],[36.5,-5],[36,-9]],
+[[30,35],[28,34.5],[20,39],[12.5,43.5],[14,48],[17,55],[22.5,59.8],[26,56],[24.5,51.5],[29.5,48.5],[31,47],[30,35]],
+[[71,-156],[66,-168],[58,-165],[55,-160],[60,-148],[58,-137],[49,-125],[40,-124.5],[34,-120],[31,-116],[23,-110],[22,-106],[16,-99],[15,-92],[8,-83],[9,-79],[15.5,-83.5],[21,-87],[18.5,-92],[22,-97.5],[26,-97.2],[29,-94],[29,-89],[30,-85],[25.2,-80.4],[27,-80],[31,-81],[35,-75.5],[39,-74],[41,-70],[43.5,-66],[45,-61],[47,-53],[51.5,-56],[55,-60],[58,-62.5],[60,-64.5],[62,-70],[62.5,-78],[58,-78],[55,-77],[52.5,-79],[55,-82],[57,-92],[59,-94],[64,-90],[68,-85],[68.5,-95],[68,-108],[69,-125],[70,-142],[71,-156]],
+[[12,-71],[10.5,-61],[7,-58],[5,-52],[0,-50],[-5,-35],[-8,-34.8],[-13,-38.5],[-23,-41.5],[-25,-48],[-29,-49.5],[-34,-53.5],[-35,-57],[-39,-62],[-41,-65],[-46,-67],[-50,-69],[-52.5,-68.5],[-55,-67.5],[-54,-72],[-47,-75],[-42,-73.5],[-37,-73.5],[-30,-71.5],[-23,-70.3],[-18,-70.5],[-14,-76],[-6,-81],[-2,-80.5],[1,-79],[7,-77.5],[9,-76],[12,-71]],
+[[-11,132],[-12,136.5],[-17,140],[-11,142.5],[-17,146],[-24,152],[-28,153.5],[-34,151],[-38,147],[-39,146],[-38,141],[-35,138],[-35,135],[-32,132],[-31.5,129],[-34,123],[-35,117],[-32,115.5],[-26,113],[-22,114],[-20,119],[-14.5,125.5],[-15,129],[-11,132]],
+[[83,-33],[81,-60],[76,-70],[70,-54],[65,-52],[60,-45],[61,-42],[66,-34],[70,-22],[76,-18],[81,-20],[83,-33]],
+[[50,-5.5],[51.5,1.5],[53,0],[55.5,-1.5],[58.5,-3],[58.6,-5],[56,-6],[54.5,-3.5],[53.3,-4.5],[52,-4.5],[51.5,-5],[50,-5.5]],
+[[51.5,-10],[55,-8],[55,-6],[53,-6],[52,-6.5],[51.5,-10]],
+[[34,131],[35.5,133.5],[35.7,136.5],[37.5,137],[39,140],[41.5,140],[41,142],[38,141],[35.5,140.8],[34.7,139.5],[34.5,137],[33.5,135.5],[34,131]],
+[[31.2,130.5],[33.8,131],[33,132],[31.5,131.8],[31.2,130.5]],
+[[42,140],[45.4,141.8],[44,145.5],[42.5,143.5],[42,140]],
+[[-12,49.5],[-16,50.2],[-25,47],[-24.5,44],[-17,44],[-14,47.5],[-12,49.5]],
+[[5.5,95.5],[1,104],[-5.5,106],[-4,101],[0,98],[5.5,95.5]],
+[[7,117],[1,119],[-3,116],[-3.5,110],[1.5,109],[5,115],[7,117]],
+[[-6,105.5],[-6,114],[-8.5,114.5],[-7.5,106],[-6,105.5]]];
+let LDOTS=null;
+function landDots(){
+  if(LDOTS)return LDOTS;
+  const inside=(la,lo,poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const yi=poly[i][0],xi=poly[i][1],yj=poly[j][0],xj=poly[j][1];if(((yi>la)!==(yj>la))&&(lo<(xj-xi)*(la-yi)/(yj-yi)+xi))c=!c}return c};
+  const d=[];
+  for(let la=-58;la<=82;la+=3.2){const st=Math.min(20,3.2/Math.max(.17,Math.cos(la*Math.PI/180)));for(let lo=-180;lo<180;lo+=st)if(LAND.some(p=>inside(la,lo,p)))d.push([la,lo])}
+  return LDOTS=d;
+}
+const EVT={accepte:['✅','Réservation acceptée'],prise:['📦','Colis pris en charge'],depart:['🛫','Départ du voyageur'],vol:['✈️','En route'],arrive:['🛬','Arrivé à destination'],livraison:['🚚','En cours de livraison'],livre:['🎉','Livré'],probleme:['⚠️','Problème signalé']};
+const STG=['accepte','prise','depart','vol','arrive','livraison','livre'];
+let TRK='',TRKD=null,GLT=0,TRKT=0,GLROT=true,GPCH=0;
+function trkProg(ev,d){
+  const l=ev.filter(e=>e.code!=='probleme').slice(-1)[0],c=l?l.code:'accepte';
+  if(c==='livre'||c==='arrive'||c==='livraison')return 1;
+  const t0=new Date(d.depart_at).getTime(),t1=new Date(d.arrive_at).getTime();
+  if(c==='vol'&&t1>t0)return Math.max(.04,Math.min(.97,(Date.now()-t0)/(t1-t0)));
+  if(c==='depart')return .03;
+  return 0;
+}
+const trkStatus=ev=>{const l=ev.filter(e=>e.code!=='probleme').slice(-1)[0];return EVT[l?l.code:'accepte']};
+const trkTime=()=>{if(!TRKD)return '';const v=TRKD.sim==null?TRKD.prog:TRKD.sim,t0=new Date(TRKD.t0).getTime(),t1=new Date(TRKD.t1).getTime();if(isNaN(t0)||isNaN(t1))return Math.round(v*100)+' % du trajet';return 'Position estimée le '+fdt(new Date(t0+(t1-t0)*v).toISOString())+' · '+Math.round(v*100)+' % du trajet'};
+function trkLine(ev){
+  const done=new Set(ev.map(e=>e.code));
+  const stepper='<div class="stg">'+STG.map(c=>`<span class="${done.has(c)?'d':''}" title="${esc(EVT[c][1])}">${EVT[c][0]}</span>`).join('')+'</div>';
+  return stepper+'<div class="card"><h3>Journal du colis</h3>'+(ev.length?ev.slice().reverse().map(e=>`<div class="evt"><span class="ei">${EVT[e.code]?EVT[e.code][0]:'•'}</span><div><b>${esc(EVT[e.code]?EVT[e.code][1]:e.code)}</b><br><span class="mut">${dt(e.created_at)}${e.note?' · '+esc(e.note):''}${e.lat!=null?' · 📍 position partagée':''}</span></div></div>`).join(''):'<p class="mut">Aucune étape pour le moment.</p>')+'</div>';
+}
+async function trkView(){
+  const id=TRK;
+  const it=(await api('/rest/v1/interests?select=*,listings(title,kind,price,data),profiles:client_id(full_name)&id=eq.'+encodeURIComponent(id)))[0];
+  if(!it||!it.listings||it.listings.kind!=='gp')return '<button class="lnk" data-a="trkback">‹ Retour</button><div class="card"><b>Colis introuvable.</b></div>';
+  const ev=await api('/rest/v1/parcel_events?select=*&interest_id=eq.'+encodeURIComponent(id)+'&order=created_at.asc');
+  const own=it.owner_id===S.uid,l=it.listings,d=l.data||{},g=it.details||{};
+  let code='';
+  if(!own){const c=await api('/rest/v1/parcel_codes?select=code&interest_id=eq.'+encodeURIComponent(id));code=(c[0]||{}).code||''}
+  TRKD={a:GEO[d.from_country]||GEO.SN,b:GEO[d.to_country]||GEO.FR,an:d.from_city||'',bn:d.to_city||'',prog:trkProg(ev,d),sim:null,t0:d.depart_at,t1:d.arrive_at,n:ev.length};
+  const delivered=ev.some(e=>e.code==='livre'),st=trkStatus(ev),done=new Set(ev.map(e=>e.code));
+  const panel=own&&!delivered?`<div class="card"><h3>Mettre à jour le colis</h3><div class="chips">${['prise','depart','vol','arrive','livraison'].filter(c=>!done.has(c)).map(c=>`<button class="chp" data-a="trkev" data-c="${c}">${EVT[c][0]} ${esc(EVT[c][1])}</button>`).join('')}</div>
+<label class="cbl"><input type="checkbox" id="trkgeo"> Joindre ma position à la mise à jour</label>
+<button class="btn" data-a="trkdeliver">✅ Confirmer la livraison avec le code</button>
+<button class="btn s g" data-a="trkprob">⚠️ Signaler un problème</button></div>`:'';
+  const codeCard=!own&&code?`<div class="card"><h3>🔐 Code de livraison</h3><p class="mut">Donne ce code au destinataire. Il le communique au voyageur uniquement à la remise du colis : c’est ta preuve de livraison.</p><div class="codebox">${code.split('').map(x=>`<b>${esc(x)}</b>`).join('')}</div></div>`:'';
+  return `<button class="lnk" data-a="trkback">‹ Retour</button>
+<div class="card"><h3>${esc(gpRoute(l))}</h3><p class="mut">⚖️ ${esc(g.kg)} kg · destinataire : ${esc(g.first)} ${esc(g.last)}</p><p><span class="tag" id="trkst">${st[0]} ${esc(st[1])}</span></p></div>
+<div class="card gl"><canvas id="glb" aria-label="Globe 3D du trajet du colis"></canvas>
+<div class="glc"><button class="mini" data-a="glrot">⏯ Rotation</button><button class="mini" data-a="glnow">🎯 Maintenant</button></div>
+<label for="gls">Dimension temps (4D) : fais glisser pour voir où sera le colis</label><input type="range" id="gls" min="0" max="100" value="${Math.round(TRKD.prog*100)}"><p class="mut" id="glt">${esc(trkTime())}</p></div>
+<div id="trkev">${trkLine(ev)}</div>${codeCard}${panel}`;
+}
+async function trkPoll(){
+  if(tab!=='trk'||!TRK)return;
+  try{const ev=await api('/rest/v1/parcel_events?select=id&interest_id=eq.'+encodeURIComponent(TRK));if(TRKD&&ev.length!==TRKD.n)render()}catch(e){}
+}
+function startGlobe(){
+  const cv=$('#glb');if(!cv||!TRKD)return;
+  const tok=++GLT,ctx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
+  const W=cv.clientWidth||340,H=cv.clientHeight||300;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  const R=Math.min(W,H)*.42,cx=W/2,cy=H/2,rad=Math.PI/180,dots=landDots();
+  const vec=(la,lo)=>[Math.cos(la*rad)*Math.cos(lo*rad),Math.cos(la*rad)*Math.sin(lo*rad),Math.sin(la*rad)];
+  const A=vec(TRKD.a[0],TRKD.a[1]),Bv=vec(TRKD.b[0],TRKD.b[1]);
+  const om=Math.acos(Math.max(-1,Math.min(1,A[0]*Bv[0]+A[1]*Bv[1]+A[2]*Bv[2])))||.001;
+  const arc=t=>{const s=Math.sin(om),a=Math.sin((1-t)*om)/s,b=Math.sin(t*om)/s,v=[a*A[0]+b*Bv[0],a*A[1]+b*Bv[1],a*A[2]+b*Bv[2]],n=Math.hypot(v[0],v[1],v[2]);return [Math.asin(v[2]/n)/rad,Math.atan2(v[1],v[0])/rad,1+.2*Math.sin(Math.PI*t)]};
+  const mid=arc(.5);let lonC=mid[1],latC=Math.max(-50,Math.min(60,mid[0])),dLon=0,dLat=0,drag=null,t0=performance.now();
+  cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+  cv.onpointermove=e=>{if(!drag)return;dLon-=(e.clientX-drag[0])*.45;dLat+=(e.clientY-drag[1])*.35;dLat=Math.max(-60,Math.min(60,dLat));drag=[e.clientX,e.clientY]};
+  cv.onpointerup=()=>{drag=null};
+  const gloss=GLROT&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function frame(now){
+    if(tok!==GLT||!cv.isConnected)return;
+    const lon0=lonC+dLon+(GLROT?14*Math.sin((now-t0)/3500):0),lat0=Math.max(-70,Math.min(70,latC+dLat)),p0=lat0*rad;
+    const proj=(la,lo,k)=>{k=k||1;const p=la*rad,l=(lo-lon0)*rad,x=Math.cos(p)*Math.sin(l),y=Math.cos(p0)*Math.sin(p)-Math.sin(p0)*Math.cos(p)*Math.cos(l),z=Math.sin(p0)*Math.sin(p)+Math.cos(p0)*Math.cos(p)*Math.cos(l);return [cx+R*k*x,cy-R*k*y,z]};
+    ctx.clearRect(0,0,W,H);
+    let g=ctx.createRadialGradient(cx-R*.3,cy-R*.35,R*.1,cx,cy,R*1.05);g.addColorStop(0,'#1B5FB5');g.addColorStop(.6,'#0B2B55');g.addColorStop(1,'#061327');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
+    ctx.strokeStyle='rgba(44,196,255,.55)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
+    ctx.strokeStyle='rgba(140,200,255,.10)';ctx.lineWidth=1;
+    for(let lo=-180;lo<180;lo+=30){ctx.beginPath();let on=false;for(let la=-85;la<=85;la+=5){const q=proj(la,lo);if(q[2]>0){on?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);on=true}else on=false}ctx.stroke()}
+    for(let la=-60;la<=60;la+=30){ctx.beginPath();let on=false;for(let lo=-180;lo<=180;lo+=5){const q=proj(la,lo);if(q[2]>0){on?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);on=true}else on=false}ctx.stroke()}
+    for(const d of dots){const q=proj(d[0],d[1]);if(q[2]>0){ctx.fillStyle='rgba(120,200,255,'+(.25+.6*q[2]).toFixed(2)+')';const s=1.1+1.2*q[2];ctx.fillRect(q[0]-s/2,q[1]-s/2,s,s)}}
+    const pr=TRKD.sim==null?TRKD.prog:TRKD.sim,N=64;
+    for(let pass=0;pass<2;pass++){ctx.beginPath();let on=false;for(let i=0;i<=N;i++){const t=i/N,inP=pass===0?t<=pr:t>=pr,a=arc(t),q=proj(a[0],a[1],a[2]);if(inP&&q[2]>-.05){on?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);on=true}else on=false}
+      if(pass===0){ctx.strokeStyle='#2CC4FF';ctx.lineWidth=3.2;ctx.shadowColor='#2CC4FF';ctx.shadowBlur=10;ctx.setLineDash([])}else{ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.6;ctx.shadowBlur=0;ctx.setLineDash([4,5])}
+      ctx.stroke();ctx.shadowBlur=0;ctx.setLineDash([])}
+    const pulse=(now/700)%1;
+    [[TRKD.a,TRKD.an],[TRKD.b,TRKD.bn]].forEach(c=>{const q=proj(c[0][0],c[0][1]);if(q[2]>0){ctx.fillStyle='#FFC857';ctx.beginPath();ctx.arc(q[0],q[1],4.5,0,7);ctx.fill();ctx.strokeStyle='rgba(255,200,87,'+(1-pulse).toFixed(2)+')';ctx.lineWidth=2;ctx.beginPath();ctx.arc(q[0],q[1],4.5+pulse*12,0,7);ctx.stroke();ctx.fillStyle='#fff';ctx.font='600 11px system-ui';ctx.textAlign='center';ctx.fillText(c[1],q[0],q[1]-11)}});
+    const am=arc(pr),an=arc(Math.min(1,pr+.02)),qm=proj(am[0],am[1],am[2]),qn=proj(an[0],an[1],an[2]);
+    if(qm[2]>-.05){const ang=Math.atan2(qn[1]-qm[1],qn[0]-qm[0]);ctx.save();ctx.translate(qm[0],qm[1]);ctx.fillStyle='rgba(44,196,255,.28)';ctx.beginPath();ctx.arc(0,0,13+3*Math.sin(now/260),0,7);ctx.fill();ctx.rotate(ang);ctx.fillStyle='#fff';ctx.shadowColor='#2CC4FF';ctx.shadowBlur=12;ctx.beginPath();ctx.moveTo(9,0);ctx.lineTo(-6,-6);ctx.lineTo(-3,0);ctx.lineTo(-6,6);ctx.closePath();ctx.fill();ctx.restore();ctx.shadowBlur=0}
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+async function getPos(){return new Promise(res=>{if(!navigator.geolocation)return res({});navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lng:p.coords.longitude}),()=>res({}),{timeout:8000})})}
+async function gpMineView(){
+  const its=(await api('/rest/v1/interests?select=*,listings(title,kind,price,data)&client_id=eq.'+S.uid+'&order=created_at.desc&limit=60')).filter(x=>x.listings&&x.listings.kind==='gp');
+  const ev=its.length?await api('/rest/v1/parcel_events?select=interest_id,code,created_at&interest_id=in.('+its.map(x=>x.id).join(',')+')&order=created_at.asc'):[];
+  const last={};ev.filter(e=>e.code!=='probleme').forEach(e=>{last[e.interest_id]=e.code});
+  const cls=x=>last[x.id]==='livre'?'livres':(x.status==='refusée'||x.status==='annulée')?'annules':'cours';
+  const cnt={cours:0,livres:0,annules:0};its.forEach(x=>cnt[cls(x)]++);
+  const list=its.filter(x=>cls(x)===GPQ.st);
+  return `<div class="chips">${[['cours','En cours'],['livres','Livrés'],['annules','Annulés']].map(c=>`<button class="chp${GPQ.st===c[0]?' on':''}" data-a="gpst" data-v="${c[0]}">${c[1]} (${cnt[c[0]]})</button>`).join('')}</div>
+${list.length?list.map(x=>{const l=x.listings,g=x.details||{},lc=last[x.id];const lab=x.status==='en_attente'?'⏳ En attente du voyageur':x.status==='refusée'?'Refusé':x.status==='annulée'?'Annulé':(EVT[lc||'accepte']||EVT.accepte).join(' ');return `<div class="card"><b>${esc(gpRoute(l))}</b><p class="mut">⚖️ ${esc(g.kg)} kg · pour ${esc(g.first)} ${esc(g.last)}</p><p><span class="tag">${esc(lab)}</span></p>${x.status==='acceptée'?`<button class="btn s" data-a="trkopen" data-id="${esc(x.id)}">📍 Suivre en 3D</button>`:''}</div>`}).join(''):'<div class="card"><b>Aucun colis dans cette catégorie.</b><p class="mut">Réserve des kilos dans l’onglet « Offres ».</p></div>'}`;
+}
+function gpChooser(){
+  sheet(`<h3>Que voulez-vous faire aujourd’hui ?</h3><p class="mut">GP & Colis a deux modes.</p>
+<button class="opt on" data-a="gpsend"><span class="ci">${ic('box',30)}</span><span><b>Envoyer un colis</b> <em class="nv">Recommandé</em><br><span class="mut">Mode expéditeur : réserver des kilos, suivre vos envois en 3D</span></span></button>
+<button class="opt" data-a="gptrav"><span class="ci">✈️</span><span><b>Transporter des colis</b><br><span class="mut">Mode voyageur : publier ton trajet, recevoir des réservations, gagner de l’argent</span></span></button>
+<label class="cbl"><input type="checkbox" id="gpnomore"> Ne plus me demander</label><p class="mut">Tu pourras changer plus tard dans Réglages.</p>`);
 }
 const CUISINES=['Fast-food','Sénégalais','Grillades','Pizza','Libanais','Asiatique','Café & pâtisserie','Autre'];
 const FMODES=['Livraison','À emporter','Sur place'];
@@ -1198,7 +1339,7 @@ async function kycView(){
 <p class="mut">Compare le visage du selfie avec la photo de la pièce, et vérifie que le nom correspond.</p>
 <div class="two"><button class="btn s" data-a="kycdec" data-u="${esc(x.id)}" data-ok="1">Valider</button><button class="btn s g" data-a="kycdec" data-u="${esc(x.id)}" data-ok="0">Refuser</button></div></div>`).join('');
 }
-const VIEWS={client:{home:homeView,new:newView,mine:mineView,me:meView,set:setView,svc:svcView,deal:dealView,gp:gpView,immo:immoView,cours:coursView,foodh:()=>foodView('high'),foodm:()=>foodView('middle'),lib:libView},lister:{home:homeView,ann:annView,rec:recView,wallet:walletView,me:meView,set:setView},artisan:{home:homeView,open:openView,quotes:quotesView,wallet:walletView,me:meView,set:setView},admin:{dash:dashView,val:valView,usr:usrView,fin:finView,me:meView,set:setView}};
+const VIEWS={client:{home:homeView,new:newView,mine:mineView,me:meView,set:setView,svc:svcView,deal:dealView,gp:gpView,immo:immoView,cours:coursView,foodh:()=>foodView('high'),foodm:()=>foodView('middle'),lib:libView,trk:trkView},lister:{home:homeView,ann:annView,rec:recView,wallet:walletView,me:meView,set:setView,trk:trkView},artisan:{home:homeView,open:openView,quotes:quotesView,wallet:walletView,me:meView,set:setView},admin:{dash:dashView,val:valView,usr:usrView,fin:finView,me:meView,set:setView}};
 const DEF={client:'home',artisan:'home',lister:'home',admin:'dash'};
 async function render(){
   clearInterval(carT);
@@ -1220,6 +1361,7 @@ async function render(){
   try{a.querySelector('main').innerHTML=await V[tab]()}
   catch(e){a.querySelector('main').innerHTML='<p class="err">'+esc(e.message)+'</p>'}
   if(tab==='home')startCar();
+  clearInterval(TRKT);if(tab==='trk'){startGlobe();TRKT=setInterval(trkPoll,15000)}
   if(P.role==='admin'){let w='';try{w=sessionStorage.getItem('mbw')}catch(e){}if(!w)showWelcome()}
   badges().catch(()=>{});
 }
@@ -1326,6 +1468,18 @@ document.addEventListener('click',async e=>{
     else if(a==='admcr'){sheet(`<h3>Créditer ${esc(d.n)}</h3><form data-f="admcr" data-id="${esc(d.id)}"><label>Montant en FCFA (négatif pour débiter)</label><input name="amount" type="number" required><label>Motif</label><input name="note" placeholder="Ex : bonus de bienvenue"><button class="btn">Valider</button></form><button class="lnk" data-a="sheetx">Annuler</button>`)}
     else if(a==='admpin'){if(confirm('Réinitialiser les codes PIN de ce membre ?')){const n=await rpc('admin_reset_pin',{p_user:d.id});msg(n+' code(s) PIN réinitialisé(s).',1)}}
     else if(a==='admcsv')await admCsv();
+    else if(a==='trkopen'){TRK=d.id;tab='trk';render()}
+    else if(a==='trkback'){clearInterval(TRKT);if(P.role==='client'){GPQ.tab='mine';tab='gp'}else tab='rec';render()}
+    else if(a==='gptab'){GPQ.tab=d.v;render()}
+    else if(a==='gpst'){GPQ.st=d.v;render()}
+    else if(a==='gpsend'){const n=$('#gpnomore');if(n&&n.checked){try{localStorage.setItem('mbgp','send')}catch(x){}}sheet('')}
+    else if(a==='gptrav'){const n=$('#gpnomore');if(n&&n.checked){try{localStorage.setItem('mbgp','trav')}catch(x){}}sheet('');const s0=SP.find(x=>x.kind==='pro'&&x.trade==='GP & colis');if(s0)await openSpaceFlow(s0.id);else addSpaceSheet(true,'GP & colis')}
+    else if(a==='gpreset'){try{localStorage.removeItem('mbgp')}catch(x){}GPCH=0;msg('Le choix du mode GP & Colis sera reproposé.',1)}
+    else if(a==='glrot'){GLROT=!GLROT;render()}
+    else if(a==='glnow'){const s0=$('#gls');if(TRKD){TRKD.sim=null;if(s0)s0.value=Math.round(TRKD.prog*100);const t=$('#glt');if(t)t.textContent=trkTime()}}
+    else if(a==='trkev'){const g=$('#trkgeo'),pos=g&&g.checked?await getPos():{};await rpc('add_parcel_event',{p_interest:TRK,p_code:d.c,p_note:'',p_lat:pos.lat==null?null:pos.lat,p_lng:pos.lng==null?null:pos.lng});msg('Étape enregistrée.',1);render()}
+    else if(a==='trkprob'){const n=prompt('Décris le problème en quelques mots :');if(n){await rpc('add_parcel_event',{p_interest:TRK,p_code:'probleme',p_note:n,p_lat:null,p_lng:null});msg('Problème signalé.',1);render()}}
+    else if(a==='trkdeliver'){askPin('Demande le code de livraison à 4 chiffres au destinataire.',async pin=>{const r=await rpc('confirm_delivery',{p_interest:TRK,p_code:pin});if(r==='ok'){msg('Colis livré. Merci !',1);render();return ''}return r==='locked'?'Trop d’essais. Réessaie dans 15 minutes.':'Code incorrect.'},null,true)}
     else if(a==='lcat'){LQ.cat=d.v;render()}
     else if(a==='getfree'){await rpc('get_free_book',{p_listing:d.id});msg('Ouvrage ajouté à ta librairie.',1);render()}
     else if(a==='grantbook'){await rpc('grant_book_access',{p_interest:d.id});msg('Accès débloqué pour l’acheteur.',1);render()}
@@ -1385,6 +1539,7 @@ document.addEventListener('change',async e=>{
   if(n==='role'){const x=$('#art');if(x)x.style.display=e.target.value==='artisan'?'block':'none'}
 });
 document.addEventListener('input',e=>{
+  if(e.target.id==='gls'&&TRKD){TRKD.sim=e.target.value/100;const t=$('#glt');if(t)t.textContent=trkTime();return}
   if(e.target.form&&e.target.form.dataset.f==='admpromo'){const t=$('#pvt'),u=$('#pvs');if(e.target.name==='title'&&t)t.textContent=e.target.value||'Titre de la publicité';if(e.target.name==='subtitle'&&u)u.textContent=e.target.value;return}
   if(e.target.name==='svq'){const v=e.target.value.toLowerCase().trim();document.querySelectorAll('.app').forEach(r=>{r.hidden=!!v&&!r.dataset.n.includes(v)});return}
   if(e.target.name==='kg'||e.target.name==='fqty'){const f=e.target.form,el=f&&f.querySelector('[data-est]'),pr=Number(f&&f.dataset.price),n=parseInt(e.target.value,10);if(el)el.textContent=n>0&&pr>=0?'Estimation : '+fcfa(n*pr)+' ('+n+' kg × '+fcfa(pr)+')':'';return}
