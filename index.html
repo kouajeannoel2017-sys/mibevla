@@ -312,6 +312,31 @@ html[data-theme=light] .dh{background:linear-gradient(135deg,#E8F2FF,#D5E6FB)}
 .sbar b{font-size:18px}
 .sbar .btn{margin:0;flex:1.3}
 .lim{margin:8px 0;padding:10px 12px;border-radius:14px;background:var(--s2);font-size:13px;line-height:1.5}
+.gtabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin:6px 0;scrollbar-width:none}
+.gtabs::-webkit-scrollbar{display:none}
+.gt{flex:none;display:flex;align-items:center;gap:6px;padding:8px 14px 8px 10px;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--t);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.gt svg{width:22px;height:22px}
+.gt.on{background:var(--c);color:#fff;border-color:var(--c)}
+.gb{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;padding:16px 14px 14px;margin:12px 0;background:var(--s1)}
+.gb::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--g1),var(--g2))}
+.gh{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
+.gh b{display:block;font-size:16px}
+.gh small{display:block;color:var(--m);font-size:12px;line-height:1.3}
+.gi{width:46px;height:46px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.gi svg{width:34px;height:34px}
+.gtl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gtip{margin:0 0 6px;font-size:13px;color:var(--m)}
+.grow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--t);font:inherit;cursor:pointer;position:relative}
+.grow .ci{width:54px;height:54px;flex:none;display:flex;align-items:center;justify-content:center}
+.grow .ci svg{width:46px;height:46px}
+.grow b{display:block;font-size:15px}
+.grow .mut{display:block;font-size:12px}
+.grow .chev{margin-left:auto;font-style:normal;font-size:24px;color:var(--m)}
+.gh2{margin:16px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--m)}
+button.gh{width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.gh .chev{margin-left:auto;font-style:normal;font-size:24px;color:var(--m)}
+.chdr .btn{margin-top:8px}
+details summary{cursor:pointer;color:var(--c);font-weight:600;margin:8px 0}
 </style>
 </head>
 <body>
@@ -512,13 +537,55 @@ function shell(inner){
   const tot=Object.values(B).reduce((x,y)=>x+y,0);
   return `<header class="top"><div class="logo">${LOGO}<b>MIB<em>É</em>VLA</b></div><div><button class="ic" data-a="bell" aria-label="Notifications">${ic('bell')}${tot?`<span class="bd">${tot}</span>`:''}</button><button class="ic" data-a="tab" data-t="set" aria-label="Réglages">${ic('gear')}</button></div></header>
 <main>${inner}</main>
-<nav class="bar">${navFor(rk()).map(t=>`<button data-a="tab" data-t="${t[0]}" class="${tab===t[0]||(t[0]==='home'&&['svc','deal','gp','immo','cours','foodh','foodm','lib'].includes(tab))?'on':''}"><i>${ic(t[1])}</i>${t[2]}${B[t[0]]?`<span class="bd">${B[t[0]]}</span>`:''}</button>`).join('')}</nav>`;
+<nav class="bar">${navFor(rk()).map(t=>`<button data-a="tab" data-t="${t[0]}" class="${tab===t[0]||(t[0]==='home'&&['svc','deal','gp','immo','cours','foodh','foodm','lib','cat'].includes(tab))?'on':''}"><i>${ic(t[1])}</i>${t[2]}${B[t[0]]?`<span class="bd">${B[t[0]]}</span>`:''}</button>`).join('')}</nav>`;
 }
 const tile=(i,l,t,n,soon,isNew)=>`<button class="tile${soon?' soon':''}" ${soon?'disabled':`data-a="tab" data-t="${t}"`}><i>${ico(i)}</i><span>${l}</span>${soon?'<em>Bientôt</em>':isNew?'<em class="nv">NOUVEAU</em>':n?`<b class="bd2">${n}</b>`:''}</button>`;
 const ttile=t=>`<button class="tile" data-a="trade" data-tr="${t}"><i>${catIc(t)}</i><span>${t}</span></button>`;
 const kpi=(n,l,t,i)=>`<button class="tile kpi" data-a="tab" data-t="${t}">${i?ic(i,40):''}<b>${n}</b><span>${l}</span></button>`;
+let GSEL='';try{GSEL=localStorage.getItem('mbg')||''}catch(e){}
+const GSUB={Peinture:'Intérieur, extérieur, décoration',Plomberie:'Fuites, sanitaires, installations','Électricité':'Pannes, câblage, installations',Autre:'Tout autre besoin à domicile'};
+const modItem=id=>{const m=MODS.find(x=>x.id===id);return {k:'m',n:m.name,ico:ico(m.ico),sub:m.sub,tab:m.tab,nw:m.isNew}};
+const GRP=[
+ {id:'maison',ico:'pipe',t:'Maison & travaux',s:'Des artisans de confiance près de chez toi',c:'#2CC4FF',c2:'#2B60D2',bg:'rgba(44,196,255,.16)',tip:'Demande un devis gratuit : tu compares les offres et tu choisis.',mods:['req'],it:()=>REQC().map(t=>({k:'t',t,n:t,ico:catIc(t),sub:GSUB[t]||'Demande un devis gratuit'}))},
+ {id:'resto',ico:'cloche',t:'Restaurants',s:'Mange bien : haut de gamme ou du quotidien',c:'#FF8A4C',c2:'#E8452C',bg:'rgba(255,138,76,.18)',tip:'Commande en livraison, à emporter ou réserve ta table.',mods:['foodh','foodm'],it:()=>['foodh','foodm'].map(modItem)},
+ {id:'edu',ico:'cap',t:'Formations & éducation',s:'Apprendre, réviser, se cultiver',c:'#8B7BFF',c2:'#5B47E0',bg:'rgba(139,123,255,.18)',tip:'Des professeurs vérifiés chez toi, et des livres d’auteurs identifiés.',mods:['cours','lib'],it:()=>['cours','lib'].map(modItem)},
+ {id:'shop',ico:'bag',t:'Achats & logement',s:'Bonnes affaires et locations',c:'#FF5FA2',c2:'#D6336C',bg:'rgba(255,95,162,.16)',tip:'Téléphones, ordinateurs, véhicules, maisons et terrains.',mods:['deal','immo'],it:()=>['deal','immo'].map(modItem)},
+ {id:'trip',ico:'box',t:'Voyages & colis',s:'Envoie un colis avec un voyageur',c:'#3DDC97',c2:'#1B9E6B',bg:'rgba(61,220,151,.16)',tip:'Réserve des kilos et suis ton colis en 3D jusqu’à la livraison.',mods:['gp'],it:()=>['gp'].map(modItem)}
+];
+const tileG=it=>`<button class="tile" data-a="${it.k==='t'?'cat':'tab'}" ${it.k==='t'?`data-tr="${esc(it.t)}"`:`data-t="${esc(it.tab)}"`}><i>${it.ico}</i><span>${esc(it.n)}</span>${it.nw?'<em class="nv">NOUVEAU</em>':''}</button>`;
+const cn=it=>{const c=CNT&&it.k==='t'&&CNT[it.t];return c?' · '+c.n+' prestataire'+(c.n>1?'s':'')+(c.on?' · 🟢 '+c.on:''):''};
+const rowG=it=>`<button class="grow" data-a="${it.k==='t'?'cat':'tab'}" ${it.k==='t'?`data-tr="${esc(it.t)}"`:`data-t="${esc(it.tab)}"`}><span class="ci">${it.ico}</span><span><b>${esc(it.n)}</b><span class="mut">${esc(it.sub+cn(it))}</span></span>${it.nw?'<em class="nv">NOUVEAU</em>':''}<i class="chev">›</i></button>`;
+function grpHome(){
+  const sel=GRP.some(g=>g.id===GSEL)?GSEL:'';
+  const tabs=`<div class="gtabs" role="tablist" aria-label="Catégories de services"><button role="tab" aria-selected="${!sel}" class="gt${sel?'':' on'}" data-a="gsel" data-v="">✨ Tout</button>${GRP.map(g=>`<button role="tab" aria-selected="${sel===g.id}" class="gt${sel===g.id?' on':''}" data-a="gsel" data-v="${g.id}">${ico(g.ico)}<span>${esc(g.t)}</span></button>`).join('')}</div>`;
+  const head=(g,b)=>{const in_=`<span class="gi" style="background:${g.bg}">${ico(g.ico)}</span><div><b>${esc(g.t)}</b><small>${esc(g.s)}</small></div>`;return b?`<button class="gh" data-a="gsel" data-v="${g.id}">${in_}<i class="chev">›</i></button>`:`<div class="gh">${in_}</div>`};
+  if(sel){const g=GRP.find(x=>x.id===sel);return tabs+`<div class="gb big" style="--g1:${g.c};--g2:${g.c2}">${head(g)}<p class="gtip">💡 ${esc(g.tip)}</p>${g.it().map(rowG).join('')}</div>`}
+  return tabs+GRP.map(g=>`<div class="gb" style="--g1:${g.c};--g2:${g.c2}">${head(g,1)}<div class="gtl">${g.it().map(tileG).join('')}</div></div>`).join('')+`<div class="tiles" style="grid-template-columns:1fr;margin-top:6px">${tile('apps','Tous les services','svc')}</div>`;
+}
+const QS={Peinture:['Repeindre un salon','Repeindre une chambre','Peindre la façade','Peindre un plafond','Décoration murale'],Plomberie:['Fuite d’eau','WC bouché','Installer un chauffe-eau','Changer un robinet','Évacuation bouchée'],'Électricité':['Panne de courant','Prises et interrupteurs','Tableau électrique','Installer des lampes','Câblage complet'],Autre:['Montage de meubles','Petits travaux','Nettoyage','Jardinage']};
+const CATT={Peinture:['Mesure la surface (longueur × hauteur) pour recevoir des devis précis.','Précise l’état des murs : fissures, humidité, ancienne peinture.','Demande si la peinture et le matériel sont inclus dans le devis.'],Plomberie:['En cas de fuite importante, coupe l’arrivée d’eau puis prends une photo.','Précise la marque et l’âge de l’installation (chauffe-eau, robinet…).','Demande un devis avant toute intervention, même urgente.'],'Électricité':['Coupe le disjoncteur concerné avant toute intervention.','N’essaie jamais de réparer un tableau électrique toi-même.','Demande si le matériel conforme aux normes est fourni.']};
+let CATH='',CNT=null,CNTT=0,PREDESC='';
+async function catView(){
+  const t=CATH,desc=GSUB[t]||'Des professionnels de confiance près de chez toi.';
+  const [pr,mine]=await Promise.all([api('/rest/v1/profiles?select=id,full_name,trade,zone,bio,verified,portfolio,avatar_url,online&role=eq.artisan&trade=eq.'+encodeURIComponent(t)+'&order=verified.desc,created_at.desc&limit=30'),api('/rest/v1/requests?select=id,status,created_at,description&client_id=eq.'+S.uid+'&trade=eq.'+encodeURIComponent(t)+'&order=created_at.desc&limit=4')]);
+  RT=Object.assign(RT||{},await ratings(pr.map(x=>x.id)));
+  const on=pr.filter(x=>x.online).length,ph=[].concat(...pr.map(x=>(x.portfolio||[]).slice(0,2))).slice(0,8),low=t.toLowerCase();
+  const qs=(QS[t]||[]).length?`<div class="card"><h3>⚡ Démarrer vite</h3><p class="mut">Choisis ton besoin : ta demande est pré-remplie.</p><div class="chips">${QS[t].map(x=>`<button class="chp" data-a="qs" data-tr="${esc(t)}" data-d="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`:'';
+  const calc=t==='Peinture'?`<div class="card"><h3>🧮 Calculateur de peinture</h3><label>Surface à peindre (m²)<input name="cm2" type="number" min="1" inputmode="numeric" placeholder="Ex : 40"></label><label>Nombre de couches<select name="cco"><option>1</option><option selected>2</option><option>3</option></select></label><p id="cres" class="mut">Indique la surface pour estimer la quantité de peinture.</p><p class="mut">Estimation indicative : environ 10 m² par litre et par couche.</p></div>`:'';
+  const gal=ph.length?`<div class="card"><h3>📸 Réalisations</h3>${thumbs(ph)}</div>`:'';
+  const provs=pr.length?pr.map(p=>`<div class="card"><div class="who"><div class="av">${avatar(p)}</div><div style="flex:1"><b>${esc(p.full_name)}</b>${p.verified?' <span class="tag">✔ Vérifié</span>':''}${p.online?' 🟢':''}<br><span class="mut">${esc(p.zone||'')}</span><br>${avg(RT,p.id)}</div></div><details><summary>Voir le profil et les réalisations</summary>${profileBlock(p,p.id)}</details></div>`).join(''):'<div class="card"><b>Aucun prestataire inscrit pour le moment.</b><p class="mut">Publie ta demande : les prestataires de la catégorie seront prévenus dès leur inscription.</p></div>';
+  const mn=mine.length?`<div class="sec"><h3>Mes demandes de ${esc(low)}</h3><button class="lnk" data-a="tab" data-t="mine">Tout voir ›</button></div><div class="card" style="margin-top:0;padding:4px 16px">${mine.map(q=>`<div class="act"><div class="ci">${catIc(t,30)}</div><div><b>${esc(String(q.description||'').slice(0,40))}</b><span class="mut">${dt(q.created_at)}</span></div><span class="st">${esc(q.status)}</span></div>`).join('')}</div>`:'';
+  const tips=(CATT[t]||['Décris précisément ton besoin et joins des photos.','Compare plusieurs devis avant de choisir.','Vérifie les avis et le badge Vérifié.']);
+  return `<button class="lnk" data-a="gback" data-v="maison">‹ Maison & travaux</button>
+<div class="gb chdr" style="--g1:#2CC4FF;--g2:#2B60D2"><div class="gh"><span class="gi" style="background:rgba(44,196,255,.16)">${catIc(t,34)}</span><div><b>${esc(t)}</b><small>${esc(desc)}</small></div></div>
+<p class="mut">${pr.length?pr.length+' prestataire'+(pr.length>1?'s':'')+' · 🟢 '+on+' en ligne':'Sois le premier à publier une demande.'}</p>
+<button class="btn" data-a="trade" data-tr="${esc(t)}">Demander un devis gratuit</button></div>
+${qs}${calc}${gal}<div class="sec"><h3>Prestataires de ${esc(low)}</h3></div>${provs}${mn}
+<div class="card"><h3>💡 Conseils</h3>${tips.map(x=>`<p class="mut">• ${esc(x)}</p>`).join('')}</div>`;
+}
 async function homeView(){
   const art=P.role==='artisan';
+  if(!art&&Date.now()-CNTT>60000){try{const ps=await api('/rest/v1/profiles?select=trade,online&role=eq.artisan&limit=1000');CNT={};ps.forEach(x=>{const c=CNT[x.trade]||(CNT[x.trade]={n:0,on:0});c.n++;if(x.online)c.on++});CNTT=Date.now()}catch(e){}}
   let rec='',chk='',tiles='';
   if(!art){
     const r=await api('/rest/v1/requests?select=id,trade,status,created_at&client_id=eq.'+S.uid+'&order=created_at.desc&limit=3');
@@ -546,13 +613,13 @@ async function homeView(){
   const zn=/dakar/i.test(P.zone||'')?P.zone:P.zone+', Dakar';const loc=art&&P.zone?`<div class="loc">📍 ${esc(zn)} · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(zn)}" target="_blank" rel="noopener">Voir sur Google Maps ›</a></div>`:'';
   const pn=getPins().filter(id=>!['deal','gp','immo','cours','foodh','foodm','lib'].includes(id));const favs=!art&&pn.length?'<div class="sec"><h3>Mes favoris</h3></div><div class="tiles">'+pn.map(id=>MODS.find(m=>m.id===id)).filter(Boolean).map(m=>tile(m.ico,m.name,m.tab,0,m.soon,m.isNew)).join('')+'</div>':'';
   return `<div class="pc"><button class="spsw" data-a="spaces" aria-label="Changer d’espace">⇄</button><div class="who"><div class="av lg">${avatar(P)}</div><div class="pi"><b>${esc(P.full_name)}</b>${art?`<span>${tg(P.trade)}</span>`:''}${art&&rt?`<span class="stars">${star(rt.s/rt.n)}</span>`:''}<div class="r2">${badge}<span class="phn">📞 ${esc(mask(P.phone))}</span></div></div></div>${bal}${loc}</div>
-${walletBanner()}${chk}<div class="sec"><h3>${art?'Ton activité':'De quoi as-tu besoin ?'}</h3></div><div class="tiles">${tiles}</div>${favs}${carousel()}
+${walletBanner()}${chk}<div class="sec"><h3>${art?'Ton activité':'De quoi as-tu besoin ?'}</h3></div>${art?`<div class="tiles">${tiles}</div>`:grpHome()}${favs}${carousel()}
 <div class="sec"><h3>Activité récente</h3><button class="lnk" data-a="tab" data-t="${art?'wallet':'mine'}">Voir tout ›</button></div><div class="card" style="margin-top:0;padding:4px 16px">${rec}</div>`;
 }
 async function newView(){
   const RC=REQC(),t0=PRE&&RC.includes(PRE)?PRE:RC[0];
   return `<form data-f="req" class="card"><h3>Nouvelle demande</h3><label>Catégorie</label>${catPick('trade',RC,t0,1)}
-<label for="rd">Décris ton besoin</label><textarea id="rd" name="description" placeholder="${esc(HINT[t0]||'')}" required></textarea>
+<label for="rd">Décris ton besoin</label><textarea id="rd" name="description" placeholder="${esc(HINT[t0]||'')}" required>${esc(PREDESC)}</textarea>
 <label>Photos (3 maximum)</label>${fp('photos','Ajouter des photos',1,1)}
 <label>Message vocal (facultatif)</label><div class="vr" id="vr">${vrHtml()}</div>
 <label for="ra">Lieu (adresse, quartier, ville ou trajet)</label><input id="ra" name="address" required>
@@ -697,7 +764,7 @@ ${f('🪪 Comment être vérifié ?','Dans Profil, touche « Scanner mon visage 
 ${f('🤝 Comment payer le prestataire ?','Directement, à la fin du travail, par Wave, Orange Money ou en espèces. Mibévla ne détient pas l’argent des clients.')}
 ${f('📄 Conditions d’utilisation (version provisoire)','<b>1. Rôle.</b> Mibévla met en relation des clients et des prestataires. Mibévla n’est pas partie aux contrats conclus entre eux et ne garantit ni l’exécution des prestations, ni la qualité, la livraison ou la conformité des biens et colis.<br><b>2. Compte.</b> Les informations fournies doivent être exactes. Un compte par personne. Les prestataires sont vérifiés par selfie et pièce d’identité.<br><b>3. Commission.</b> Le crédit du portefeuille sert uniquement à payer la commission de Mibévla. Il ne peut être ni retiré ni transféré.<br><b>4. Paiement.</b> Il se fait directement entre client et prestataire. Les numéros sont partagés seulement après le choix du prestataire et le prélèvement de la commission ; il est interdit de contourner ce principe.<br><b>5. Colis et articles.</b> Il est interdit de proposer ou transporter des armes, drogues, produits contrefaits ou tout objet interdit par la loi.<br><b>6. Données personnelles.</b> Mibévla collecte nom, téléphone et, pour les prestataires, selfie et pièce d’identité, afin de fournir le service et de vérifier l’identité. Ces données ne sont pas vendues. Tu peux demander l’accès, la correction ou la suppression de tes données via l’assistance WhatsApp.<br><b>7. Comportement.</b> Les avis et messages doivent rester respectueux. Tout abus ou fraude peut entraîner la suspension du compte.')}
 </div>
-<p class="mut" style="text-align:center">Mibévla · version 11.2</p>
+<p class="mut" style="text-align:center">Mibévla · version 12.1</p>
 <button class="btn g" data-a="out">Déconnexion</button>`;
 }
 const CO_RAW='SN|Sénégal|221|a;BJ|Bénin|229|a;BF|Burkina Faso|226|a;CV|Cap-Vert|238|a;CI|Côte d’Ivoire|225|a;GM|Gambie|220|a;GH|Ghana|233|a;GN|Guinée|224|a;GW|Guinée-Bissau|245|a;LR|Liberia|231|a;ML|Mali|223|a;MR|Mauritanie|222|a;NE|Niger|227|a;NG|Nigeria|234|a;SL|Sierra Leone|232|a;TG|Togo|228|a;CM|Cameroun|237|a;CF|Centrafrique|236|a;CG|Congo|242|a;CD|RD Congo|243|a;GA|Gabon|241|a;GQ|Guinée équatoriale|240|a;TD|Tchad|235|a;ST|Sao Tomé-et-Príncipe|239|a;AO|Angola|244|a;BI|Burundi|257|a;FR|France|33|i;BE|Belgique|32|i;CH|Suisse|41|i;DE|Allemagne|49|i;IT|Italie|39|i;ES|Espagne|34|i;PT|Portugal|351|i;GB|Royaume-Uni|44|i;NL|Pays-Bas|31|i;LU|Luxembourg|352|i;IE|Irlande|353|i;SE|Suède|46|i;NO|Norvège|47|i;DK|Danemark|45|i;AT|Autriche|43|i;PL|Pologne|48|i;GR|Grèce|30|i;TR|Turquie|90|i;US|États-Unis|1|i;CA|Canada|1|i;BR|Brésil|55|i;MX|Mexique|52|i;AE|Émirats arabes unis|971|i;SA|Arabie saoudite|966|i;QA|Qatar|974|i;CN|Chine|86|i;IN|Inde|91|i;JP|Japon|81|i';
@@ -823,7 +890,7 @@ async function svcView(){
   return `<h3 style="margin-top:6px">Services</h3>
 <input name="svq" type="search" placeholder="Rechercher un service" aria-label="Rechercher un service">
 <div class="sec"><h3>Favoris</h3></div><div class="card" style="margin-top:0;padding:4px 16px">${fav.length?fav.map(row).join(''):'<p class="mut">Touche ☆ pour épingler un service (3 maximum).</p>'}</div>
-<div class="sec"><h3>Tous les services</h3></div><div class="card" style="margin-top:0;padding:4px 16px">${MODS.map(row).join('')}</div>`;
+<div class="sec"><h3>Tous les services</h3></div><div class="card" style="margin-top:0;padding:4px 16px">${GRP.map(g=>`<h4 class="gh2">${esc(g.t)}</h4>`+g.mods.map(id=>MODS.find(m=>m.id===id)).filter(Boolean).map(row).join('')).join('')}<h4 class="gh2">Bientôt</h4>${MODS.filter(m=>m.soon).map(row).join('')}</div>`;
 }
 async function listingView(id){
   const l=(await api('/rest/v1/listings?select=*,profiles:owner_id(full_name,verified,avatar_url)&id=eq.'+encodeURIComponent(id)))[0];
@@ -1399,7 +1466,7 @@ async function kycView(){
 <p class="mut">Compare le visage du selfie avec la photo de la pièce, et vérifie que le nom correspond.</p>
 <div class="two"><button class="btn s" data-a="kycdec" data-u="${esc(x.id)}" data-ok="1">Valider</button><button class="btn s g" data-a="kycdec" data-u="${esc(x.id)}" data-ok="0">Refuser</button></div></div>`).join('');
 }
-const VIEWS={client:{home:homeView,new:newView,mine:mineView,me:meView,set:setView,svc:svcView,deal:dealView,gp:gpView,immo:immoView,cours:coursView,foodh:()=>foodView('high'),foodm:()=>foodView('middle'),lib:libView,trk:trkView},lister:{home:homeView,ann:annView,rec:recView,wallet:walletView,me:meView,set:setView,trk:trkView},artisan:{home:homeView,open:openView,quotes:quotesView,wallet:walletView,me:meView,set:setView},admin:{dash:dashView,val:valView,usr:usrView,fin:finView,me:meView,set:setView}};
+const VIEWS={client:{home:homeView,new:newView,mine:mineView,me:meView,set:setView,svc:svcView,deal:dealView,gp:gpView,immo:immoView,cours:coursView,foodh:()=>foodView('high'),foodm:()=>foodView('middle'),lib:libView,trk:trkView,cat:catView},lister:{home:homeView,ann:annView,rec:recView,wallet:walletView,me:meView,set:setView,trk:trkView},artisan:{home:homeView,open:openView,quotes:quotesView,wallet:walletView,me:meView,set:setView},admin:{dash:dashView,val:valView,usr:usrView,fin:finView,me:meView,set:setView}};
 const DEF={client:'home',artisan:'home',lister:'home',admin:'dash'};
 async function render(){
   if(OL&&OLT!==tab)OL='';
@@ -1516,8 +1583,11 @@ document.addEventListener('click',async e=>{
   try{
     if(a==='mode'){mode=mode==='login'?'signup':'login';render()}
     else if(a==='out'){setS(null);P=null;tab='';mode='login';B={};SP=[];SPL=0;SPSHOW=false;try{sessionStorage.removeItem('mbsp')}catch(x){}render()}
-    else if(a==='tab'){PRE='';OL='';tab=d.t;render()}
-    else if(a==='trade'){PRE=d.tr;tab='new';render()}
+    else if(a==='tab'){PRE='';PREDESC='';OL='';tab=d.t;render()}
+    else if(a==='trade'){PRE=d.tr;PREDESC='';tab='new';render()}
+    else if(a==='cat'){CATH=d.tr;OL='';tab='cat';render()}
+    else if(a==='gback'){GSEL=d.v||'';try{localStorage.setItem('mbg',GSEL)}catch(x){}tab='home';render()}
+    else if(a==='qs'){PRE=d.tr;PREDESC=d.d+' : ';tab='new';render()}
     else if(a==='mod'){const m=MODS.find(x=>x.id===d.id);if(!m)return;if(m.soon){msg(m.name+' : bientôt disponible.');return}OL='';PRE='';tab=m.tab;render()}
     else if(a==='pin'){let p=getPins();if(p.includes(d.id))p=p.filter(x=>x!==d.id);else if(p.length>=3){msg('3 favoris maximum.');return}else p.push(d.id);setPins(p);render()}
     else if(a==='bcat'){(d.k==='deal'?DQ:IQ).cat=d.v==='Tous'?'':d.v;render()}
@@ -1542,6 +1612,7 @@ document.addEventListener('click',async e=>{
     else if(a==='trkprob'){const n=prompt('Décris le problème en quelques mots :');if(n){await rpc('add_parcel_event',{p_interest:TRK,p_code:'probleme',p_note:n,p_lat:null,p_lng:null});msg('Problème signalé.',1);render()}}
     else if(a==='trkdeliver'){askPin('Demande le code de livraison à 4 chiffres au destinataire.',async pin=>{const r=await rpc('confirm_delivery',{p_interest:TRK,p_code:pin});if(r==='ok'){msg('Colis livré. Merci !',1);render();return ''}return r==='locked'?'Trop d’essais. Réessaie dans 15 minutes.':'Code incorrect.'},null,true)}
     else if(a==='icok'){sheet('');if(IFM&&IFM.isConnected)await sendInterest(IFM)}
+    else if(a==='gsel'){GSEL=d.v||'';try{localStorage.setItem('mbg',GSEL)}catch(x){}render()}
     else if(a==='lcat'){LQ.cat=d.v;render()}
     else if(a==='getfree'){await rpc('get_free_book',{p_listing:d.id});msg('Ouvrage ajouté à ta librairie.',1);render()}
     else if(a==='grantbook'){await rpc('grant_book_access',{p_interest:d.id});msg('Accès débloqué pour l’acheteur.',1);render()}
@@ -1601,6 +1672,7 @@ document.addEventListener('change',async e=>{
   if(n==='role'){const x=$('#art');if(x)x.style.display=e.target.value==='artisan'?'block':'none'}
 });
 document.addEventListener('input',e=>{
+  if(e.target.name==='cm2'||e.target.name==='cco'){const c=e.target.closest('.card'),m=parseFloat(c.querySelector('[name=cm2]').value),k=parseInt(c.querySelector('[name=cco]').value,10)||2,r=$('#cres');if(r)r.textContent=m>0?'≈ '+Math.ceil(m*k/10)+' litre(s) de peinture, soit '+Math.ceil(Math.ceil(m*k/10)/5)+' pot(s) de 5 L pour '+m+' m² en '+k+' couche(s).':'Indique la surface pour estimer la quantité de peinture.';return}
   if(e.target.id==='gls'&&TRKD){TRKD.sim=e.target.value/100;const t=$('#glt');if(t)t.textContent=trkTime();return}
   if(e.target.form&&e.target.form.dataset.f==='admpromo'){const t=$('#pvt'),u=$('#pvs');if(e.target.name==='title'&&t)t.textContent=e.target.value||'Titre de la publicité';if(e.target.name==='subtitle'&&u)u.textContent=e.target.value;return}
   if(e.target.name==='svq'){const v=e.target.value.toLowerCase().trim();document.querySelectorAll('.app').forEach(r=>{r.hidden=!!v&&!r.dataset.n.includes(v)});return}
