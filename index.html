@@ -337,6 +337,27 @@ button.gh{width:100%;text-align:left;background:none;border:0;color:inherit;font
 .gh .chev{margin-left:auto;font-style:normal;font-size:24px;color:var(--m)}
 .chdr .btn{margin-top:8px}
 details summary{cursor:pointer;color:var(--c);font-weight:600;margin:8px 0}
+button.gh>div{flex:1}
+.gpl{flex:none;font-size:12px;font-weight:700;color:var(--c);padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.gctl{display:flex;justify-content:flex-end;gap:14px;margin:0 4px}
+.gctl .lnk{font-size:12px}
+.gmore{display:block;margin:8px 0 0 auto;font-size:13px}
+.gtz{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border:1.5px dashed var(--line);border-radius:16px;background:var(--bg);color:var(--t);font:inherit;cursor:pointer}
+.stk{display:flex;flex:none}
+.sti{width:40px;height:40px;border-radius:50%;background:var(--s2);display:inline-flex;align-items:center;justify-content:center;margin-left:-12px;border:2px solid var(--bg)}
+.sti:first-child{margin-left:0}
+.sti svg{width:26px;height:26px}
+.gtt b{display:block;font-size:14px}
+.gtt small{color:var(--m);font-size:12px}
+.gpill{margin-left:auto;flex:none;padding:7px 11px;border-radius:999px;background:var(--c);color:#fff;font-size:12px;font-weight:700;animation:gpu 2.2s infinite}
+@keyframes gpu{50%{box-shadow:0 0 0 7px rgba(44,196,255,.2)}}
+.rev>*{animation:gup .38s ease both}
+.rev>*:nth-child(2){animation-delay:.07s}
+.rev>*:nth-child(3){animation-delay:.14s}
+.rev>*:nth-child(4){animation-delay:.21s}
+.rev>*:nth-child(n+5){animation-delay:.28s}
+@keyframes gup{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@media(prefers-reduced-motion:reduce){.rev>*,.gpill{animation:none}}
 </style>
 </head>
 <body>
@@ -555,12 +576,23 @@ const GRP=[
 const tileG=it=>`<button class="tile" data-a="${it.k==='t'?'cat':'tab'}" ${it.k==='t'?`data-tr="${esc(it.t)}"`:`data-t="${esc(it.tab)}"`}><i>${it.ico}</i><span>${esc(it.n)}</span>${it.nw?'<em class="nv">NOUVEAU</em>':''}</button>`;
 const cn=it=>{const c=CNT&&it.k==='t'&&CNT[it.t];return c?' · '+c.n+' prestataire'+(c.n>1?'s':'')+(c.on?' · 🟢 '+c.on:''):''};
 const rowG=it=>`<button class="grow" data-a="${it.k==='t'?'cat':'tab'}" ${it.k==='t'?`data-tr="${esc(it.t)}"`:`data-t="${esc(it.tab)}"`}><span class="ci">${it.ico}</span><span><b>${esc(it.n)}</b><span class="mut">${esc(it.sub+cn(it))}</span></span>${it.nw?'<em class="nv">NOUVEAU</em>':''}<i class="chev">›</i></button>`;
+let GCOL={},LC=null;try{GCOL=JSON.parse(localStorage.getItem('mbgc')||'{}')}catch(e){}
+const saveCol=()=>{try{localStorage.setItem('mbgc',JSON.stringify(GCOL))}catch(e){}};
+const GTEAS={maison:['Une fuite, une panne, un mur à refaire ?','Des artisans vérifiés près de chez toi','Un devis gratuit en quelques minutes'],resto:['Faim ? Deux univers t’attendent','Du dîner d’exception au fast-food du coin','Livré, à emporter ou sur place'],edu:['Un prof à domicile ou un bon livre ?','Réussir, apprendre, se cultiver','Du collège à l’université : tout y est'],shop:['Une bonne affaire t’attend','Téléphones, voitures, maisons à louer','Découvre les dernières annonces'],trip:['Un colis à envoyer à l’étranger ?','Des voyageurs partent bientôt','Suis ton colis en 3D']};
+const gLive=g=>{const c=LC||{},n=k=>c[k]||0,p=(x,w)=>x+' '+w+(x>1?'s':'');
+  if(g.id==='resto')return (n('foodh')||n('foodm'))?n('foodh')+' Food High · '+n('foodm')+' Food Middle':'';
+  if(g.id==='edu')return (n('cours')||n('book'))?p(n('cours'),'professeur')+' · '+p(n('book'),'livre'):'';
+  if(g.id==='shop')return (n('deal')||n('immo'))?p(n('deal'),'annonce')+' · '+p(n('immo'),'bien'):'';
+  if(g.id==='trip')return n('gp')?p(n('gp'),'voyage')+' disponible'+(n('gp')>1?'s':''):'';
+  if(g.id==='maison'){let t=0,o=0;Object.keys(CNT||{}).forEach(k=>{t+=CNT[k].n;o+=CNT[k].on});return t?p(t,'prestataire')+(o?' · 🟢 '+o+' en ligne':''):''}
+  return ''};
 function grpHome(){
   const sel=GRP.some(g=>g.id===GSEL)?GSEL:'';
   const tabs=`<div class="gtabs" role="tablist" aria-label="Catégories de services"><button role="tab" aria-selected="${!sel}" class="gt${sel?'':' on'}" data-a="gsel" data-v="">✨ Tout</button>${GRP.map(g=>`<button role="tab" aria-selected="${sel===g.id}" class="gt${sel===g.id?' on':''}" data-a="gsel" data-v="${g.id}">${ico(g.ico)}<span>${esc(g.t)}</span></button>`).join('')}</div>`;
-  const head=(g,b)=>{const in_=`<span class="gi" style="background:${g.bg}">${ico(g.ico)}</span><div><b>${esc(g.t)}</b><small>${esc(g.s)}</small></div>`;return b?`<button class="gh" data-a="gsel" data-v="${g.id}">${in_}<i class="chev">›</i></button>`:`<div class="gh">${in_}</div>`};
-  if(sel){const g=GRP.find(x=>x.id===sel);return tabs+`<div class="gb big" style="--g1:${g.c};--g2:${g.c2}">${head(g)}<p class="gtip">💡 ${esc(g.tip)}</p>${g.it().map(rowG).join('')}</div>`}
-  return tabs+GRP.map(g=>`<div class="gb" style="--g1:${g.c};--g2:${g.c2}">${head(g,1)}<div class="gtl">${g.it().map(tileG).join('')}</div></div>`).join('')+`<div class="tiles" style="grid-template-columns:1fr;margin-top:6px">${tile('apps','Tous les services','svc')}</div>`;
+  const hd=(g,open)=>`<button class="gh" data-a="gtog" data-v="${g.id}" aria-expanded="${open}"><span class="gi" style="background:${g.bg}">${ico(g.ico)}</span><div><b>${esc(g.t)}</b><small>${esc(g.s)}</small></div><span class="gpl">${open?'Masquer':'Découvrir'}</span></button>`;
+  const tz=g=>{const T=GTEAS[g.id],ph=T[Math.floor(Date.now()/864e5)%T.length],lv=gLive(g);return `<button class="gtz" data-a="gtog" data-v="${g.id}"><span class="stk">${g.it().slice(0,4).map(it=>`<span class="sti">${it.ico}</span>`).join('')}</span><span class="gtt"><b>${esc(ph)}</b>${lv?`<small>${esc(lv)}</small>`:''}</span><span class="gpill">Découvrir ✨</span></button>`};
+  if(sel){const g=GRP.find(x=>x.id===sel),open=!GCOL[g.id];return tabs+`<div class="gb big${open?'':' cl'}" style="--g1:${g.c};--g2:${g.c2}">${hd(g,open)}${open?`<p class="gtip">💡 ${esc(g.tip)}</p><div class="rev">${g.it().map(rowG).join('')}</div>`:tz(g)}</div>`}
+  return tabs+`<div class="gctl"><button class="lnk" data-a="gall" data-v="1">Tout replier</button><button class="lnk" data-a="gall" data-v="0">Tout déplier</button></div>`+GRP.map(g=>{const open=!GCOL[g.id];return `<div class="gb${open?'':' cl'}" style="--g1:${g.c};--g2:${g.c2}">${hd(g,open)}${open?`<div class="gtl rev">${g.it().map(tileG).join('')}</div><button class="lnk gmore" data-a="gsel" data-v="${g.id}">Tout voir ›</button>`:tz(g)}</div>`}).join('')+`<div class="tiles" style="grid-template-columns:1fr;margin-top:6px">${tile('apps','Tous les services','svc')}</div>`;
 }
 const QS={Peinture:['Repeindre un salon','Repeindre une chambre','Peindre la façade','Peindre un plafond','Décoration murale'],Plomberie:['Fuite d’eau','WC bouché','Installer un chauffe-eau','Changer un robinet','Évacuation bouchée'],'Électricité':['Panne de courant','Prises et interrupteurs','Tableau électrique','Installer des lampes','Câblage complet'],Autre:['Montage de meubles','Petits travaux','Nettoyage','Jardinage']};
 const CATT={Peinture:['Mesure la surface (longueur × hauteur) pour recevoir des devis précis.','Précise l’état des murs : fissures, humidité, ancienne peinture.','Demande si la peinture et le matériel sont inclus dans le devis.'],Plomberie:['En cas de fuite importante, coupe l’arrivée d’eau puis prends une photo.','Précise la marque et l’âge de l’installation (chauffe-eau, robinet…).','Demande un devis avant toute intervention, même urgente.'],'Électricité':['Coupe le disjoncteur concerné avant toute intervention.','N’essaie jamais de réparer un tableau électrique toi-même.','Demande si le matériel conforme aux normes est fourni.']};
@@ -585,7 +617,8 @@ ${qs}${calc}${gal}<div class="sec"><h3>Prestataires de ${esc(low)}</h3></div>${p
 }
 async function homeView(){
   const art=P.role==='artisan';
-  if(!art&&Date.now()-CNTT>60000){try{const ps=await api('/rest/v1/profiles?select=trade,online&role=eq.artisan&limit=1000');CNT={};ps.forEach(x=>{const c=CNT[x.trade]||(CNT[x.trade]={n:0,on:0});c.n++;if(x.online)c.on++});CNTT=Date.now()}catch(e){}}
+  if(!art&&Date.now()-CNTT>60000){try{const ps=await api('/rest/v1/profiles?select=trade,online&role=eq.artisan&limit=1000');CNT={};ps.forEach(x=>{const c=CNT[x.trade]||(CNT[x.trade]={n:0,on:0});c.n++;if(x.online)c.on++});CNTT=Date.now()}catch(e){}
+    try{const ls=await api('/rest/v1/listings?select=kind,data&status=eq.active&limit=1000');LC={};ls.forEach(x=>{const k=x.kind==='food'?((x.data||{}).tier==='high'?'foodh':'foodm'):x.kind;LC[k]=(LC[k]||0)+1})}catch(e){}}
   let rec='',chk='',tiles='';
   if(!art){
     const r=await api('/rest/v1/requests?select=id,trade,status,created_at&client_id=eq.'+S.uid+'&order=created_at.desc&limit=3');
@@ -764,7 +797,7 @@ ${f('🪪 Comment être vérifié ?','Dans Profil, touche « Scanner mon visage 
 ${f('🤝 Comment payer le prestataire ?','Directement, à la fin du travail, par Wave, Orange Money ou en espèces. Mibévla ne détient pas l’argent des clients.')}
 ${f('📄 Conditions d’utilisation (version provisoire)','<b>1. Rôle.</b> Mibévla met en relation des clients et des prestataires. Mibévla n’est pas partie aux contrats conclus entre eux et ne garantit ni l’exécution des prestations, ni la qualité, la livraison ou la conformité des biens et colis.<br><b>2. Compte.</b> Les informations fournies doivent être exactes. Un compte par personne. Les prestataires sont vérifiés par selfie et pièce d’identité.<br><b>3. Commission.</b> Le crédit du portefeuille sert uniquement à payer la commission de Mibévla. Il ne peut être ni retiré ni transféré.<br><b>4. Paiement.</b> Il se fait directement entre client et prestataire. Les numéros sont partagés seulement après le choix du prestataire et le prélèvement de la commission ; il est interdit de contourner ce principe.<br><b>5. Colis et articles.</b> Il est interdit de proposer ou transporter des armes, drogues, produits contrefaits ou tout objet interdit par la loi.<br><b>6. Données personnelles.</b> Mibévla collecte nom, téléphone et, pour les prestataires, selfie et pièce d’identité, afin de fournir le service et de vérifier l’identité. Ces données ne sont pas vendues. Tu peux demander l’accès, la correction ou la suppression de tes données via l’assistance WhatsApp.<br><b>7. Comportement.</b> Les avis et messages doivent rester respectueux. Tout abus ou fraude peut entraîner la suspension du compte.')}
 </div>
-<p class="mut" style="text-align:center">Mibévla · version 12.1</p>
+<p class="mut" style="text-align:center">Mibévla · version 12.2</p>
 <button class="btn g" data-a="out">Déconnexion</button>`;
 }
 const CO_RAW='SN|Sénégal|221|a;BJ|Bénin|229|a;BF|Burkina Faso|226|a;CV|Cap-Vert|238|a;CI|Côte d’Ivoire|225|a;GM|Gambie|220|a;GH|Ghana|233|a;GN|Guinée|224|a;GW|Guinée-Bissau|245|a;LR|Liberia|231|a;ML|Mali|223|a;MR|Mauritanie|222|a;NE|Niger|227|a;NG|Nigeria|234|a;SL|Sierra Leone|232|a;TG|Togo|228|a;CM|Cameroun|237|a;CF|Centrafrique|236|a;CG|Congo|242|a;CD|RD Congo|243|a;GA|Gabon|241|a;GQ|Guinée équatoriale|240|a;TD|Tchad|235|a;ST|Sao Tomé-et-Príncipe|239|a;AO|Angola|244|a;BI|Burundi|257|a;FR|France|33|i;BE|Belgique|32|i;CH|Suisse|41|i;DE|Allemagne|49|i;IT|Italie|39|i;ES|Espagne|34|i;PT|Portugal|351|i;GB|Royaume-Uni|44|i;NL|Pays-Bas|31|i;LU|Luxembourg|352|i;IE|Irlande|353|i;SE|Suède|46|i;NO|Norvège|47|i;DK|Danemark|45|i;AT|Autriche|43|i;PL|Pologne|48|i;GR|Grèce|30|i;TR|Turquie|90|i;US|États-Unis|1|i;CA|Canada|1|i;BR|Brésil|55|i;MX|Mexique|52|i;AE|Émirats arabes unis|971|i;SA|Arabie saoudite|966|i;QA|Qatar|974|i;CN|Chine|86|i;IN|Inde|91|i;JP|Japon|81|i';
@@ -1613,6 +1646,8 @@ document.addEventListener('click',async e=>{
     else if(a==='trkdeliver'){askPin('Demande le code de livraison à 4 chiffres au destinataire.',async pin=>{const r=await rpc('confirm_delivery',{p_interest:TRK,p_code:pin});if(r==='ok'){msg('Colis livré. Merci !',1);render();return ''}return r==='locked'?'Trop d’essais. Réessaie dans 15 minutes.':'Code incorrect.'},null,true)}
     else if(a==='icok'){sheet('');if(IFM&&IFM.isConnected)await sendInterest(IFM)}
     else if(a==='gsel'){GSEL=d.v||'';try{localStorage.setItem('mbg',GSEL)}catch(x){}render()}
+    else if(a==='gtog'){GCOL[d.v]=!GCOL[d.v];saveCol();render()}
+    else if(a==='gall'){GRP.forEach(g=>{GCOL[g.id]=d.v==='1'});saveCol();render()}
     else if(a==='lcat'){LQ.cat=d.v;render()}
     else if(a==='getfree'){await rpc('get_free_book',{p_listing:d.id});msg('Ouvrage ajouté à ta librairie.',1);render()}
     else if(a==='grantbook'){await rpc('grant_book_access',{p_interest:d.id});msg('Accès débloqué pour l’acheteur.',1);render()}
