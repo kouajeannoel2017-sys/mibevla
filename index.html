@@ -358,6 +358,12 @@ button.gh>div{flex:1}
 .rev>*:nth-child(n+5){animation-delay:.28s}
 @keyframes gup{from{opacity:0;transform:translateY(14px) scale(.97)}}
 @media(prefers-reduced-motion:reduce){.rev>*,.gpill{animation:none}}
+.med{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.med img{width:88px;height:88px;object-fit:cover;border-radius:12px}
+.med video{width:100%;max-height:260px;border-radius:12px;background:#000}
+.med audio{width:100%}
+.lock{margin:10px 0;padding:10px 12px;border-radius:14px;background:rgba(61,220,151,.14);font-size:13px;line-height:1.45}
+details.tool{margin:12px 0}
 </style>
 </head>
 <body>
@@ -611,8 +617,9 @@ async function catView(){
   return `<button class="lnk" data-a="gback" data-v="maison">‹ Maison & travaux</button>
 <div class="gb chdr" style="--g1:#2CC4FF;--g2:#2B60D2"><div class="gh"><span class="gi" style="background:rgba(44,196,255,.16)">${catIc(t,34)}</span><div><b>${esc(t)}</b><small>${esc(desc)}</small></div></div>
 <p class="mut">${pr.length?pr.length+' prestataire'+(pr.length>1?'s':'')+' · 🟢 '+on+' en ligne':'Sois le premier à publier une demande.'}</p>
-<button class="btn" data-a="trade" data-tr="${esc(t)}">Demander un devis gratuit</button></div>
-${qs}${calc}${gal}<div class="sec"><h3>Prestataires de ${esc(low)}</h3></div>${provs}${mn}
+<button class="btn" data-a="gof">✍️ Décrire mon besoin</button></div>
+${reqForm(t,1)}${gal}<div class="sec"><h3>Prestataires de ${esc(low)}</h3></div>${provs}${mn}
+${calc?`<details class="tool"><summary>🧮 Outil : calculateur de peinture</summary>${calc}</details>`:''}
 <div class="card"><h3>💡 Conseils</h3>${tips.map(x=>`<p class="mut">• ${esc(x)}</p>`).join('')}</div>`;
 }
 async function homeView(){
@@ -649,18 +656,41 @@ async function homeView(){
 ${walletBanner()}${chk}<div class="sec"><h3>${art?'Ton activité':'De quoi as-tu besoin ?'}</h3></div>${art?`<div class="tiles">${tiles}</div>`:grpHome()}${favs}${carousel()}
 <div class="sec"><h3>Activité récente</h3><button class="lnk" data-a="tab" data-t="${art?'wallet':'mine'}">Voir tout ›</button></div><div class="card" style="margin-top:0;padding:4px 16px">${rec}</div>`;
 }
-async function newView(){
-  const RC=REQC(),t0=PRE&&RC.includes(PRE)?PRE:RC[0];
-  return `<form data-f="req" class="card"><h3>Nouvelle demande</h3><label>Catégorie</label>${catPick('trade',RC,t0,1)}
-<label for="rd">Décris ton besoin</label><textarea id="rd" name="description" placeholder="${esc(HINT[t0]||'')}" required>${esc(PREDESC)}</textarea>
-<label>Photos (3 maximum)</label>${fp('photos','Ajouter des photos',1,1)}
-<label>Message vocal (facultatif)</label><div class="vr" id="vr">${vrHtml()}</div>
+const exOf=(f,d)=>((String(f.name||'').split('.').pop()||'').toLowerCase().replace(/[^a-z0-9]/g,'')||d);
+const medHtml=q=>(q&&q.media_paths&&q.media_paths.length)?`<div class="med" data-m="${esc(JSON.stringify(q.media_paths))}"><span class="mut">🔒 Chargement sécurisé des médias…</span></div>`:'';
+async function hydrateMedia(){
+  const els=Array.from(document.querySelectorAll('.med[data-m]'));
+  for(const el of els){
+    let paths=[];try{paths=JSON.parse(el.dataset.m)}catch(e){}
+    const out=await Promise.all(paths.map(async p=>{
+      try{
+        const r=await api('/storage/v1/object/sign/reqmedia/'+p,{m:'POST',b:{expiresIn:600}}),u=U+'/storage/v1'+r.signedURL,ex=p.split('.').pop().toLowerCase();
+        if(p.indexOf('/a-')>-1)return `<audio controls preload="none" src="${esc(u)}"></audio>`;
+        if(['mp4','mov','m4v','webm'].includes(ex))return `<video controls playsinline preload="metadata" src="${esc(u)}"></video>`;
+        return `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Photo jointe" loading="lazy"></a>`;
+      }catch(e){return ''}
+    }));
+    el.innerHTML=out.join('')||'<span class="mut">Médias indisponibles pour le moment.</span>';
+  }
+}
+function reqForm(t0,fixed){
+  return `<form data-f="req" class="card" id="rform"><h3>${fixed?'Décris ton besoin':'Nouvelle demande'}</h3>
+${fixed?`<input type="hidden" name="trade" value="${esc(t0)}">`:`<label>Catégorie</label>${catPick('trade',REQC(),t0,1)}`}
+<label for="rd">✍️ Écris ton besoin ou ton problème</label><textarea id="rd" name="description" placeholder="${esc(HINT[t0]||'')}" required>${esc(PREDESC)}</textarea>
+<label>🎙 Ou explique-le à voix haute</label><div class="vr" id="vr">${vrHtml()}</div>
+<label>📷 Photos (4 maximum)</label>${fp('photos','Ajouter des photos',1,1)}
+<label>🎬 Vidéo (1 maximum, 30 Mo)</label><label class="fp"><input type="file" name="video" accept="video/*"><span>Ajouter une vidéo</span></label><p class="mut" id="vdn"></p>
+<div class="lock">🔒 <b>Confidentiel.</b> Tes photos, vidéos et messages vocaux ne sont jamais publics. Seuls les prestataires de cette catégorie qui peuvent répondre à ta demande les voient, avec un lien qui expire après 10 minutes. Ton numéro reste caché jusqu’à ton choix.</div>
 <label for="ra">Lieu (adresse, quartier, ville ou trajet)</label><input id="ra" name="address" required>
 <label for="rl">Point de repère, étage ou accès (facultatif)</label><input id="rl" name="landmark" placeholder="Ex : en face de la pharmacie, 2e étage, portail bleu">
 <label>Pour quand ?</label>${rco('when',[{v:'Aujourd’hui (urgent)',t:'Aujourd’hui',s:'Les prestataires disponibles répondent en priorité'},{v:'Demain',t:'Demain'},{v:'Cette semaine',t:'Cette semaine',s:'Souvent le meilleur rapport qualité-prix'},{v:'Date à convenir',t:'À convenir avec le prestataire'}],'Cette semaine')}
 <label for="rw">Précision sur le jour ou l’heure (facultatif)</label><input id="rw" name="date" placeholder="Ex : samedi vers 10h">
 <p class="mut">Publier est gratuit. Tu compares ensuite les devis et tu choisis celui qui te convient.</p>
 ${sbar('Publication','Gratuite','Publier ma demande')}</form>`;
+}
+async function newView(){
+  const RC=REQC(),t0=PRE&&RC.includes(PRE)?PRE:RC[0];
+  return reqForm(t0,false);
 }
 const profileBlock=(p,id)=>`<p>${esc(p.bio||'Pas de présentation.')}</p><p class="mut">${esc(p.zone||'')}</p>${thumbs(p.portfolio)}${RT[id]?RT[id].l.slice(0,3).map(a=>`<p class="mut">${star(a.rating)} ${esc(a.comment||'')}</p>`).join(''):''}`;
 const reviewForm=(q,w)=>`<form data-f="review" data-rid="${esc(q.id)}" data-aid="${esc(w.artisan_id)}"><p><b>Chantier terminé.</b> Donne ton avis sur ${esc((w.profiles||{}).full_name)}.</p>
@@ -695,7 +725,7 @@ async function mineView(){
     if(q.status==='attribuée')end=`<button class="btn s" data-a="done" data-r="${esc(q.id)}">Valider la fin du chantier</button>`;
     if(q.status==='terminée'&&win)end=rv?`<p><b>Chantier terminé.</b> Ton avis : <span class="stars">${star(rv.rating)}</span></p>`:reviewForm(q,win);
     if(q.status==='attribuée'||q.status==='terminée')end+=`<a class="btn s g" href="${esc(waLink('Problème sur ma demande '+String(q.id).slice(0,8)+' ('+q.trade+')'))}" target="_blank" rel="noopener">Signaler un problème</a>`;
-    return `<div class="card">${tg(q.trade)} <span class="mut">${esc(q.status)}</span><p>${esc(q.description)}</p>${q.voice_url?`<audio controls preload="none" src="${esc(q.voice_url)}"></audio>`:''}${thumbs(q.photos)}${q.status==='annulée'?'':stepper(q,qs.length)}
+    return `<div class="card">${tg(q.trade)} <span class="mut">${esc(q.status)}</span><p>${esc(q.description)}</p>${q.voice_url?`<audio controls preload="none" src="${esc(q.voice_url)}"></audio>`:''}${thumbs(q.photos)}${medHtml(q)}${q.status==='annulée'?'':stepper(q,qs.length)}
 ${q.status==='annulée'?'':qs.length?qs.map(x=>quoteLine(x,q,ct[q.id])).join(''):'<p class="mut">En attente de devis…</p>'}${end}</div>`;
   }).join('');
   const ints=its.length?'<div class="sec"><h3>Mes demandes d’annonces</h3></div>'+its.map(x=>{
@@ -716,7 +746,7 @@ async function openView(){
   const l=r.filter(q=>!done.has(q.id));
   const low=walletBanner();
   if(!l.length)return low+'<div class="card"><b>Aucune nouvelle demande en '+esc(P.trade)+'.</b><p class="mut">Tu seras prévenu ici dès qu’une demande arrive.</p></div>';
-  return low+l.map(q=>`<div class="card">${tg(q.trade)}<p>${esc(q.description)}</p>${q.voice_url?`<audio controls preload="none" src="${esc(q.voice_url)}"></audio>`:''}${thumbs(q.photos)}
+  return low+l.map(q=>`<div class="card">${tg(q.trade)}<p>${esc(q.description)}</p>${q.voice_url?`<audio controls preload="none" src="${esc(q.voice_url)}"></audio>`:''}${thumbs(q.photos)}${medHtml(q)}
 <p class="mut">${esc(q.address)}${q.desired_date?' · '+esc(q.desired_date):''}</p>
 <details><summary>Envoyer un devis</summary><form data-f="quote" data-rid="${esc(q.id)}">
 <label>Prix (FCFA)<input name="price" type="number" min="1" required></label>
@@ -732,7 +762,7 @@ async function quotesView(){
   await Promise.all(r.filter(x=>x.status==='accepté').map(async x=>{try{ct[x.request_id]=(await rpc('contact_of',{p_request:x.request_id}))[0]}catch(e){}}));
   return r.map(x=>{
     const q=x.requests||{},c=ct[x.request_id],ok=x.status==='accepté';
-    return `<div class="card">${tg(q.trade)} <span class="mut">${esc(q.status==='annulée'?'demande annulée':q.status==='terminée'?'terminé':x.status)}</span><p>${esc(q.description)}</p>${thumbs(q.photos)}
+    return `<div class="card">${tg(q.trade)} <span class="mut">${esc(q.status==='annulée'?'demande annulée':q.status==='terminée'?'terminé':x.status)}</span><p>${esc(q.description)}</p>${thumbs(q.photos)}${medHtml(q)}
 <p><b>${fcfa(x.price)}</b> · ${esc(jours(x.delay))}</p>
 ${ok?(c?`<p><b>${q.status==='terminée'?'Chantier validé par le client.':'Tu as été choisi.'}</b> Client : ${esc(c.full_name)}, <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>.</p><p class="mut">Commission déjà prélevée sur ton portefeuille.</p>`:'<p class="mut">Numéro en cours de déblocage…</p>'):''}</div>`;
   }).join('');
@@ -797,7 +827,7 @@ ${f('🪪 Comment être vérifié ?','Dans Profil, touche « Scanner mon visage 
 ${f('🤝 Comment payer le prestataire ?','Directement, à la fin du travail, par Wave, Orange Money ou en espèces. Mibévla ne détient pas l’argent des clients.')}
 ${f('📄 Conditions d’utilisation (version provisoire)','<b>1. Rôle.</b> Mibévla met en relation des clients et des prestataires. Mibévla n’est pas partie aux contrats conclus entre eux et ne garantit ni l’exécution des prestations, ni la qualité, la livraison ou la conformité des biens et colis.<br><b>2. Compte.</b> Les informations fournies doivent être exactes. Un compte par personne. Les prestataires sont vérifiés par selfie et pièce d’identité.<br><b>3. Commission.</b> Le crédit du portefeuille sert uniquement à payer la commission de Mibévla. Il ne peut être ni retiré ni transféré.<br><b>4. Paiement.</b> Il se fait directement entre client et prestataire. Les numéros sont partagés seulement après le choix du prestataire et le prélèvement de la commission ; il est interdit de contourner ce principe.<br><b>5. Colis et articles.</b> Il est interdit de proposer ou transporter des armes, drogues, produits contrefaits ou tout objet interdit par la loi.<br><b>6. Données personnelles.</b> Mibévla collecte nom, téléphone et, pour les prestataires, selfie et pièce d’identité, afin de fournir le service et de vérifier l’identité. Ces données ne sont pas vendues. Tu peux demander l’accès, la correction ou la suppression de tes données via l’assistance WhatsApp.<br><b>7. Comportement.</b> Les avis et messages doivent rester respectueux. Tout abus ou fraude peut entraîner la suspension du compte.')}
 </div>
-<p class="mut" style="text-align:center">Mibévla · version 12.2</p>
+<p class="mut" style="text-align:center">Mibévla · version 13.0</p>
 <button class="btn g" data-a="out">Déconnexion</button>`;
 }
 const CO_RAW='SN|Sénégal|221|a;BJ|Bénin|229|a;BF|Burkina Faso|226|a;CV|Cap-Vert|238|a;CI|Côte d’Ivoire|225|a;GM|Gambie|220|a;GH|Ghana|233|a;GN|Guinée|224|a;GW|Guinée-Bissau|245|a;LR|Liberia|231|a;ML|Mali|223|a;MR|Mauritanie|222|a;NE|Niger|227|a;NG|Nigeria|234|a;SL|Sierra Leone|232|a;TG|Togo|228|a;CM|Cameroun|237|a;CF|Centrafrique|236|a;CG|Congo|242|a;CD|RD Congo|243|a;GA|Gabon|241|a;GQ|Guinée équatoriale|240|a;TD|Tchad|235|a;ST|Sao Tomé-et-Príncipe|239|a;AO|Angola|244|a;BI|Burundi|257|a;FR|France|33|i;BE|Belgique|32|i;CH|Suisse|41|i;DE|Allemagne|49|i;IT|Italie|39|i;ES|Espagne|34|i;PT|Portugal|351|i;GB|Royaume-Uni|44|i;NL|Pays-Bas|31|i;LU|Luxembourg|352|i;IE|Irlande|353|i;SE|Suède|46|i;NO|Norvège|47|i;DK|Danemark|45|i;AT|Autriche|43|i;PL|Pologne|48|i;GR|Grèce|30|i;TR|Turquie|90|i;US|États-Unis|1|i;CA|Canada|1|i;BR|Brésil|55|i;MX|Mexique|52|i;AE|Émirats arabes unis|971|i;SA|Arabie saoudite|966|i;QA|Qatar|974|i;CN|Chine|86|i;IN|Inde|91|i;JP|Japon|81|i';
@@ -1523,6 +1553,7 @@ async function render(){
   catch(e){a.querySelector('main').innerHTML='<p class="err">'+esc(e.message)+'</p>'}
   if(tab==='home')startCar();
   clearInterval(TRKT);if(tab==='trk'){startGlobe();TRKT=setInterval(trkPoll,15000)}
+  hydrateMedia();
   if(P.role==='admin'){let w='';try{w=sessionStorage.getItem('mbw')}catch(e){}if(!w)showWelcome()}
   badges().catch(()=>{});
 }
@@ -1545,11 +1576,13 @@ async function doAuth(f){
   render();
 }
 async function newReq(f){
-  const v=Object.fromEntries(new FormData(f));
-  const ph=await upload(f.photos.files,3);
-  let vu='';
-  if(VR.blob){vu=U+'/storage/v1/object/public/photos/'+await putFile('photos',VR.blob,'voice-',VR.ext,VR.type);VR.blob=null;VR.url=''}
-  await api('/rest/v1/requests',{m:'POST',h:{Prefer:'return=minimal'},b:Object.assign({client_id:S.uid,trade:v.trade,description:v.description,address:v.address+(v.landmark?' · Repère : '+v.landmark:''),desired_date:((v.when||'')+(v.date?' · '+v.date:''))||null,photos:ph},vu?{voice_url:vu}:{})});
+  const v=Object.fromEntries(new FormData(f)),paths=[];
+  for(const im of Array.from(f.photos.files).slice(0,4))paths.push(await putFile('reqmedia',await shrink(im),'p-','jpg','image/jpeg'));
+  const vd=f.video&&f.video.files[0];
+  if(vd){if(vd.size>30*1024*1024)throw new Error('La vidéo dépasse 30 Mo : raccourcis-la (30 secondes suffisent).');paths.push(await putFile('reqmedia',vd,'v-',exOf(vd,'mp4'),vd.type||'video/mp4'))}
+  if(VR.blob){paths.push(await putFile('reqmedia',VR.blob,'a-',VR.ext,VR.type));VR.blob=null;VR.url=''}
+  try{await api('/rest/v1/requests',{m:'POST',h:{Prefer:'return=minimal'},b:{client_id:S.uid,trade:v.trade,description:v.description,address:v.address+(v.landmark?' · Repère : '+v.landmark:''),desired_date:((v.when||'')+(v.date?' · '+v.date:''))||null,photos:[],media_paths:paths}})}
+  catch(e){if(String(e.message).indexOf('media_paths')>-1)throw new Error('Mise à jour de la base de données requise pour envoyer des médias privés.');throw e}
   msg('Demande envoyée. Les artisans vont répondre.',1);
   tab='mine';render();
 }
@@ -1648,6 +1681,7 @@ document.addEventListener('click',async e=>{
     else if(a==='gsel'){GSEL=d.v||'';try{localStorage.setItem('mbg',GSEL)}catch(x){}render()}
     else if(a==='gtog'){GCOL[d.v]=!GCOL[d.v];saveCol();render()}
     else if(a==='gall'){GRP.forEach(g=>{GCOL[g.id]=d.v==='1'});saveCol();render()}
+    else if(a==='gof'){const r=$('#rd');if(r){r.scrollIntoView({behavior:'smooth',block:'center'});r.focus()}}
     else if(a==='lcat'){LQ.cat=d.v;render()}
     else if(a==='getfree'){await rpc('get_free_book',{p_listing:d.id});msg('Ouvrage ajouté à ta librairie.',1);render()}
     else if(a==='grantbook'){await rpc('grant_book_access',{p_interest:d.id});msg('Accès débloqué pour l’acheteur.',1);render()}
@@ -1699,6 +1733,7 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('change',async e=>{
   if(e.target.name==='pimg'){const f0=e.target.files[0];if(f0){let im=$('#pvi');if(!im){im=document.createElement('img');im.id='pvi';im.alt='';const w=$('#pvw');if(w)w.prepend(im)}im.src=URL.createObjectURL(f0)}return}
+  if(e.target.name==='video'){const t=$('#vdn'),f0=e.target.files[0];if(t)t.textContent=f0?'🎬 '+f0.name+' ('+(f0.size/1048576).toFixed(1)+' Mo)':'';return}
   if(e.target.name==='bookfile'){const t=$('#bfn');if(t)t.textContent=e.target.files[0]?'📄 '+e.target.files[0].name:'';return}
   if(e.target.classList&&e.target.classList.contains('fpi')){const box=e.target.closest('label').nextElementSibling;if(box)box.innerHTML=Array.from(e.target.files).slice(0,8).map(x=>`<img src="${URL.createObjectURL(x)}" alt="">`).join('');return}
   const n=e.target.name;
