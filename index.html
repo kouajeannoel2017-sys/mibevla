@@ -364,7 +364,7 @@ button.gh>div{flex:1}
 .med audio{width:100%}
 .lock{margin:10px 0;padding:10px 12px;border-radius:14px;background:rgba(61,220,151,.14);font-size:13px;line-height:1.45}
 details.tool{margin:12px 0}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.fseg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
 .sg{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border:1.5px solid var(--line);border-radius:18px;background:var(--s1);color:var(--t);font:inherit;cursor:pointer}
 .sg.on{border-color:var(--c);background:rgba(44,196,255,.14)}
 .sg b{font-size:15px}
@@ -382,6 +382,32 @@ fieldset label{display:block}
 .rec{font-style:normal;font-size:11px;color:var(--m);font-weight:400}
 .okc{width:30px;height:30px;border-radius:50%;background:#16A34A;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;flex:none}
 .upl,.pnd{font-style:normal;font-size:22px;flex:none}
+.srow{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--t);font:inherit;text-align:left;cursor:pointer;text-decoration:none;list-style:none}
+.srow::-webkit-details-marker{display:none}
+.scard .srow:last-child,.scard details:last-child .srow{border-bottom:0}
+.sico{width:40px;height:40px;flex:none;border-radius:13px;background:var(--s2);color:var(--c);display:flex;align-items:center;justify-content:center}
+.stxt{flex:1;display:flex;flex-direction:column;font-size:15px}
+.stxt small{color:var(--m);font-size:12px;font-weight:400;margin-top:2px}
+.srow .chev{margin-left:auto;font-style:normal;font-size:22px;color:var(--m);transition:transform .2s}
+details.faqd[open]>summary .chev{transform:rotate(90deg)}
+details.faqd{border-bottom:1px solid var(--line)}
+details.faqd>summary.srow{border-bottom:0}
+details.faqd .faq{margin:0;padding:0 4px 14px 54px;font-size:14px;color:var(--m);line-height:1.5}
+.srow.bad,.srow.bad .sico{color:var(--bad)}
+.srow.nr{cursor:default}
+.srow.dis{opacity:.55}
+.seg button svg{width:18px;height:18px;vertical-align:-4px}
+.sstyl{display:flex;gap:4px}
+.sdot{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.sdot.on{border-color:var(--t);box-shadow:0 0 0 2px var(--bg) inset}
+html[data-style=vert]{--c:#3DDC97;--c2:#16A34A;--btnt:#04121F}
+html[data-theme=light][data-style=vert]{--c:#0F9D58;--c2:#0B7A44;--btnt:#fff}
+html[data-style=orange]{--c:#FFB347;--c2:#F97316;--btnt:#1A0E02}
+html[data-theme=light][data-style=orange]{--c:#EA7A12;--c2:#C2570C;--btnt:#fff}
+html[data-style=violet]{--c:#B9A6FF;--c2:#7C5CFF;--btnt:#0B0720}
+html[data-theme=light][data-style=violet]{--c:#7C5CFF;--c2:#5B3FD6;--btnt:#fff}
+html[data-style=neutre]{--c:#DCE6F2;--c2:#9FB0C6;--btnt:#0B1420}
+html[data-theme=light][data-style=neutre]{--c:#334155;--c2:#0F172A;--btnt:#fff}
 </style>
 </head>
 <body>
@@ -396,7 +422,7 @@ const TR=[],EM={},HINT={};
 function setCats(l){TR.length=0;Object.keys(EM).forEach(k=>{delete EM[k]});l.forEach(c=>{TR.push(c.name);EM[c.name]=c.emoji||'🧩';HINT[c.name]=c.hint||''})}
 setCats(DEFC.map(c=>({name:c[0],emoji:c[1],hint:c[2]})));
 const getTheme=()=>{try{return localStorage.getItem('mbt')||'dark'}catch(e){return 'dark'}};
-function applyTheme(){const m=getTheme(),eff=m==='auto'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'):m;document.documentElement.setAttribute('data-theme',eff);const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=eff==='light'?'#F3F7FC':'#07111F'}
+function applyTheme(){const m=getTheme(),eff=m==='auto'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'):m;document.documentElement.setAttribute('data-theme',eff);try{document.documentElement.dataset.style=localStorage.getItem('mbs')||''}catch(e){}const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=eff==='light'?'#F3F7FC':'#07111F'}
 const MODCAT={'DEAL-High':'deal','GP & colis':'gp','Immobilier':'immo','Cours à domicile':'cours','Restaurant & Fast-food':'food','Auteur':'book'};
 const MODS=[{id:'req',ico:'pipe',name:'Artisans & Services',sub:'Peinture, plomberie, électricité…',tab:'new'},{id:'deal',ico:'bag',name:'DEAL-High',sub:'Téléphones, ordinateurs, véhicules…',tab:'deal',isNew:1},{id:'gp',ico:'box',name:'GP & Colis',sub:'Envoie un colis à l’étranger',tab:'gp',isNew:1},{id:'immo',ico:'house',name:'Immobilier',sub:'Maisons, appartements, terrains',tab:'immo',isNew:1},{id:'cours',ico:'cap',name:'Cours à domicile',sub:'Professeurs vérifiés : collège, lycée, université',tab:'cours',isNew:1},{id:'foodh',ico:'cloche',name:'Food High',sub:'Restaurants haut de gamme',tab:'foodh',isNew:1},{id:'foodm',ico:'burger',name:'Food Middle',sub:'Restaurants et fast-foods du quotidien',tab:'foodm',isNew:1},{id:'lib',ico:'book',name:'Librairie',sub:'Ouvrages littéraires et scientifiques',tab:'lib',isNew:1},{id:'pay',ico:'card',name:'Paiement',sub:'Payer en ligne',tab:'',soon:1}];
 const DEAL_CATS=['Téléphones','Ordinateurs','Véhicules','Autres'];
@@ -831,26 +857,107 @@ async function meView(){
 <div class="card"><h3>Mes réalisations</h3>${thumbs(p.portfolio)}${fp('pf','Ajouter des réalisations',1,0)}</div>
 ${link}<button class="btn g" data-a="out">Quitter</button>`;
 }
+const LIP={
+ chat:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+ smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>',
+ help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/>',
+ coin:'<path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+ wallet:'<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4M3 5v14a2 2 0 0 0 2 2h16v-5M18 12a2 2 0 0 0 0 4h4v-4z"/>',
+ phone:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+ card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+ cash:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+ doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+ gauge:'<path d="m12 14 4-4M3.34 19a10 10 0 1 1 17.32 0"/>',
+ unlock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+ lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ key:'<path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>',
+ calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M16 14v.01M12 14v.01M8 14v.01M16 18v.01M12 18v.01M8 18v.01M12 10v.01M8 10v.01M16 10v.01"/>',
+ moon:'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+ sun:'<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>',
+ auto:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
+ palette:'<circle cx="12" cy="12" r="10"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/><path d="M12 22a2.5 2.5 0 0 1 0-5h2a2 2 0 0 0 2-2"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+ play:'<circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/>',
+ out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+ link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+ swap:'<path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/>',
+ xc:'<circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/>',
+ build:'<path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/>',
+ box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3.3 7.5L12 12.5l8.7-5M12 22V12.5"/>'
+};
+const li=n=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LIP[n]||''}</svg>`;
+const srw=(i,t,sub,at,cls)=>`<button type="button" class="srow${cls?' '+cls:''}" ${at}><span class="sico">${li(i)}</span><span class="stxt">${t}${sub?`<small>${sub}</small>`:''}</span><i class="chev">›</i></button>`;
+const sla=(i,t,sub,href)=>`<a class="srow" href="${esc(href)}" target="_blank" rel="noopener"><span class="sico">${li(i)}</span><span class="stxt">${t}${sub?`<small>${sub}</small>`:''}</span><i class="chev">↗</i></a>`;
+const sfq=(i,q,a)=>`<details class="faqd"><summary class="srow"><span class="sico">${li(i)}</span><span class="stxt">${q}</span><i class="chev">›</i></summary><p class="faq">${a}</p></details>`;
+const STY=[['','Bleu','#2CC4FF'],['vert','Vert','#22C55E'],['orange','Orange','#F59E0B'],['violet','Violet','#8B5CF6'],['neutre','Neutre','#94A3B8']];
+async function splaf(){
+  let t=null;try{t=(await rpc('trust_batch',{p_ids:[S.uid]}))[0]}catch(e){}
+  if(!t){sheet('<h3>Mon plafond</h3><p class="mut">Cette information sera disponible après la mise à jour de la base de données.</p><button class="lnk" data-a="sheetx">Fermer</button>');return}
+  const L=[[0,'Compte non vérifié',20000],[1,'Identité vérifiée (visage et pièce)',50000],[2,'2 livraisons réussies, voyage vérifié ou entreprise vérifiée',150000],[3,'5 livraisons réussies et voyage vérifié',500000],[4,'15 livraisons réussies',2000000]];
+  sheet(`<h3>Mon plafond</h3><p>Niveau actuel : <b>${LVN[t.level]||LVN[0]}</b></p><p class="mut">Plafond par colis ou bien de valeur : <b>${fcfa(t.cap)}</b> · ${t.delivered} livraison${t.delivered>1?'s':''} réussie${t.delivered>1?'s':''}</p>${L.map(x=>`<div class="row"><span>${LVN[x[0]]}<br><span class="mut">${esc(x[1])}</span></span><b class="${x[0]<=t.level?'plus':'mut'}">${fcfa(x[2])}${x[0]===t.level?' ✓':''}</b></div>`).join('')}<button class="btn" data-a="sdepl">🔓 Augmenter mon plafond</button><button class="lnk" data-a="sheetx">Fermer</button>`);
+}
+function sdepl(){
+  sheet(`<h3>Déplafonner mon compte</h3><p class="mut">Trois façons d’augmenter ton niveau de confiance :</p>
+<button type="button" class="srow" data-a="sgo" data-t="me"><span class="sico">${li('card')}</span><span class="stxt">Vérifier mon identité<small>Scan du visage et de la pièce d’identité</small></span><i class="chev">›</i></button>
+<button type="button" class="srow" data-a="sgo" data-t="biz"><span class="sico">${li('build')}</span><span class="stxt">Dossier entreprise<small>RCCM, NINEA… : niveau Argent au minimum</small></span><i class="chev">›</i></button>
+<button type="button" class="srow" data-a="sgo" data-t="home"><span class="sico">${li('box')}</span><span class="stxt">Réussir des livraisons<small>2, 5 puis 15 livraisons confirmées par code</small></span><i class="chev">›</i></button>
+<button class="lnk" data-a="sheetx">Fermer</button>`);
+}
+function scalc(){
+  const fees=[['deal','DEAL-High'],['gp','GP & Colis'],['immo','Immobilier'],['cours','Cours à domicile'],['food','Restaurants'],['book','Librairie']].map(x=>[x[1],Number(SET['fee_'+x[0]])||0]).filter(x=>x[1]);
+  sheet(`<h3>Calculateur de frais</h3><p class="mut">Estimation de la commission Mibévla.</p><h4>Missions de service (devis)</h4>
+<label>Montant du devis (FCFA)<input name="calc_amt" type="number" min="0" inputmode="numeric" placeholder="Ex : 150000"></label>
+<div class="row"><span>Commission (${comm()} %)</span><b id="calc_out">—</b></div>
+<h4>Frais fixes par mise en relation</h4>${fees.map(x=>`<div class="row"><span>${esc(x[0])}</span><b>${fcfa(x[1])}</b></div>`).join('')||'<p class="mut">Aucun frais fixe configuré.</p>'}
+<button class="lnk" data-a="sheetx">Fermer</button>`);
+}
+function spw(){
+  sheet(`<h3>Changer mon mot de passe</h3><form data-f="pw"><label>Nouveau mot de passe<input name="p1" type="password" minlength="6" autocomplete="new-password" required></label><label>Confirmer<input name="p2" type="password" minlength="6" autocomplete="new-password" required></label><button class="btn">Enregistrer</button></form><button class="lnk" data-a="sheetx">Annuler</button>`);
+}
+async function pwSubmit(f){
+  const v=Object.fromEntries(new FormData(f));
+  if(String(v.p1||'').length<6)throw new Error('Le mot de passe doit contenir au moins 6 caractères.');
+  if(v.p1!==v.p2)throw new Error('Les deux mots de passe ne sont pas identiques.');
+  await api('/auth/v1/user',{m:'PUT',b:{password:v.p1}});
+  sheet('');msg('Mot de passe modifié.',1);
+}
 async function setView(){
-  const th=getTheme(),f=(q,a)=>`<details><summary>${q}</summary><p class="faq">${a}</p></details>`;
-  return `<div class="card"><h3>Général</h3>
-<div class="row"><span>Thème</span><span class="seg">${[['light','☀️ Clair'],['auto','Auto'],['dark','🌙 Sombre']].map(x=>`<button class="${th===x[0]?'on':''}" data-a="theme" data-v="${x[0]}">${x[1]}</button>`).join('')}</span></div>
-<button class="chk" data-a="spaces">⇄ Changer d’espace ou définir un code PIN</button>
-<button class="chk" data-a="gpreset">📦 Réafficher le choix du mode GP & Colis</button>
-<button class="chk" data-a="invite">🔗 Inviter un proche sur Mibévla</button></div>
-<div class="card"><h3>Assistance</h3>
-<a class="chk" href="${esc(waLink('Bonjour Mibévla, j’ai besoin d’aide.'))}" target="_blank" rel="noopener">💬 Parler à un conseiller (WhatsApp)</a>
-<a class="chk" href="${esc(waLink('Mon avis sur Mibévla : '))}" target="_blank" rel="noopener">😊 Votre avis nous intéresse</a>
-${f('❓ Comment ça marche ?','Le client décrit son besoin et reçoit des devis. Il choisit un prestataire (artisan, courtier, transporteur GP, vendeur…). Les numéros de téléphone sont alors échangés pour organiser la suite.')}
-${f('💰 Combien ça coûte ?','Rien pour le client. Le prestataire paie une commission de '+comm()+' % du devis, prélevée sur son portefeuille quand un client le choisit.')}
-${f('👛 Pourquoi un portefeuille ?','Le prestataire recharge un crédit de service pour payer ses commissions. Pas de mission, pas de frais.')}
-${f('📲 Comment recharger ?','Onglet Solde : envoie le montant par Wave ou Orange Money au numéro indiqué, puis saisis la référence de la transaction. Le solde est crédité après vérification.')}
-${f('🪪 Comment être vérifié ?','Dans Profil, touche « Scanner mon visage et ma pièce ». Le dossier est examiné, puis le badge Vérifié apparaît.')}
-${f('🤝 Comment payer le prestataire ?','Directement, à la fin du travail, par Wave, Orange Money ou en espèces. Mibévla ne détient pas l’argent des clients.')}
-${f('📄 Conditions d’utilisation (version provisoire)','<b>1. Rôle.</b> Mibévla met en relation des clients et des prestataires. Mibévla n’est pas partie aux contrats conclus entre eux et ne garantit ni l’exécution des prestations, ni la qualité, la livraison ou la conformité des biens et colis.<br><b>2. Compte.</b> Les informations fournies doivent être exactes. Un compte par personne. Les prestataires sont vérifiés par selfie et pièce d’identité.<br><b>3. Commission.</b> Le crédit du portefeuille sert uniquement à payer la commission de Mibévla. Il ne peut être ni retiré ni transféré.<br><b>4. Paiement.</b> Il se fait directement entre client et prestataire. Les numéros sont partagés seulement après le choix du prestataire et le prélèvement de la commission ; il est interdit de contourner ce principe.<br><b>5. Colis et articles.</b> Il est interdit de proposer ou transporter des armes, drogues, produits contrefaits ou tout objet interdit par la loi.<br><b>6. Données personnelles.</b> Mibévla collecte nom, téléphone et, pour les prestataires, selfie et pièce d’identité, afin de fournir le service et de vérifier l’identité. Ces données ne sont pas vendues. Tu peux demander l’accès, la correction ou la suppression de tes données via l’assistance WhatsApp.<br><b>7. Comportement.</b> Les avis et messages doivent rester respectueux. Tout abus ou fraude peut entraîner la suspension du compte.')}
+  const th=getTheme(),art=P.role==='artisan',cl=P.role==='client';
+  let stl='';try{stl=localStorage.getItem('mbs')||''}catch(e){}
+  const compte=[
+    art?srw('gauge','Vérifier mon plafond','Mon niveau de confiance et mes limites','data-a="splaf"'):'',
+    art?srw('unlock','Déplafonner mon compte','Identité, dossier entreprise, livraisons','data-a="sdepl"'):'',
+    art?srw('clock','Paiements en attente','Commissions et recharges','data-a="tab" data-t="wallet"'):'',
+    cl?srw('xc','Annuler une demande','Mes demandes en cours','data-a="tab" data-t="mine"'):'',
+    art?srw('calc','Calculateur de frais','Estimer ma commission','data-a="scalc"'):'',
+    art?srw('build','Dossier entreprise','Badge « Entreprise vérifiée »','data-a="tab" data-t="biz"'):'',
+    srw('swap','Espaces et code PIN','Plusieurs activités, un seul compte','data-a="spaces"'),
+    srw('key','Changer mon mot de passe','','data-a="spw"'),
+    cl?srw('box','Mode GP & Colis','Réafficher le choix Envoyer / Transporter','data-a="gpreset"'):'',
+    srw('link','Inviter un proche','Partager Mibévla','data-a="invite"')
+  ].filter(Boolean).join('');
+  const modes=[['light','sun','Clair'],['auto','auto','Auto'],['dark','moon','Sombre']];
+  const phone=P.phone?'('+esc(P.phone)+')':'';
+  return `<div class="card scard"><h3>Mon compte</h3>${compte}</div>
+<div class="card scard"><h3>Général</h3>
+<div class="srow nr"><span class="sico">${li('moon')}</span><span class="stxt">Affichage</span><span class="seg">${modes.map(x=>`<button class="${th===x[0]?'on':''}" data-a="theme" data-v="${x[0]}" aria-label="${x[2]}">${li(x[1])}</button>`).join('')}</span></div>
+<div class="srow nr"><span class="sico">${li('palette')}</span><span class="stxt">Style<small>Couleur principale</small></span><span class="sstyl">${STY.map(x=>`<button class="sdot${stl===x[0]?' on':''}" data-a="sty" data-v="${x[0]}" aria-label="${x[1]}" style="background:${x[2]}"></button>`).join('')}</span></div>
+<div class="srow nr"><span class="sico">${li('globe')}</span><span class="stxt">Langue<small>Français</small></span><span class="tag">Wolof · bientôt</span></div></div>
+<div class="card scard"><h3>Assistance</h3>
+${sla('chat','Parler à un conseiller','Réponse sur WhatsApp',waLink('Bonjour Mibévla, j’ai besoin d’aide.'))}
+${sla('smile','Votre avis nous intéresse','Dis-nous ce qui peut s’améliorer',waLink('Mon avis sur Mibévla : '))}
+<div class="srow nr dis"><span class="sico">${li('play')}</span><span class="stxt">Vidéos de formation<small>Bientôt disponibles</small></span></div>
+${sfq('help','Comment ça marche ?','Le client décrit son besoin et reçoit des devis. Il choisit un prestataire (artisan, courtier, transporteur GP, vendeur…). Les numéros de téléphone sont alors échangés pour organiser la suite.')}
+${sfq('coin','Combien ça coûte ?','Rien pour le client. Le prestataire paie une commission de '+comm()+' % du devis, prélevée sur son portefeuille quand un client le choisit.')}
+${sfq('wallet','Pourquoi un portefeuille ?','Le prestataire recharge un crédit de service pour payer ses commissions. Pas de mission, pas de frais.')}
+${sfq('phone','Comment recharger ?','Onglet Solde : envoie le montant par Wave ou Orange Money au numéro indiqué, puis saisis la référence de la transaction. Le solde est crédité après vérification.')}
+${sfq('card','Comment être vérifié ?','Dans Profil, touche « Scanner mon visage et ma pièce ». Le dossier est examiné, puis le badge Vérifié apparaît.')}
+${sfq('cash','Comment payer le prestataire ?','Directement, à la fin du travail, par Wave, Orange Money ou en espèces. Mibévla ne détient pas l’argent des clients.')}
+${sfq('doc','Conditions d’utilisation (version provisoire)','<b>1. Rôle.</b> Mibévla met en relation des clients et des prestataires. Mibévla n’est pas partie aux contrats conclus entre eux et ne garantit ni l’exécution des prestations, ni la qualité, la livraison ou la conformité des biens et colis.<br><b>2. Compte.</b> Les informations fournies doivent être exactes. Un compte par personne. Les prestataires sont vérifiés par selfie et pièce d’identité.<br><b>3. Commission.</b> Le crédit du portefeuille sert uniquement à payer la commission de Mibévla. Il ne peut être ni retiré ni transféré.<br><b>4. Paiement.</b> Il se fait directement entre client et prestataire. Les numéros sont partagés seulement après le choix du prestataire et le prélèvement de la commission ; il est interdit de contourner ce principe.<br><b>5. Colis et articles.</b> Il est interdit de proposer ou transporter des armes, drogues, produits contrefaits ou tout objet interdit par la loi.<br><b>6. Données personnelles.</b> Mibévla collecte nom, téléphone et, pour les prestataires, selfie et pièce d’identité, afin de fournir le service et de vérifier l’identité. Ces données ne sont pas vendues. Tu peux demander l’accès, la correction ou la suppression de tes données via l’assistance WhatsApp.<br><b>7. Comportement.</b> Les avis et messages doivent rester respectueux. Tout abus ou fraude peut entraîner la suspension du compte.')}
 </div>
-<p class="mut" style="text-align:center">Mibévla · version 15.0</p>
-<button class="btn g" data-a="out">Déconnexion</button>`;
+<div class="card scard">${srw('out','Se déconnecter',phone,'data-a="out"','bad')}</div>
+<p class="mut" style="text-align:center">Mibévla · version 15.1</p>`;
 }
 const CO_RAW='SN|Sénégal|221|a;BJ|Bénin|229|a;BF|Burkina Faso|226|a;CV|Cap-Vert|238|a;CI|Côte d’Ivoire|225|a;GM|Gambie|220|a;GH|Ghana|233|a;GN|Guinée|224|a;GW|Guinée-Bissau|245|a;LR|Liberia|231|a;ML|Mali|223|a;MR|Mauritanie|222|a;NE|Niger|227|a;NG|Nigeria|234|a;SL|Sierra Leone|232|a;TG|Togo|228|a;CM|Cameroun|237|a;CF|Centrafrique|236|a;CG|Congo|242|a;CD|RD Congo|243|a;GA|Gabon|241|a;GQ|Guinée équatoriale|240|a;TD|Tchad|235|a;ST|Sao Tomé-et-Príncipe|239|a;AO|Angola|244|a;BI|Burundi|257|a;FR|France|33|i;BE|Belgique|32|i;CH|Suisse|41|i;DE|Allemagne|49|i;IT|Italie|39|i;ES|Espagne|34|i;PT|Portugal|351|i;GB|Royaume-Uni|44|i;NL|Pays-Bas|31|i;LU|Luxembourg|352|i;IE|Irlande|353|i;SE|Suède|46|i;NO|Norvège|47|i;DK|Danemark|45|i;AT|Autriche|43|i;PL|Pologne|48|i;GR|Grèce|30|i;TR|Turquie|90|i;US|États-Unis|1|i;CA|Canada|1|i;BR|Brésil|55|i;MX|Mexique|52|i;AE|Émirats arabes unis|971|i;SA|Arabie saoudite|966|i;QA|Qatar|974|i;CN|Chine|86|i;IN|Inde|91|i;JP|Japon|81|i';
 const CO=CO_RAW.split(';').map(x=>{const a=x.split('|');return{cc:a[0],n:a[1],d:a[2],z:a[3]}});
@@ -1327,7 +1434,7 @@ async function foodView(tier){
   FSL=r.map(l=>l.id);
   const seg=(on,ico2,t,s,tb)=>`<button role="tab" aria-selected="${on}" class="sg${on?' on':''}" data-a="tab" data-t="${tb}">${ic(ico2,34)}<b>${t}</b><small>${s}</small></button>`;
   return `<button class="lnk" data-a="tab" data-t="svc">‹ Services</button>
-<div class="seg" role="tablist" aria-label="Gamme">${seg(high,'cloche','Food High','Haut de gamme','foodh')}${seg(!high,'burger','Food Middle','Du quotidien','foodm')}</div>
+<div class="fseg" role="tablist" aria-label="Gamme">${seg(high,'cloche','Food High','Haut de gamme','foodh')}${seg(!high,'burger','Food Middle','Du quotidien','foodm')}</div>
 <p class="mut sgd">${high?'Tables d’exception, cartes soignées et belle ambiance.':'Restaurants et fast-foods près de chez toi, au bon prix.'}</p>
 <div class="card"><form data-f="fq" data-t="${tier}" class="two"><input name="q" type="search" value="${esc(Q.q)}" placeholder="Plat, restaurant ou quartier" aria-label="Rechercher"><button class="btn s" style="margin:0">OK</button></form>
 <div class="chips" style="margin-top:10px"><button class="chp${Q.open?' on':''}" data-a="fopen" data-t="${tier}">🟢 Ouvert maintenant</button>${FMODES.map(m=>`<button class="chp${Q.mode===m?' on':''}" data-a="fmodef" data-t="${tier}" data-v="${esc(m)}">${{'Livraison':'🛵','À emporter':'🥡','Sur place':'🪑'}[m]||''} ${esc(m)}</button>`).join('')}</div></div>
@@ -1773,7 +1880,7 @@ async function setAvatar(inp){
 document.addEventListener('submit',async e=>{
   e.preventDefault();
   const f=e.target,b=f.querySelector('button');
-  const fn={auth:doAuth,req:newReq,quote:sendQuote,review:sendReview,profile:saveProfile,topup:sendTopup,cq:(f)=>{const v=Object.fromEntries(new FormData(f));CQ.q=v.q||'';render()},fq:(f)=>{const v=Object.fromEntries(new FormData(f));FQ[f.dataset.t].q=v.q||'';render()},spadd:spAddSubmit,biz:bizSave,evi:evSubmit,lq:(f)=>{LQ.q=new FormData(f).get('q')||'';render()},admpromo:admPromoSubmit,usq:(f)=>{UQ=new FormData(f).get('q')||'';render()},admcr:admCreditSubmit,bq:(f)=>{const v=Object.fromEntries(new FormData(f));(f.dataset.k==='deal'?DQ:IQ).q=v.q||'';render()},interest:recapInterest,newl:newListing,wfilter:(f)=>{const v=Object.fromEntries(new FormData(f));WF={from:v.from,to:v.to};render()}}[f.dataset.f];
+  const fn={auth:doAuth,req:newReq,quote:sendQuote,review:sendReview,profile:saveProfile,topup:sendTopup,cq:(f)=>{const v=Object.fromEntries(new FormData(f));CQ.q=v.q||'';render()},fq:(f)=>{const v=Object.fromEntries(new FormData(f));FQ[f.dataset.t].q=v.q||'';render()},spadd:spAddSubmit,pw:pwSubmit,biz:bizSave,evi:evSubmit,lq:(f)=>{LQ.q=new FormData(f).get('q')||'';render()},admpromo:admPromoSubmit,usq:(f)=>{UQ=new FormData(f).get('q')||'';render()},admcr:admCreditSubmit,bq:(f)=>{const v=Object.fromEntries(new FormData(f));(f.dataset.k==='deal'?DQ:IQ).q=v.q||'';render()},interest:recapInterest,newl:newListing,wfilter:(f)=>{const v=Object.fromEntries(new FormData(f));WF={from:v.from,to:v.to};render()}}[f.dataset.f];
   if(!fn||(b&&b.disabled))return;
   if(b)b.disabled=true;
   try{await fn(f)}catch(err){msg(err.message)}
@@ -1833,6 +1940,12 @@ document.addEventListener('click',async e=>{
     else if(a==='fopen'){FQ[d.t].open=!FQ[d.t].open;render()}
     else if(a==='fmodef'){FQ[d.t].mode=FQ[d.t].mode===d.v?'':d.v;render()}
     else if(a==='fsurp'){if(!FSL.length){msg('Aucune offre à proposer avec ces filtres.');return}OL=FSL[Math.floor(Math.random()*FSL.length)];OLT=tab;render()}
+    else if(a==='sty'){try{localStorage.setItem('mbs',d.v)}catch(x){}applyTheme();render()}
+    else if(a==='splaf')await splaf();
+    else if(a==='sdepl')sdepl();
+    else if(a==='scalc')scalc();
+    else if(a==='spw')spw();
+    else if(a==='sgo'){sheet('');tab=d.t;render()}
     else if(a==='lcat'){LQ.cat=d.v;render()}
     else if(a==='getfree'){await rpc('get_free_book',{p_listing:d.id});msg('Ouvrage ajouté à ta librairie.',1);render()}
     else if(a==='grantbook'){await rpc('grant_book_access',{p_interest:d.id});msg('Accès débloqué pour l’acheteur.',1);render()}
@@ -1896,6 +2009,7 @@ document.addEventListener('change',async e=>{
 });
 document.addEventListener('input',e=>{
   if(e.target.name==='value'&&e.target.form&&e.target.form.dataset.kind==='gp'){const f=e.target.form,v=parseInt(e.target.value,10)||0,cap=Number(f.dataset.cap)||0,t=f.querySelector('[data-vcheck]'),b=f.querySelector('.sbar .btn');let m='Indique la valeur réelle : elle détermine les protections qui s’appliquent.',bad=false;if(cap&&v>cap){m='⛔ Au-dessus du plafond de ce voyageur ('+fcfa(cap)+'). Choisis un voyageur de niveau supérieur ou déclare une valeur plus basse.';bad=true}else if(v>=100000){m='🔒 Colis de valeur : le voyageur devra bloquer une caution et son voyage doit être vérifié pour accepter.'}if(t)t.textContent=m;if(b)b.disabled=bad;return}
+  if(e.target.name==='calc_amt'){const n=parseFloat(e.target.value),o=$('#calc_out');if(o)o.textContent=n>0?fcfa(Math.round(n*comm()/100)):'—';return}
   if(e.target.name==='cm2'||e.target.name==='cco'){const c=e.target.closest('.card'),m=parseFloat(c.querySelector('[name=cm2]').value),k=parseInt(c.querySelector('[name=cco]').value,10)||2,r=$('#cres');if(r)r.textContent=m>0?'≈ '+Math.ceil(m*k/10)+' litre(s) de peinture, soit '+Math.ceil(Math.ceil(m*k/10)/5)+' pot(s) de 5 L pour '+m+' m² en '+k+' couche(s).':'Indique la surface pour estimer la quantité de peinture.';return}
   if(e.target.id==='gls'&&TRKD){TRKD.sim=e.target.value/100;const t=$('#glt');if(t)t.textContent=trkTime();return}
   if(e.target.form&&e.target.form.dataset.f==='admpromo'){const t=$('#pvt'),u=$('#pvs');if(e.target.name==='title'&&t)t.textContent=e.target.value||'Titre de la publicité';if(e.target.name==='subtitle'&&u)u.textContent=e.target.value;return}
