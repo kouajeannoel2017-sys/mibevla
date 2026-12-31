@@ -364,6 +364,24 @@ button.gh>div{flex:1}
 .med audio{width:100%}
 .lock{margin:10px 0;padding:10px 12px;border-radius:14px;background:rgba(61,220,151,.14);font-size:13px;line-height:1.45}
 details.tool{margin:12px 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.sg{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border:1.5px solid var(--line);border-radius:18px;background:var(--s1);color:var(--t);font:inherit;cursor:pointer}
+.sg.on{border-color:var(--c);background:rgba(44,196,255,.14)}
+.sg b{font-size:15px}
+.sg small{color:var(--m);font-size:12px}
+.sgd{margin:4px 2px 10px}
+.fres{display:flex;justify-content:space-between;align-items:center;margin:6px 2px}
+fieldset label{display:block}
+.drow{display:flex;align-items:center;gap:12px;width:100%;padding:14px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--t);font:inherit;text-align:left;position:relative;cursor:pointer}
+.drow:disabled{cursor:default;opacity:1}
+.drow input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;padding:0}
+.dt{flex:1;display:flex;flex-direction:column}
+.dt b{font-size:15px}
+.dt small{color:var(--m);font-size:13px}
+.dt small.bad{color:var(--warn)}
+.rec{font-style:normal;font-size:11px;color:var(--m);font-weight:400}
+.okc{width:30px;height:30px;border-radius:50%;background:#16A34A;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;flex:none}
+.upl,.pnd{font-style:normal;font-size:22px;flex:none}
 </style>
 </head>
 <body>
@@ -515,7 +533,7 @@ async function badges(){
     b.top=(await api('/rest/v1/topups?select=id&status=eq.en_attente')).length;
     b.kyc=(await rpc('kyc_queue')).length;
     b.val=b.top+b.kyc;
-    try{const ac=await rpc('admin_counts');b.trv=Number(ac.travel||0);b.dis=Number(ac.disputes||0);b.val+=b.trv+b.dis}catch(e){b.trv=0;b.dis=0}
+    try{const ac=await rpc('admin_counts');b.trv=Number(ac.travel||0);b.dis=Number(ac.disputes||0);b.biz=Number(ac.biz||0);b.val+=b.trv+b.dis+b.biz}catch(e){b.trv=0;b.dis=0;b.biz=0}
   }
   B=b;
   document.querySelectorAll('.bar [data-t]').forEach(n=>{
@@ -545,9 +563,11 @@ function authView(){
 <p class="mut" style="margin:4px 0 0">Trouve le bon prestataire à Dakar : artisans, courtiers, transporteurs GP, vendeurs.</p>
 <form data-f="auth" class="card">
 ${su?`<label for="role">Je suis</label><select id="role" name="role"><option value="client">Un client</option><option value="artisan">Un prestataire</option></select>
-<label for="name">Nom complet</label><input id="name" name="name" required>
+<label for="name" id="namel">Nom complet</label><input id="name" name="name" required>
 <label for="phone">Téléphone (Wave ou Orange Money)</label><input id="phone" name="phone" type="tel" required>
-<div id="art" style="display:none"><label>Catégorie d’activité</label>${catPick('trade',TR,TR[0])}
+<div id="art" style="display:none"><label for="acct">Type de compte</label><select id="acct" name="acct"><option value="ind">Particulier ou indépendant</option><option value="biz">Entreprise ou structure établie</option></select>
+<p class="mut" id="acctn" style="display:none">Indique le nom de ta structure ci-dessus. Après l’inscription, tu complèteras progressivement le dossier de ton entreprise (RCCM, NINEA, pièces du représentant…) pour obtenir le badge « Entreprise vérifiée ».</p>
+<label>Catégorie d’activité</label>${catPick('trade',TR,TR[0])}
 <label for="zone">Zone d’intervention</label><input id="zone" name="zone" placeholder="Ex : Mermoz, Sacré-Cœur">
 <p class="mut">Après l’inscription, tu scanneras ton visage et ta pièce d’identité pour être vérifié.</p></div>`:''}
 <label for="email">E-mail</label><input id="email" name="email" type="email" required>
@@ -606,13 +626,13 @@ const CATT={Peinture:['Mesure la surface (longueur × hauteur) pour recevoir des
 let CATH='',CNT=null,CNTT=0,PREDESC='';
 async function catView(){
   const t=CATH,desc=GSUB[t]||'Des professionnels de confiance près de chez toi.';
-  const [pr,mine]=await Promise.all([api('/rest/v1/profiles?select=id,full_name,trade,zone,bio,verified,portfolio,avatar_url,online&role=eq.artisan&trade=eq.'+encodeURIComponent(t)+'&order=verified.desc,created_at.desc&limit=30'),api('/rest/v1/requests?select=id,status,created_at,description&client_id=eq.'+S.uid+'&trade=eq.'+encodeURIComponent(t)+'&order=created_at.desc&limit=4')]);
+  const [pr,mine]=await Promise.all([apiTry('/rest/v1/profiles?select=id,full_name,trade,zone,bio,verified,biz_verified,portfolio,avatar_url,online&role=eq.artisan&trade=eq.'+encodeURIComponent(t)+'&order=biz_verified.desc,verified.desc,created_at.desc&limit=30','/rest/v1/profiles?select=id,full_name,trade,zone,bio,verified,portfolio,avatar_url,online&role=eq.artisan&trade=eq.'+encodeURIComponent(t)+'&order=verified.desc,created_at.desc&limit=30'),api('/rest/v1/requests?select=id,status,created_at,description&client_id=eq.'+S.uid+'&trade=eq.'+encodeURIComponent(t)+'&order=created_at.desc&limit=4')]);
   RT=Object.assign(RT||{},await ratings(pr.map(x=>x.id)));
   const on=pr.filter(x=>x.online).length,ph=[].concat(...pr.map(x=>(x.portfolio||[]).slice(0,2))).slice(0,8),low=t.toLowerCase();
   const qs=(QS[t]||[]).length?`<div class="card"><h3>⚡ Démarrer vite</h3><p class="mut">Choisis ton besoin : ta demande est pré-remplie.</p><div class="chips">${QS[t].map(x=>`<button class="chp" data-a="qs" data-tr="${esc(t)}" data-d="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>`:'';
   const calc=t==='Peinture'?`<div class="card"><h3>🧮 Calculateur de peinture</h3><label>Surface à peindre (m²)<input name="cm2" type="number" min="1" inputmode="numeric" placeholder="Ex : 40"></label><label>Nombre de couches<select name="cco"><option>1</option><option selected>2</option><option>3</option></select></label><p id="cres" class="mut">Indique la surface pour estimer la quantité de peinture.</p><p class="mut">Estimation indicative : environ 10 m² par litre et par couche.</p></div>`:'';
   const gal=ph.length?`<div class="card"><h3>📸 Réalisations</h3>${thumbs(ph)}</div>`:'';
-  const provs=pr.length?pr.map(p=>`<div class="card"><div class="who"><div class="av">${avatar(p)}</div><div style="flex:1"><b>${esc(p.full_name)}</b>${p.verified?' <span class="tag">✔ Vérifié</span>':''}${p.online?' 🟢':''}<br><span class="mut">${esc(p.zone||'')}</span><br>${avg(RT,p.id)}</div></div><details><summary>Voir le profil et les réalisations</summary>${profileBlock(p,p.id)}</details></div>`).join(''):'<div class="card"><b>Aucun prestataire inscrit pour le moment.</b><p class="mut">Publie ta demande : les prestataires de la catégorie seront prévenus dès leur inscription.</p></div>';
+  const provs=pr.length?pr.map(p=>`<div class="card"><div class="who"><div class="av">${avatar(p)}</div><div style="flex:1"><b>${esc(p.full_name)}</b>${p.verified?' <span class="tag">✔ Vérifié</span>':''}${p.biz_verified?' <span class="tag">🏢 Entreprise vérifiée</span>':''}${p.online?' 🟢':''}<br><span class="mut">${esc(p.zone||'')}</span><br>${avg(RT,p.id)}</div></div><details><summary>Voir le profil et les réalisations</summary>${profileBlock(p,p.id)}</details></div>`).join(''):'<div class="card"><b>Aucun prestataire inscrit pour le moment.</b><p class="mut">Publie ta demande : les prestataires de la catégorie seront prévenus dès leur inscription.</p></div>';
   const mn=mine.length?`<div class="sec"><h3>Mes demandes de ${esc(low)}</h3><button class="lnk" data-a="tab" data-t="mine">Tout voir ›</button></div><div class="card" style="margin-top:0;padding:4px 16px">${mine.map(q=>`<div class="act"><div class="ci">${catIc(t,30)}</div><div><b>${esc(String(q.description||'').slice(0,40))}</b><span class="mut">${dt(q.created_at)}</span></div><span class="st">${esc(q.status)}</span></div>`).join('')}</div>`:'';
   const tips=(CATT[t]||['Décris précisément ton besoin et joins des photos.','Compare plusieurs devis avant de choisir.','Vérifie les avis et le badge Vérifié.']);
   return `<button class="lnk" data-a="gback" data-v="maison">‹ Maison & travaux</button>
@@ -797,7 +817,7 @@ ${tx.length?tx.map(t=>`<div class="row"><span>${esc(t.kind)}${t.note?' · '+esc(
 }
 async function meView(){
   const link='<button class="btn g" data-a="tab" data-t="set">⚙️ Paramètres</button>';
-  const qa=`<div class="qa"><button data-a="tab" data-t="${P.role==='client'?'mine':'wallet'}"><i>🕘</i>Historique</button><a href="${esc(waLink('Bonjour Mibévla, j’ai besoin d’aide.'))}" target="_blank" rel="noopener"><i>💬</i>Assistance</a><button data-a="spaces"><i>⇄</i>Espaces</button><button data-a="tab" data-t="set"><i>⚙️</i>Réglages</button></div>`+(P.role==='client'?'<button class="btn a" data-a="spadd2">💼 Proposer mes services avec Mibévla</button>':'');
+  const qa=`<div class="qa"><button data-a="tab" data-t="${P.role==='client'?'mine':'wallet'}"><i>🕘</i>Historique</button><a href="${esc(waLink('Bonjour Mibévla, j’ai besoin d’aide.'))}" target="_blank" rel="noopener"><i>💬</i>Assistance</a><button data-a="spaces"><i>⇄</i>Espaces</button><button data-a="tab" data-t="set"><i>⚙️</i>Réglages</button></div>`+(P.role==='client'?'<button class="btn a" data-a="spadd2">💼 Proposer mes services avec Mibévla</button>':'')+(P.role==='artisan'?'<button class="btn a" data-a="tab" data-t="biz">🏢 Dossier entreprise · badge « Entreprise vérifiée »</button>':'');
   if(P.role!=='artisan')return `${qa}<div class="card"><div class="who"><div class="av">${avatar(P)}</div><div><b>${esc(P.full_name)}</b><br><span class="mut">${P.role==='admin'?'Administrateur':esc(P.phone||'')}</span></div></div></div>${link}<button class="btn g" data-a="out">Quitter</button>`;
   RT=await ratings([S.uid]);
   const p=P,k=p.kyc_status;
@@ -829,7 +849,7 @@ ${f('🪪 Comment être vérifié ?','Dans Profil, touche « Scanner mon visage 
 ${f('🤝 Comment payer le prestataire ?','Directement, à la fin du travail, par Wave, Orange Money ou en espèces. Mibévla ne détient pas l’argent des clients.')}
 ${f('📄 Conditions d’utilisation (version provisoire)','<b>1. Rôle.</b> Mibévla met en relation des clients et des prestataires. Mibévla n’est pas partie aux contrats conclus entre eux et ne garantit ni l’exécution des prestations, ni la qualité, la livraison ou la conformité des biens et colis.<br><b>2. Compte.</b> Les informations fournies doivent être exactes. Un compte par personne. Les prestataires sont vérifiés par selfie et pièce d’identité.<br><b>3. Commission.</b> Le crédit du portefeuille sert uniquement à payer la commission de Mibévla. Il ne peut être ni retiré ni transféré.<br><b>4. Paiement.</b> Il se fait directement entre client et prestataire. Les numéros sont partagés seulement après le choix du prestataire et le prélèvement de la commission ; il est interdit de contourner ce principe.<br><b>5. Colis et articles.</b> Il est interdit de proposer ou transporter des armes, drogues, produits contrefaits ou tout objet interdit par la loi.<br><b>6. Données personnelles.</b> Mibévla collecte nom, téléphone et, pour les prestataires, selfie et pièce d’identité, afin de fournir le service et de vérifier l’identité. Ces données ne sont pas vendues. Tu peux demander l’accès, la correction ou la suppression de tes données via l’assistance WhatsApp.<br><b>7. Comportement.</b> Les avis et messages doivent rester respectueux. Tout abus ou fraude peut entraîner la suspension du compte.')}
 </div>
-<p class="mut" style="text-align:center">Mibévla · version 14.0</p>
+<p class="mut" style="text-align:center">Mibévla · version 15.0</p>
 <button class="btn g" data-a="out">Déconnexion</button>`;
 }
 const CO_RAW='SN|Sénégal|221|a;BJ|Bénin|229|a;BF|Burkina Faso|226|a;CV|Cap-Vert|238|a;CI|Côte d’Ivoire|225|a;GM|Gambie|220|a;GH|Ghana|233|a;GN|Guinée|224|a;GW|Guinée-Bissau|245|a;LR|Liberia|231|a;ML|Mali|223|a;MR|Mauritanie|222|a;NE|Niger|227|a;NG|Nigeria|234|a;SL|Sierra Leone|232|a;TG|Togo|228|a;CM|Cameroun|237|a;CF|Centrafrique|236|a;CG|Congo|242|a;CD|RD Congo|243|a;GA|Gabon|241|a;GQ|Guinée équatoriale|240|a;TD|Tchad|235|a;ST|Sao Tomé-et-Príncipe|239|a;AO|Angola|244|a;BI|Burundi|257|a;FR|France|33|i;BE|Belgique|32|i;CH|Suisse|41|i;DE|Allemagne|49|i;IT|Italie|39|i;ES|Espagne|34|i;PT|Portugal|351|i;GB|Royaume-Uni|44|i;NL|Pays-Bas|31|i;LU|Luxembourg|352|i;IE|Irlande|353|i;SE|Suède|46|i;NO|Norvège|47|i;DK|Danemark|45|i;AT|Autriche|43|i;PL|Pologne|48|i;GR|Grèce|30|i;TR|Turquie|90|i;US|États-Unis|1|i;CA|Canada|1|i;BR|Brésil|55|i;MX|Mexique|52|i;AE|Émirats arabes unis|971|i;SA|Arabie saoudite|966|i;QA|Qatar|974|i;CN|Chine|86|i;IN|Inde|91|i;JP|Japon|81|i';
@@ -946,7 +966,7 @@ function addSpaceSheet(pro,trade){
 <label>Catégorie (pour un espace professionnel)</label>${catPick('strade',TR,trade||TR[0])}
 <label for="sl">Nom de l’espace (facultatif)</label><input id="sl" name="slabel" placeholder="Ex : Ma boutique"><button class="btn">Créer l’espace</button></form><button class="lnk" data-a="sheetx">Annuler</button>`);
 }
-const supBlock=(o,id)=>`<div class="who"><div class="av sm">${avatar(o)}</div><div><b>${esc(o.full_name)}</b>${o.verified?' <span class="tag">✔ Vérifié</span>':''}<br>${avg(RT,id)}</div></div>`;
+const supBlock=(o,id)=>`<div class="who"><div class="av sm">${avatar(o)}</div><div><b>${esc(o.full_name)}</b>${o.verified?' <span class="tag">✔ Vérifié</span>':''}${o.biz_verified?' <span class="tag">🏢 Entreprise vérifiée</span>':''}<br>${avg(RT,id)}</div></div>`;
 const gpDet=(x,showPhone)=>{const g=x.details||{};if(!g.kg)return '';return `<p class="mut">⚖️ ${esc(g.kg)} kg · Destinataire : <b>${esc(g.first)} ${esc(g.last)}</b><br>📍 ${esc(g.address)}${g.note?'<br>📦 '+esc(g.note):''}${g.value?'<br>💎 Valeur déclarée : '+fcfa(g.value):''}${g.content?'<br>🧳 '+esc(g.content):''}${g.handover?'<br>🤝 '+esc(g.handover):''}${g.pay?'<br>💳 '+esc(g.pay):''}${showPhone?'<br>📞 +'+esc(g.dial)+' '+esc(g.phone):''}</p>${x.status==='acceptée'&&x.id?`<button class="btn s" data-a="trkopen" data-id="${esc(x.id)}">📍 Suivre le colis en 3D</button>`:''}`};
 async function svcView(){
   const pins=getPins();
@@ -958,7 +978,7 @@ async function svcView(){
 <div class="sec"><h3>Tous les services</h3></div><div class="card" style="margin-top:0;padding:4px 16px">${GRP.map(g=>`<h4 class="gh2">${esc(g.t)}</h4>`+g.mods.map(id=>MODS.find(m=>m.id===id)).filter(Boolean).map(row).join('')).join('')}<h4 class="gh2">Bientôt</h4>${MODS.filter(m=>m.soon).map(row).join('')}</div>`;
 }
 async function listingView(id){
-  const l=(await api('/rest/v1/listings?select=*,profiles:owner_id(full_name,verified,avatar_url)&id=eq.'+encodeURIComponent(id)))[0];
+  const l=(await apiTry('/rest/v1/listings?select=*,profiles:owner_id(full_name,verified,avatar_url,biz_verified)&id=eq.'+encodeURIComponent(id),'/rest/v1/listings?select=*,profiles:owner_id(full_name,verified,avatar_url)&id=eq.'+encodeURIComponent(id)))[0];
   if(!l)return '<button class="lnk" data-a="back">‹ Retour</button><p class="mut">Annonce introuvable.</p>';
   RT=await ratings([l.owner_id]);
   const d=l.data||{},o=l.profiles||{},k=l.kind;
@@ -1166,6 +1186,69 @@ async function disView(){
   const ev=await api('/rest/v1/parcel_evidence?select=interest_id,path,kind,seal&interest_id=in.('+r.map(x=>x.interest_id).join(',')+')').catch(()=>[]);
   return r.map(x=>{const e=ev.filter(z=>z.interest_id===x.interest_id);return `<div class="card"><span class="tag${x.status==='ouvert'?' w':''}">${esc(x.status)}</span>${x.auto?' <span class="mut">ouvert automatiquement</span>':''}<p><b>${esc(x.route)}</b> · ${esc(x.kg)} kg · 💎 ${fcfa(x.value||0)}</p><p class="mut">${esc(x.reason||'')}<br>Voyageur : <b>${esc(x.owner_name)}</b> ${esc(x.owner_phone||'')}<br>Expéditeur : <b>${esc(x.client_name)}</b> ${esc(x.client_phone||'')}<br>🔒 Caution : ${x.caution?fcfa(x.caution):'aucune'}</p>${e.length?`<div class="med" data-b="evidence" data-m="${esc(JSON.stringify(e.map(z=>z.path)))}"></div>`:''}${x.status==='ouvert'?`<div class="two"><button class="btn s" data-a="disres" data-id="${esc(x.id)}" data-d="indemnise">💸 Indemniser (saisir la caution)</button><button class="btn s g" data-a="disres" data-id="${esc(x.id)}" data-d="rejete">Rejeter et débloquer</button></div>`:''}</div>`}).join('');
 }
+const FORMS=['Entreprise individuelle','SARL','SA','SAS','GIE','Association','Autre'];
+const BST={brouillon:['📝','Dossier à compléter'],en_revue:['⏳','En cours de vérification par Mibévla'],validee:['✅','Entreprise vérifiée'],refusee:['⚠️','Dossier à corriger']};
+const DST={en_attente:['⏳','En attente'],valide:['✅','Validé'],refuse:['⚠️','Refusé']};
+const apiTry=async(a,b)=>{try{return await api(a)}catch(e){return await api(b)}};
+async function bizUpload(inp){
+  const f0=inp.files[0];if(!f0)return;
+  if(f0.size>10*1024*1024)throw new Error('Le fichier dépasse 10 Mo.');
+  const pdf=f0.type==='application/pdf';
+  const path=await putFile('bizdocs',pdf?f0:await shrink(f0),'d-',pdf?'pdf':'jpg',pdf?'application/pdf':'image/jpeg');
+  await rpc('add_biz_doc',{p_type:inp.dataset.bz,p_path:path});
+  msg('Document envoyé.',1);render();
+}
+async function bizSave(f){
+  await rpc('save_business',{p_data:Object.fromEntries(new FormData(f))});
+  msg('Informations enregistrées.',1);render();
+}
+async function bizView(){
+  const q='?select=*&user_id=eq.'+S.uid;
+  let bz=[],types=[],docs=[];
+  try{[bz,types,docs]=await Promise.all([api('/rest/v1/businesses'+q),api('/rest/v1/biz_doc_types?select=*&active=eq.true&order=position.asc'),api('/rest/v1/biz_docs'+q)])}catch(e){}
+  let b=bz[0];
+  if(!b){try{await rpc('save_business',{p_data:{legal_name:P.full_name}});b=(await api('/rest/v1/businesses'+q))[0]}catch(e){}}
+  if(!b)return '<button class="lnk" data-a="tab" data-t="me">‹ Profil</button><div class="card"><b>Dossier entreprise indisponible.</b><p class="mut">La mise à jour de la base de données est requise avant d’utiliser cette page.</p></div>';
+  let tr=null;try{tr=(await rpc('trust_batch',{p_ids:[S.uid]}))[0]||null}catch(e){}
+  const lock=b.status==='en_revue'||b.status==='validee',dm={};docs.forEach(d=>{dm[d.type_code]=d});
+  const app=types.filter(t=>!t.forms||(b.legal_form&&t.forms.includes(b.legal_form))),req=app.filter(t=>t.required);
+  const keys=['legal_name','legal_form','rccm','ninea','address','rep_name'],fi=keys.filter(k=>b[k]).length,fd=req.filter(t=>dm[t.code]).length,ct=b.contract_accepted_at?1:0;
+  const pct=Math.round((fi+fd+ct)/(keys.length+req.length+1)*100),ready=fi===keys.length&&fd===req.length&&!!ct&&!lock;
+  const st=BST[b.status]||BST.brouillon,kyc=P.kyc_status==='valide'||P.verified;
+  const inp=(k,l,ph,t)=>`<label>${l}<input name="${k}" value="${esc(b[k]||'')}"${t?` type="${t}"`:''}${ph?` placeholder="${esc(ph)}"`:''}></label>`;
+  const row=t=>{const dr=dm[t.code],can=!lock||(dr&&dr.status==='refuse');
+    const sub=dr?(dr.status==='valide'?'Accepté':dr.status==='refuse'?'Refusé'+(dr.note?' : '+dr.note:''):'En attente de vérification'):(t.hint||'');
+    const icon=dr?(dr.status==='valide'?'<i class="okc">✓</i>':dr.status==='refuse'?'<i class="upl">⬆</i>':'<i class="pnd">⏳</i>'):'<i class="upl">⬆</i>';
+    const inner=`<span class="dt"><b>${esc(t.label)}${t.required?'':' <em class="rec">recommandé</em>'}</b><small${dr&&dr.status==='refuse'?' class="bad"':''}>${esc(sub)}</small></span>${icon}`;
+    return can?`<label class="drow">${inner}<input type="file" data-bz="${esc(t.code)}" accept="image/*,application/pdf"></label>`:`<div class="drow">${inner}</div>`};
+  const contract=`<button type="button" class="drow" data-a="bizcontract"${ct||lock?' disabled':''}><span class="dt"><b>Contrat Mibévla Entreprise</b><small>${ct?'Accepté':'À lire et accepter'}</small></span>${ct?'<i class="okc">✓</i>':'<i class="upl">›</i>'}</button>`;
+  return `<button class="lnk" data-a="tab" data-t="me">‹ Profil</button>
+<div class="dh"><p class="wels">Dossier entreprise</p><h2>${esc(b.legal_name)}</h2><div class="hs"><div class="hr" style="--p:${pct}"><b>${pct}%</b></div><div><b>${st[0]} ${st[1]}</b><p class="mut" style="margin:2px 0 0">${b.status==='validee'?'Ton badge « Entreprise vérifiée » est visible par les clients.':b.status==='en_revue'?'Mibévla examine tes documents.':'Complète-le à ton rythme : tu peux ajouter les pièces au fur et à mesure.'}</p></div></div></div>
+${b.status==='refusee'&&b.note?`<div class="card warn"><b>Motif du refus</b><p class="mut">${esc(b.note)}</p></div>`:''}
+<form data-f="biz" class="card"><h3>1 · Informations</h3><fieldset ${lock?'disabled':''} style="border:0;padding:0;margin:0">
+${inp('legal_name','Raison sociale (nom légal)','Ex : Chez Fatou SARL')}${inp('trade_name','Nom commercial (facultatif)')}
+<label>Forme juridique<select name="legal_form"><option value="">Choisir…</option>${FORMS.map(f=>`<option${b.legal_form===f?' selected':''}>${esc(f)}</option>`).join('')}</select></label>
+${inp('sector','Secteur d’activité','Ex : restauration, BTP, commerce')}
+<div class="two">${inp('rccm','N° RCCM')}${inp('ninea','N° NINEA')}</div>
+${inp('address','Adresse du siège')}<div class="two">${inp('city','Ville ou quartier')}${inp('phone','Téléphone pro','','tel')}</div>${inp('email','E-mail pro','','email')}
+<div class="two">${inp('rep_name','Représentant légal')}${inp('rep_role','Fonction','Ex : Gérant')}</div>
+${lock?'':'<button class="btn">Enregistrer</button>'}</fieldset></form>
+<div class="card"><h3>2 · Documents</h3><p class="mut">Touche une ligne pour ajouter le document : photo nette ou PDF, 10 Mo maximum. Tu peux le faire progressivement. Tes documents sont privés : seuls toi et Mibévla peuvent les voir.</p>${app.length?app.map(row).join(''):'<p class="mut">Choisis d’abord ta forme juridique pour voir la liste complète.</p>'}${contract}</div>
+<div class="card"><h3>3 · Représentant légal</h3><p>${kyc?'✅ Identité vérifiée (visage et pièce).':'⏳ Le représentant doit scanner son visage et sa pièce d’identité depuis le profil.'}</p></div>
+${tr?`<div class="card"><h3>📈 Mes limites</h3><p>Niveau actuel : <b>${LVN[tr.level]||LVN[0]}</b> · plafond par colis ou bien de valeur : <b>${fcfa(tr.cap)}</b></p><p class="mut">Une entreprise vérifiée passe au moins au niveau Argent (150 000 F). Avec des livraisons réussies, elle monte jusqu’à Platine.</p></div>`:''}
+<div class="card"><button class="btn" data-a="bizsubmit"${ready?'':' disabled'}>📨 Envoyer mon dossier à Mibévla</button><p class="mut">${lock?'Dossier déjà envoyé.':ready?'Tout est prêt.':'Il manque des informations, des documents obligatoires ou l’acceptation du contrat.'}</p></div>`;
+}
+async function bizAdmView(){
+  const r=await rpc('admin_businesses');
+  if(!r.length)return '<div class="card"><b>Aucune entreprise inscrite.</b></div>';
+  const ids=r.map(x=>x.user_id).join(',');
+  const [bz,dc,ty]=await Promise.all([api('/rest/v1/businesses?select=*&user_id=in.('+ids+')'),api('/rest/v1/biz_docs?select=*&user_id=in.('+ids+')'),api('/rest/v1/biz_doc_types?select=code,label')]);
+  const tl={};ty.forEach(t=>{tl[t.code]=t.label});
+  return r.map(x=>{const b=bz.find(z=>z.user_id===x.user_id)||{},ds=dc.filter(z=>z.user_id===x.user_id);return `<div class="card"><b>${esc(x.legal_name)}</b> <span class="tag${x.status==='en_revue'?' w':''}">${esc((BST[x.status]||[0,x.status])[1])}</span>
+<p class="mut">${esc(x.legal_form||'—')} · RCCM ${esc(x.rccm||'—')} · NINEA ${esc(x.ninea||'—')}<br>Représentant : ${esc(x.rep_name||'—')} · ${esc(x.phone||'')}<br>Documents : ${x.docs_ok} validé(s) · ${x.docs_pending} en attente · ${x.docs_refused} refusé(s) · ${x.required_total} obligatoire(s)</p>
+<details><summary>Voir le dossier</summary><p class="mut">${esc(b.address||'')} ${esc(b.city||'')}<br>${esc(b.email||'')}<br>Contrat : ${b.contract_accepted_at?'accepté le '+dt(b.contract_accepted_at):'non accepté'}</p>${ds.map(d=>`<div class="card"><b>${esc(tl[d.type_code]||d.type_code)}</b> <span class="tag${d.status==='refuse'?' w':''}">${esc(DST[d.status][1])}</span><div class="med" data-b="bizdocs" data-m="${esc(JSON.stringify([d.path]))}"></div>${d.status==='en_attente'?`<div class="two"><button class="btn s" data-a="bzdoc" data-id="${esc(d.id)}" data-ok="1">✅ Valider</button><button class="btn s g" data-a="bzdoc" data-id="${esc(d.id)}" data-ok="0">Refuser</button></div>`:''}</div>`).join('')||'<p class="mut">Aucun document pour le moment.</p>'}</details>
+${x.status==='en_revue'?`<div class="two"><button class="btn s" data-a="bzrev" data-id="${esc(x.user_id)}" data-ok="1">🏢 Valider l’entreprise</button><button class="btn s g" data-a="bzrev" data-id="${esc(x.user_id)}" data-ok="0">Refuser le dossier</button></div>`:''}</div>`}).join('');
+}
 async function trkPoll(){
   if(tab!=='trk'||!TRK)return;
   try{const ev=await api('/rest/v1/parcel_events?select=id&interest_id=eq.'+encodeURIComponent(TRK));if(TRKD&&ev.length!==TRKD.n)render()}catch(e){}
@@ -1227,23 +1310,30 @@ function gpChooser(){
 }
 const CUISINES=['Fast-food','Sénégalais','Grillades','Pizza','Libanais','Asiatique','Café & pâtisserie','Autre'];
 const FMODES=['Livraison','À emporter','Sur place'];
-let FQ={high:{q:'',cat:''},middle:{q:'',cat:''}};
+let FQ={high:{q:'',cat:'',open:false,mode:''},middle:{q:'',cat:'',open:false,mode:''}};
 const isOpenNow=(o,c)=>{if(!o||!c)return null;const n=new Date(),m=n.getHours()*60+n.getMinutes(),f=t=>{const a=t.split(':');return(+a[0])*60+(+a[1])},a=f(o),z=f(c);return a<=z?(m>=a&&m<z):(m>=a||m<z)};
 const openTag=(o,c)=>{const v=isOpenNow(o,c);return v===null?'':v?'<span class="tag">● Ouvert</span>':'<span class="tag w">Fermé</span>'};
 const foodDet=x=>{const g=x.details||{};if(!g.mode)return '';return `<p class="mut">🍽 ${esc(g.qty||1)} portion(s) · ${esc(g.mode)}<br>📍 ${esc(g.zone||'')}${g.time?'<br>🕒 '+esc(g.time):''}${g.note?'<br>📝 '+esc(g.note):''}</p>`};
+let FSL=[];
 async function foodView(tier){
   if(OL)return listingView(OL);
   const Q=FQ[tier],high=tier==='high';
   let r=(await api('/rest/v1/listings?select=*,profiles:owner_id(full_name,verified)&kind=eq.food&status=eq.active&order=created_at.desc&limit=100')).filter(l=>(l.data||{}).tier===tier);
   if(Q.cat)r=r.filter(l=>(l.data||{}).cuisine===Q.cat);
+  if(Q.open)r=r.filter(l=>isOpenNow((l.data||{}).open,(l.data||{}).close)===true);
+  if(Q.mode)r=r.filter(l=>((l.data||{}).modes||[]).includes(Q.mode));
   const q=Q.q.toLowerCase().trim();
   if(q)r=r.filter(l=>(l.title+' '+((l.data||{}).resto||'')+' '+(l.city||'')).toLowerCase().includes(q));
+  FSL=r.map(l=>l.id);
+  const seg=(on,ico2,t,s,tb)=>`<button role="tab" aria-selected="${on}" class="sg${on?' on':''}" data-a="tab" data-t="${tb}">${ic(ico2,34)}<b>${t}</b><small>${s}</small></button>`;
   return `<button class="lnk" data-a="tab" data-t="svc">‹ Services</button>
-<div class="card"><div class="who">${ic(high?'cloche':'burger',48)}<div><h3 style="margin:0">${high?'Food High':'Food Middle'}</h3><p class="mut" style="margin:2px 0 0">${high?'Restaurants haut de gamme, tables d’exception.':'Restaurants et fast-foods du quotidien.'}</p></div></div>
-<div class="chips" style="margin-top:12px"><button class="chp${high?' on':''}" data-a="tab" data-t="foodh">Food High</button><button class="chp${high?'':' on'}" data-a="tab" data-t="foodm">Food Middle</button></div>
-<form data-f="fq" data-t="${tier}" class="two"><input name="q" type="search" value="${esc(Q.q)}" placeholder="Plat, restaurant ou quartier" aria-label="Rechercher"><button class="btn s" style="margin:0">OK</button></form></div>
+<div class="seg" role="tablist" aria-label="Gamme">${seg(high,'cloche','Food High','Haut de gamme','foodh')}${seg(!high,'burger','Food Middle','Du quotidien','foodm')}</div>
+<p class="mut sgd">${high?'Tables d’exception, cartes soignées et belle ambiance.':'Restaurants et fast-foods près de chez toi, au bon prix.'}</p>
+<div class="card"><form data-f="fq" data-t="${tier}" class="two"><input name="q" type="search" value="${esc(Q.q)}" placeholder="Plat, restaurant ou quartier" aria-label="Rechercher"><button class="btn s" style="margin:0">OK</button></form>
+<div class="chips" style="margin-top:10px"><button class="chp${Q.open?' on':''}" data-a="fopen" data-t="${tier}">🟢 Ouvert maintenant</button>${FMODES.map(m=>`<button class="chp${Q.mode===m?' on':''}" data-a="fmodef" data-t="${tier}" data-v="${esc(m)}">${{'Livraison':'🛵','À emporter':'🥡','Sur place':'🪑'}[m]||''} ${esc(m)}</button>`).join('')}</div></div>
 <div class="chips">${['Tous'].concat(CUISINES).map(c=>`<button class="chp${(Q.cat||'Tous')===c?' on':''}" data-a="fcuis" data-t="${tier}" data-v="${c==='Tous'?'':esc(c)}">${esc(c)}</button>`).join('')}</div>
-${r.length?`<div class="grid2">${r.map(l=>{const d=l.data||{};return `<button class="li" data-a="listing" data-id="${esc(l.id)}">${l.photos&&l.photos[0]?`<img src="${esc(l.photos[0])}" alt="" loading="lazy">`:`<span class="ph0">${ic(high?'cloche':'burger',60)}</span>`}<b>${fcfa(l.price)}</b><span>${esc(l.title)}</span><span class="mut">${esc(d.resto||'')}</span><span>${openTag(d.open,d.close)} <span class="mut">${esc(d.cuisine||'')}${l.city?' · '+esc(l.city):''}</span></span></button>`}).join('')}</div>`:'<div class="card"><b>Aucune offre pour le moment.</b><p class="mut">Les restaurants publient leurs plats ici. Reviens bientôt !</p></div>'}`;
+<div class="fres"><span class="mut">${r.length} offre${r.length>1?'s':''}</span><button class="mini" data-a="fsurp" data-t="${tier}">🎲 Surprends-moi</button></div>
+${r.length?`<div class="grid2">${r.map(l=>{const d=l.data||{};return `<button class="li" data-a="listing" data-id="${esc(l.id)}">${l.photos&&l.photos[0]?`<img src="${esc(l.photos[0])}" alt="" loading="lazy">`:`<span class="ph0">${ic(high?'cloche':'burger',60)}</span>`}<b>${fcfa(l.price)}</b><span>${esc(l.title)}</span><span class="mut">${esc(d.resto||'')}</span><span>${openTag(d.open,d.close)} <span class="mut">${esc(d.cuisine||'')}${l.city?' · '+esc(l.city):''}</span></span></button>`}).join('')}</div>`:'<div class="card"><b>Aucune offre pour le moment.</b><p class="mut">Essaie d’enlever un filtre, ou reviens bientôt : les restaurants publient leurs plats ici.</p></div>'}`;
 }
 async function spAddSubmit(f){
   const v=Object.fromEntries(new FormData(f)),pro=v.sk==='pro';
@@ -1523,9 +1613,9 @@ async function annModView(){
   return r.map(l=>`<div class="card"><span class="tag">${esc(l.kind)}</span> <span class="mut">${esc(l.status)}</span><p><b>${esc(l.title)}</b> · ${fcfa(l.price)}<br><span class="mut">${esc(l.owner_name)} · ${dt(l.created_at)}</span></p><div class="two">${l.status!=='active'?`<button class="btn s" data-a="admls" data-id="${esc(l.id)}" data-s="active">Réactiver</button>`:`<button class="btn s g" data-a="admls" data-id="${esc(l.id)}" data-s="paused">Mettre en pause</button>`}${l.status!=='closed'?`<button class="btn s g" data-a="admls" data-id="${esc(l.id)}" data-s="closed">Clôturer</button>`:''}</div></div>`).join('');
 }
 async function valView(){
-  const body=VQ==='kyc'?await kycView():VQ==='top'?await topView():VQ==='pub'?await pubView():VQ==='trv'?await trvView():VQ==='dis'?await disView():await annModView();
+  const body=VQ==='kyc'?await kycView():VQ==='top'?await topView():VQ==='pub'?await pubView():VQ==='trv'?await trvView():VQ==='dis'?await disView():VQ==='biz'?await bizAdmView():await annModView();
   const ch=(k,l,n)=>`<button class="chp${VQ===k?' on':''}" data-a="vq" data-v="${k}">${l}${n?' ('+n+')':''}</button>`;
-  return `<div class="chips">${ch('kyc','🪪 Identités',B.kyc)}${ch('top','💳 Recharges',B.top)}${ch('ann','📢 Annonces',0)}${ch('pub','📣 Publicités',0)}${ch('trv','✈️ Voyages',B.trv)}${ch('dis','⚖️ Litiges',B.dis)}</div>${body}`;
+  return `<div class="chips">${ch('kyc','🪪 Identités',B.kyc)}${ch('top','💳 Recharges',B.top)}${ch('ann','📢 Annonces',0)}${ch('pub','📣 Publicités',0)}${ch('trv','✈️ Voyages',B.trv)}${ch('dis','⚖️ Litiges',B.dis)}${ch('biz','🏢 Entreprises',B.biz)}</div>${body}`;
 }
 async function usrView(){
   const r=await rpc('admin_users',{p_q:UQ});
@@ -1574,7 +1664,7 @@ async function kycView(){
 <p class="mut">Compare le visage du selfie avec la photo de la pièce, et vérifie que le nom correspond.</p>
 <div class="two"><button class="btn s" data-a="kycdec" data-u="${esc(x.id)}" data-ok="1">Valider</button><button class="btn s g" data-a="kycdec" data-u="${esc(x.id)}" data-ok="0">Refuser</button></div></div>`).join('');
 }
-const VIEWS={client:{home:homeView,new:newView,mine:mineView,me:meView,set:setView,svc:svcView,deal:dealView,gp:gpView,immo:immoView,cours:coursView,foodh:()=>foodView('high'),foodm:()=>foodView('middle'),lib:libView,trk:trkView,cat:catView},lister:{home:homeView,ann:annView,rec:recView,wallet:walletView,me:meView,set:setView,trk:trkView},artisan:{home:homeView,open:openView,quotes:quotesView,wallet:walletView,me:meView,set:setView},admin:{dash:dashView,val:valView,usr:usrView,fin:finView,me:meView,set:setView}};
+const VIEWS={client:{home:homeView,new:newView,mine:mineView,me:meView,set:setView,svc:svcView,deal:dealView,gp:gpView,immo:immoView,cours:coursView,foodh:()=>foodView('high'),foodm:()=>foodView('middle'),lib:libView,trk:trkView,cat:catView},lister:{home:homeView,ann:annView,rec:recView,wallet:walletView,me:meView,set:setView,trk:trkView,biz:bizView},artisan:{home:homeView,open:openView,quotes:quotesView,wallet:walletView,me:meView,set:setView,biz:bizView},admin:{dash:dashView,val:valView,usr:usrView,fin:finView,me:meView,set:setView}};
 const DEF={client:'home',artisan:'home',lister:'home',admin:'dash'};
 async function render(){
   if(OL&&OLT!==tab)OL='';
@@ -1616,8 +1706,10 @@ async function doAuth(f){
     d=await api('/auth/v1/token?grant_type=password',{m:'POST',b:{email:v.email,password:v.password}});
     setS({access_token:d.access_token,refresh_token:d.refresh_token,uid:d.user.id});
   }
-  tab=art?'me':'';B={};W=0;
-  if(art)msg('Bienvenue ! Scanne ton visage et ta pièce pour être vérifié.',1);
+  const biz=art&&mode==='signup'&&v.acct==='biz';
+  if(biz){try{await rpc('save_business',{p_data:{legal_name:v.name}})}catch(e){}}
+  tab=biz?'biz':art?'me':'';B={};W=0;
+  if(art)msg(biz?'Bienvenue ! Complète le dossier de ton entreprise à ton rythme.':'Bienvenue ! Scanne ton visage et ta pièce pour être vérifié.',1);
   render();
 }
 async function newReq(f){
@@ -1681,7 +1773,7 @@ async function setAvatar(inp){
 document.addEventListener('submit',async e=>{
   e.preventDefault();
   const f=e.target,b=f.querySelector('button');
-  const fn={auth:doAuth,req:newReq,quote:sendQuote,review:sendReview,profile:saveProfile,topup:sendTopup,cq:(f)=>{const v=Object.fromEntries(new FormData(f));CQ.q=v.q||'';render()},fq:(f)=>{const v=Object.fromEntries(new FormData(f));FQ[f.dataset.t].q=v.q||'';render()},spadd:spAddSubmit,evi:evSubmit,lq:(f)=>{LQ.q=new FormData(f).get('q')||'';render()},admpromo:admPromoSubmit,usq:(f)=>{UQ=new FormData(f).get('q')||'';render()},admcr:admCreditSubmit,bq:(f)=>{const v=Object.fromEntries(new FormData(f));(f.dataset.k==='deal'?DQ:IQ).q=v.q||'';render()},interest:recapInterest,newl:newListing,wfilter:(f)=>{const v=Object.fromEntries(new FormData(f));WF={from:v.from,to:v.to};render()}}[f.dataset.f];
+  const fn={auth:doAuth,req:newReq,quote:sendQuote,review:sendReview,profile:saveProfile,topup:sendTopup,cq:(f)=>{const v=Object.fromEntries(new FormData(f));CQ.q=v.q||'';render()},fq:(f)=>{const v=Object.fromEntries(new FormData(f));FQ[f.dataset.t].q=v.q||'';render()},spadd:spAddSubmit,biz:bizSave,evi:evSubmit,lq:(f)=>{LQ.q=new FormData(f).get('q')||'';render()},admpromo:admPromoSubmit,usq:(f)=>{UQ=new FormData(f).get('q')||'';render()},admcr:admCreditSubmit,bq:(f)=>{const v=Object.fromEntries(new FormData(f));(f.dataset.k==='deal'?DQ:IQ).q=v.q||'';render()},interest:recapInterest,newl:newListing,wfilter:(f)=>{const v=Object.fromEntries(new FormData(f));WF={from:v.from,to:v.to};render()}}[f.dataset.f];
   if(!fn||(b&&b.disabled))return;
   if(b)b.disabled=true;
   try{await fn(f)}catch(err){msg(err.message)}
@@ -1732,6 +1824,15 @@ document.addEventListener('click',async e=>{
     else if(a==='trvrev'){await rpc('admin_review_travel',{p_listing:d.id,p_ok:d.ok==='1'});msg('Voyage mis à jour.',1);render()}
     else if(a==='disres'){const n=prompt('Note de décision (facultatif) :')||'';if(d.d==='indemnise'&&!confirm('Saisir la caution et mettre le voyageur sur liste noire ?'))return;await rpc('admin_resolve_dispute',{p_id:d.id,p_decision:d.d,p_note:n});msg('Litige clôturé.',1);render()}
     else if(a==='admtr'){const v=prompt('Niveau de confiance de '+d.n+' (0 à 4, vide = automatique) :');if(v!==null){await rpc('admin_set_trust',{p_user:d.id,p_level:v===''?-1:parseInt(v,10)});msg('Niveau mis à jour.',1);render()}}
+    else if(a==='biz'){tab='biz';render()}
+    else if(a==='bizcontract'){sheet(`<h3>Contrat Mibévla Entreprise</h3><div class="lim" style="max-height:40vh;overflow:auto">Version provisoire, à faire relire par un juriste avant ouverture au public.<br><br>1. Les informations et documents fournis sont exacts et à jour.<br>2. L’entreprise exerce son activité dans le respect des lois en vigueur.<br>3. Elle s’engage à honorer les commandes et réservations acceptées.<br>4. Les commissions Mibévla sont dues pour chaque mise en relation acceptée ; il est interdit de les contourner.<br>5. Toute fraude, tout litige non résolu ou faux document peut entraîner la suspension du compte, le retrait du badge et la saisie de la caution.<br>6. Mibévla peut demander des justificatifs complémentaires à tout moment.</div><button class="btn" data-a="bizaccept">✅ J’accepte le contrat</button><button class="lnk" data-a="sheetx">Fermer</button>`)}
+    else if(a==='bizaccept'){await rpc('accept_biz_contract');sheet('');msg('Contrat accepté.',1);render()}
+    else if(a==='bizsubmit'){await rpc('submit_business');msg('Dossier envoyé ! Mibévla va l’examiner.',1);render()}
+    else if(a==='bzdoc'){let n='';if(d.ok!=='1'){n=prompt('Motif du refus (visible par l’entreprise) :')||'';if(!n)return}await rpc('admin_review_biz_doc',{p_doc:d.id,p_ok:d.ok==='1',p_note:n});msg('Document mis à jour.',1);render()}
+    else if(a==='bzrev'){let n='';if(d.ok!=='1'){n=prompt('Motif du refus du dossier :')||'';if(!n)return}await rpc('admin_review_business',{p_user:d.id,p_ok:d.ok==='1',p_note:n});msg(d.ok==='1'?'Entreprise vérifiée.':'Dossier refusé.',1);render()}
+    else if(a==='fopen'){FQ[d.t].open=!FQ[d.t].open;render()}
+    else if(a==='fmodef'){FQ[d.t].mode=FQ[d.t].mode===d.v?'':d.v;render()}
+    else if(a==='fsurp'){if(!FSL.length){msg('Aucune offre à proposer avec ces filtres.');return}OL=FSL[Math.floor(Math.random()*FSL.length)];OLT=tab;render()}
     else if(a==='lcat'){LQ.cat=d.v;render()}
     else if(a==='getfree'){await rpc('get_free_book',{p_listing:d.id});msg('Ouvrage ajouté à ta librairie.',1);render()}
     else if(a==='grantbook'){await rpc('grant_book_access',{p_interest:d.id});msg('Accès débloqué pour l’acheteur.',1);render()}
@@ -1783,12 +1884,14 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('change',async e=>{
   if(e.target.name==='pimg'){const f0=e.target.files[0];if(f0){let im=$('#pvi');if(!im){im=document.createElement('img');im.id='pvi';im.alt='';const w=$('#pvw');if(w)w.prepend(im)}im.src=URL.createObjectURL(f0)}return}
+  if(e.target.dataset&&e.target.dataset.bz){bizUpload(e.target).catch(x=>msg(x.message));return}
   if(e.target.name==='video'){const t=$('#vdn'),f0=e.target.files[0];if(t)t.textContent=f0?'🎬 '+f0.name+' ('+(f0.size/1048576).toFixed(1)+' Mo)':'';return}
   if(e.target.name==='bookfile'){const t=$('#bfn');if(t)t.textContent=e.target.files[0]?'📄 '+e.target.files[0].name:'';return}
   if(e.target.classList&&e.target.classList.contains('fpi')){const box=e.target.closest('label').nextElementSibling;if(box)box.innerHTML=Array.from(e.target.files).slice(0,8).map(x=>`<img src="${URL.createObjectURL(x)}" alt="">`).join('');return}
   const n=e.target.name;
   if(n==='pf'||n==='av'){try{await(n==='pf'?addPortfolio:setAvatar)(e.target)}catch(err){msg(err.message)}e.target.value='';return}
   if(n==='trade'&&e.target.form&&e.target.form.dataset.f==='req'){const t=$('#rd');if(t)t.placeholder=HINT[e.target.value]||''}
+  if(n==='acct'){const nl=$('#namel'),an=$('#acctn');if(nl)nl.textContent=e.target.value==='biz'?'Nom de la structure':'Nom complet';if(an)an.style.display=e.target.value==='biz'?'block':'none'}
   if(n==='role'){const x=$('#art');if(x)x.style.display=e.target.value==='artisan'?'block':'none'}
 });
 document.addEventListener('input',e=>{
