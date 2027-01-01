@@ -408,6 +408,14 @@ html[data-style=violet]{--c:#B9A6FF;--c2:#7C5CFF;--btnt:#0B0720}
 html[data-theme=light][data-style=violet]{--c:#7C5CFF;--c2:#5B3FD6;--btnt:#fff}
 html[data-style=neutre]{--c:#DCE6F2;--c2:#9FB0C6;--btnt:#0B1420}
 html[data-theme=light][data-style=neutre]{--c:#334155;--c2:#0F172A;--btnt:#fff}
+.hic{display:inline-flex;vertical-align:-6px;margin-right:9px;color:var(--c)}
+.hic svg{width:24px;height:24px}
+.iv{display:flex;align-items:center;gap:10px;margin:6px 0}
+.iv svg{width:26px;height:26px;flex:none;color:var(--m)}
+.iv.ok svg{color:#16A34A}
+.okc svg{width:18px;height:18px;stroke:#fff;stroke-width:3}
+.upl svg,.pnd svg{width:24px;height:24px;color:var(--c)}
+.btn svg{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
 </style>
 </head>
 <body>
@@ -887,6 +895,41 @@ const LIP={
  box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3.3 7.5L12 12.5l8.7-5M12 22V12.5"/>'
 };
 const li=n=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LIP[n]||''}</svg>`;
+Object.assign(LIP,{
+ check:'<circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/>',
+ tick:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+ alert:'<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/>',
+ upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+ send:'<path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/>',
+ camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+ bulb:'<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+ trend:'<path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/>',
+ usercheck:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11l2 2 4-4"/>',
+ scale:'<path d="M12 3v18M5 7h14M5 7l-3 8a4 4 0 0 0 6 0zM19 7l-3 8a4 4 0 0 0 6 0z"/>',
+ pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+ video:'<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>',
+ mic:'<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/>',
+ pen:'<path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+ mega:'<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+ search:'<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>',
+ bolt:'<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'
+});
+const hic=(n,t)=>`<span class="hic">${li(n)}</span>${t}`;
+const EMO={'🔐':'lock','🔒':'lock','📦':'box','📸':'camera','🛡':'shield','💡':'bulb','🧮':'calc','📈':'trend','🏢':'build','📣':'mega','⚖️':'scale','⚖':'scale','🪪':'card','📍':'pin','🎬':'video','🎙':'mic','✍️':'pen','✍':'pen','✅':'check','⏳':'clock','⚠️':'alert','⚠':'alert','📨':'send','🔓':'unlock','💰':'wallet','🔎':'search','⚡':'bolt'};
+function iconize(root){
+  (root||document).querySelectorAll('h3,h4,summary').forEach(el=>{
+    if(el.dataset.ic)return;
+    const n=el.firstChild;if(!n||n.nodeType!==3)return;
+    const t=n.nodeValue.replace(/^\s+/,''),k=Object.keys(EMO).find(e=>t.indexOf(e)===0);
+    if(!k||!LIP[EMO[k]])return;
+    n.nodeValue=t.slice(k.length).replace(/^\s+/,'');
+    const sp=document.createElement('span');sp.className='hic';sp.innerHTML=li(EMO[k]);
+    el.insertBefore(sp,n);el.dataset.ic='1';
+  });
+}
+let _icq=0;
+new MutationObserver(()=>{if(_icq)return;_icq=requestAnimationFrame(()=>{_icq=0;iconize(document.body)})}).observe(document.body,{childList:true,subtree:true});
 const srw=(i,t,sub,at,cls)=>`<button type="button" class="srow${cls?' '+cls:''}" ${at}><span class="sico">${li(i)}</span><span class="stxt">${t}${sub?`<small>${sub}</small>`:''}</span><i class="chev">›</i></button>`;
 const sla=(i,t,sub,href)=>`<a class="srow" href="${esc(href)}" target="_blank" rel="noopener"><span class="sico">${li(i)}</span><span class="stxt">${t}${sub?`<small>${sub}</small>`:''}</span><i class="chev">↗</i></a>`;
 const sfq=(i,q,a)=>`<details class="faqd"><summary class="srow"><span class="sico">${li(i)}</span><span class="stxt">${q}</span><i class="chev">›</i></summary><p class="faq">${a}</p></details>`;
@@ -957,7 +1000,7 @@ ${sfq('cash','Comment payer le prestataire ?','Directement, à la fin du travail
 ${sfq('doc','Conditions d’utilisation (version provisoire)','<b>1. Rôle.</b> Mibévla met en relation des clients et des prestataires. Mibévla n’est pas partie aux contrats conclus entre eux et ne garantit ni l’exécution des prestations, ni la qualité, la livraison ou la conformité des biens et colis.<br><b>2. Compte.</b> Les informations fournies doivent être exactes. Un compte par personne. Les prestataires sont vérifiés par selfie et pièce d’identité.<br><b>3. Commission.</b> Le crédit du portefeuille sert uniquement à payer la commission de Mibévla. Il ne peut être ni retiré ni transféré.<br><b>4. Paiement.</b> Il se fait directement entre client et prestataire. Les numéros sont partagés seulement après le choix du prestataire et le prélèvement de la commission ; il est interdit de contourner ce principe.<br><b>5. Colis et articles.</b> Il est interdit de proposer ou transporter des armes, drogues, produits contrefaits ou tout objet interdit par la loi.<br><b>6. Données personnelles.</b> Mibévla collecte nom, téléphone et, pour les prestataires, selfie et pièce d’identité, afin de fournir le service et de vérifier l’identité. Ces données ne sont pas vendues. Tu peux demander l’accès, la correction ou la suppression de tes données via l’assistance WhatsApp.<br><b>7. Comportement.</b> Les avis et messages doivent rester respectueux. Tout abus ou fraude peut entraîner la suspension du compte.')}
 </div>
 <div class="card scard">${srw('out','Se déconnecter',phone,'data-a="out"','bad')}</div>
-<p class="mut" style="text-align:center">Mibévla · version 15.1</p>`;
+<p class="mut" style="text-align:center">Mibévla · version 15.2</p>`;
 }
 const CO_RAW='SN|Sénégal|221|a;BJ|Bénin|229|a;BF|Burkina Faso|226|a;CV|Cap-Vert|238|a;CI|Côte d’Ivoire|225|a;GM|Gambie|220|a;GH|Ghana|233|a;GN|Guinée|224|a;GW|Guinée-Bissau|245|a;LR|Liberia|231|a;ML|Mali|223|a;MR|Mauritanie|222|a;NE|Niger|227|a;NG|Nigeria|234|a;SL|Sierra Leone|232|a;TG|Togo|228|a;CM|Cameroun|237|a;CF|Centrafrique|236|a;CG|Congo|242|a;CD|RD Congo|243|a;GA|Gabon|241|a;GQ|Guinée équatoriale|240|a;TD|Tchad|235|a;ST|Sao Tomé-et-Príncipe|239|a;AO|Angola|244|a;BI|Burundi|257|a;FR|France|33|i;BE|Belgique|32|i;CH|Suisse|41|i;DE|Allemagne|49|i;IT|Italie|39|i;ES|Espagne|34|i;PT|Portugal|351|i;GB|Royaume-Uni|44|i;NL|Pays-Bas|31|i;LU|Luxembourg|352|i;IE|Irlande|353|i;SE|Suède|46|i;NO|Norvège|47|i;DK|Danemark|45|i;AT|Autriche|43|i;PL|Pologne|48|i;GR|Grèce|30|i;TR|Turquie|90|i;US|États-Unis|1|i;CA|Canada|1|i;BR|Brésil|55|i;MX|Mexique|52|i;AE|Émirats arabes unis|971|i;SA|Arabie saoudite|966|i;QA|Qatar|974|i;CN|Chine|86|i;IN|Inde|91|i;JP|Japon|81|i';
 const CO=CO_RAW.split(';').map(x=>{const a=x.split('|');return{cc:a[0],n:a[1],d:a[2],z:a[3]}});
@@ -1294,7 +1337,7 @@ async function disView(){
   return r.map(x=>{const e=ev.filter(z=>z.interest_id===x.interest_id);return `<div class="card"><span class="tag${x.status==='ouvert'?' w':''}">${esc(x.status)}</span>${x.auto?' <span class="mut">ouvert automatiquement</span>':''}<p><b>${esc(x.route)}</b> · ${esc(x.kg)} kg · 💎 ${fcfa(x.value||0)}</p><p class="mut">${esc(x.reason||'')}<br>Voyageur : <b>${esc(x.owner_name)}</b> ${esc(x.owner_phone||'')}<br>Expéditeur : <b>${esc(x.client_name)}</b> ${esc(x.client_phone||'')}<br>🔒 Caution : ${x.caution?fcfa(x.caution):'aucune'}</p>${e.length?`<div class="med" data-b="evidence" data-m="${esc(JSON.stringify(e.map(z=>z.path)))}"></div>`:''}${x.status==='ouvert'?`<div class="two"><button class="btn s" data-a="disres" data-id="${esc(x.id)}" data-d="indemnise">💸 Indemniser (saisir la caution)</button><button class="btn s g" data-a="disres" data-id="${esc(x.id)}" data-d="rejete">Rejeter et débloquer</button></div>`:''}</div>`}).join('');
 }
 const FORMS=['Entreprise individuelle','SARL','SA','SAS','GIE','Association','Autre'];
-const BST={brouillon:['📝','Dossier à compléter'],en_revue:['⏳','En cours de vérification par Mibévla'],validee:['✅','Entreprise vérifiée'],refusee:['⚠️','Dossier à corriger']};
+const BST={brouillon:['doc','Dossier à compléter'],en_revue:['clock','En cours de vérification par Mibévla'],validee:['check','Entreprise vérifiée'],refusee:['alert','Dossier à corriger']};
 const DST={en_attente:['⏳','En attente'],valide:['✅','Validé'],refuse:['⚠️','Refusé']};
 const apiTry=async(a,b)=>{try{return await api(a)}catch(e){return await api(b)}};
 async function bizUpload(inp){
@@ -1325,14 +1368,14 @@ async function bizView(){
   const inp=(k,l,ph,t)=>`<label>${l}<input name="${k}" value="${esc(b[k]||'')}"${t?` type="${t}"`:''}${ph?` placeholder="${esc(ph)}"`:''}></label>`;
   const row=t=>{const dr=dm[t.code],can=!lock||(dr&&dr.status==='refuse');
     const sub=dr?(dr.status==='valide'?'Accepté':dr.status==='refuse'?'Refusé'+(dr.note?' : '+dr.note:''):'En attente de vérification'):(t.hint||'');
-    const icon=dr?(dr.status==='valide'?'<i class="okc">✓</i>':dr.status==='refuse'?'<i class="upl">⬆</i>':'<i class="pnd">⏳</i>'):'<i class="upl">⬆</i>';
+    const icon=dr?(dr.status==='valide'?`<i class="okc">${li('tick')}</i>`:dr.status==='refuse'?`<i class="upl">${li('upload')}</i>`:`<i class="pnd">${li('clock')}</i>`):`<i class="upl">${li('upload')}</i>`;
     const inner=`<span class="dt"><b>${esc(t.label)}${t.required?'':' <em class="rec">recommandé</em>'}</b><small${dr&&dr.status==='refuse'?' class="bad"':''}>${esc(sub)}</small></span>${icon}`;
     return can?`<label class="drow">${inner}<input type="file" data-bz="${esc(t.code)}" accept="image/*,application/pdf"></label>`:`<div class="drow">${inner}</div>`};
-  const contract=`<button type="button" class="drow" data-a="bizcontract"${ct||lock?' disabled':''}><span class="dt"><b>Contrat Mibévla Entreprise</b><small>${ct?'Accepté':'À lire et accepter'}</small></span>${ct?'<i class="okc">✓</i>':'<i class="upl">›</i>'}</button>`;
+  const contract=`<button type="button" class="drow" data-a="bizcontract"${ct||lock?' disabled':''}><span class="dt"><b>Contrat Mibévla Entreprise</b><small>${ct?'Accepté':'À lire et accepter'}</small></span>${ct?`<i class="okc">${li('tick')}</i>`:'<i class="chev">›</i>'}</button>`;
   return `<button class="lnk" data-a="tab" data-t="me">‹ Profil</button>
-<div class="dh"><p class="wels">Dossier entreprise</p><h2>${esc(b.legal_name)}</h2><div class="hs"><div class="hr" style="--p:${pct}"><b>${pct}%</b></div><div><b>${st[0]} ${st[1]}</b><p class="mut" style="margin:2px 0 0">${b.status==='validee'?'Ton badge « Entreprise vérifiée » est visible par les clients.':b.status==='en_revue'?'Mibévla examine tes documents.':'Complète-le à ton rythme : tu peux ajouter les pièces au fur et à mesure.'}</p></div></div></div>
+<div class="dh"><p class="wels">Dossier entreprise</p><h2>${esc(b.legal_name)}</h2><div class="hs"><div class="hr" style="--p:${pct}"><b>${pct}%</b></div><div><b>${hic(st[0],st[1])}</b><p class="mut" style="margin:2px 0 0">${b.status==='validee'?'Ton badge « Entreprise vérifiée » est visible par les clients.':b.status==='en_revue'?'Mibévla examine tes documents.':'Complète-le à ton rythme : tu peux ajouter les pièces au fur et à mesure.'}</p></div></div></div>
 ${b.status==='refusee'&&b.note?`<div class="card warn"><b>Motif du refus</b><p class="mut">${esc(b.note)}</p></div>`:''}
-<form data-f="biz" class="card"><h3>1 · Informations</h3><fieldset ${lock?'disabled':''} style="border:0;padding:0;margin:0">
+<form data-f="biz" class="card"><h3>${hic('build','1 · Informations')}</h3><fieldset ${lock?'disabled':''} style="border:0;padding:0;margin:0">
 ${inp('legal_name','Raison sociale (nom légal)','Ex : Chez Fatou SARL')}${inp('trade_name','Nom commercial (facultatif)')}
 <label>Forme juridique<select name="legal_form"><option value="">Choisir…</option>${FORMS.map(f=>`<option${b.legal_form===f?' selected':''}>${esc(f)}</option>`).join('')}</select></label>
 ${inp('sector','Secteur d’activité','Ex : restauration, BTP, commerce')}
@@ -1340,10 +1383,10 @@ ${inp('sector','Secteur d’activité','Ex : restauration, BTP, commerce')}
 ${inp('address','Adresse du siège')}<div class="two">${inp('city','Ville ou quartier')}${inp('phone','Téléphone pro','','tel')}</div>${inp('email','E-mail pro','','email')}
 <div class="two">${inp('rep_name','Représentant légal')}${inp('rep_role','Fonction','Ex : Gérant')}</div>
 ${lock?'':'<button class="btn">Enregistrer</button>'}</fieldset></form>
-<div class="card"><h3>2 · Documents</h3><p class="mut">Touche une ligne pour ajouter le document : photo nette ou PDF, 10 Mo maximum. Tu peux le faire progressivement. Tes documents sont privés : seuls toi et Mibévla peuvent les voir.</p>${app.length?app.map(row).join(''):'<p class="mut">Choisis d’abord ta forme juridique pour voir la liste complète.</p>'}${contract}</div>
-<div class="card"><h3>3 · Représentant légal</h3><p>${kyc?'✅ Identité vérifiée (visage et pièce).':'⏳ Le représentant doit scanner son visage et sa pièce d’identité depuis le profil.'}</p></div>
-${tr?`<div class="card"><h3>📈 Mes limites</h3><p>Niveau actuel : <b>${LVN[tr.level]||LVN[0]}</b> · plafond par colis ou bien de valeur : <b>${fcfa(tr.cap)}</b></p><p class="mut">Une entreprise vérifiée passe au moins au niveau Argent (150 000 F). Avec des livraisons réussies, elle monte jusqu’à Platine.</p></div>`:''}
-<div class="card"><button class="btn" data-a="bizsubmit"${ready?'':' disabled'}>📨 Envoyer mon dossier à Mibévla</button><p class="mut">${lock?'Dossier déjà envoyé.':ready?'Tout est prêt.':'Il manque des informations, des documents obligatoires ou l’acceptation du contrat.'}</p></div>`;
+<div class="card"><h3>${hic('doc','2 · Documents')}</h3><p class="mut">Touche une ligne pour ajouter le document : photo nette ou PDF, 10 Mo maximum. Tu peux le faire progressivement. Tes documents sont privés : seuls toi et Mibévla peuvent les voir.</p>${app.length?app.map(row).join(''):'<p class="mut">Choisis d’abord ta forme juridique pour voir la liste complète.</p>'}${contract}</div>
+<div class="card"><h3>${hic('usercheck','3 · Représentant légal')}</h3><p class="iv${kyc?' ok':''}">${li(kyc?'check':'clock')}<span>${kyc?'Identité vérifiée (visage et pièce).':'Le représentant doit scanner son visage et sa pièce d’identité depuis le profil.'}</span></p></div>
+${tr?`<div class="card"><h3>${hic('trend','Mes limites')}</h3><p>Niveau actuel : <b>${LVN[tr.level]||LVN[0]}</b> · plafond par colis ou bien de valeur : <b>${fcfa(tr.cap)}</b></p><p class="mut">Une entreprise vérifiée passe au moins au niveau Argent (150 000 F). Avec des livraisons réussies, elle monte jusqu’à Platine.</p></div>`:''}
+<div class="card"><button class="btn" data-a="bizsubmit"${ready?'':' disabled'}>${li('send')} Envoyer mon dossier à Mibévla</button><p class="mut">${lock?'Dossier déjà envoyé.':ready?'Tout est prêt.':'Il manque des informations, des documents obligatoires ou l’acceptation du contrat.'}</p></div>`;
 }
 async function bizAdmView(){
   const r=await rpc('admin_businesses');
