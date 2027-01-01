@@ -594,9 +594,10 @@ function startCar(){
   carT=setInterval(()=>{c.scrollTo({left:((idx()+1)%PR.length)*(c.clientWidth+12),behavior:'smooth'})},4500);
 }
 function authView(){
-  const su=mode==='signup';
+  const su=mode==='signup',rerr=RECOVERR;RECOVERR='';
   return `<div class="top"><div class="logo">${LOGO}<b>MIB<em>É</em>VLA</b></div></div>
 <p class="mut" style="margin:4px 0 0">Trouve le bon prestataire à Dakar : artisans, courtiers, transporteurs GP, vendeurs.</p>
+${rerr?`<div class="card warn"><b>${esc(rerr)}</b><p class="mut">Redemande un lien avec « Mot de passe oublié ».</p></div>`:''}
 <form data-f="auth" class="card">
 ${su?`<label for="role">Je suis</label><select id="role" name="role"><option value="client">Un client</option><option value="artisan">Un prestataire</option></select>
 <label for="name" id="namel">Nom complet</label><input id="name" name="name" required>
@@ -607,8 +608,9 @@ ${su?`<label for="role">Je suis</label><select id="role" name="role"><option val
 <label for="zone">Zone d’intervention</label><input id="zone" name="zone" placeholder="Ex : Mermoz, Sacré-Cœur">
 <p class="mut">Après l’inscription, tu scanneras ton visage et ta pièce d’identité pour être vérifié.</p></div>`:''}
 <label for="email">E-mail</label><input id="email" name="email" type="email" required>
-<label for="pw">Mot de passe (8 caractères minimum)</label><input id="pw" name="password" type="password" minlength="8" autocomplete="new-password" required>
+<label for="pw">${su?'Mot de passe (8 caractères minimum)':'Mot de passe'}</label><input id="pw" name="password" type="password"${su?' minlength="8" autocomplete="new-password"':' autocomplete="current-password"'} required>
 <button class="btn">${su?'Créer mon compte':'Se connecter'}</button></form>
+${su?'':'<button class="lnk" data-a="forgot">Mot de passe oublié ?</button>'}
 <button class="lnk" data-a="mode">${su?'J’ai déjà un compte':'Créer un compte'}</button>`;
 }
 function navFor(role){
@@ -1002,7 +1004,7 @@ ${sfq('cash','Comment payer le prestataire ?','Directement, à la fin du travail
 ${sfq('doc','Conditions d’utilisation (version provisoire)','<b>1. Rôle.</b> Mibévla met en relation des clients et des prestataires. Mibévla n’est pas partie aux contrats conclus entre eux et ne garantit ni l’exécution des prestations, ni la qualité, la livraison ou la conformité des biens et colis.<br><b>2. Compte.</b> Les informations fournies doivent être exactes. Un compte par personne. Les prestataires sont vérifiés par selfie et pièce d’identité.<br><b>3. Commission.</b> Le crédit du portefeuille sert uniquement à payer la commission de Mibévla. Il ne peut être ni retiré ni transféré.<br><b>4. Paiement.</b> Il se fait directement entre client et prestataire. Les numéros sont partagés seulement après le choix du prestataire et le prélèvement de la commission ; il est interdit de contourner ce principe.<br><b>5. Colis et articles.</b> Il est interdit de proposer ou transporter des armes, drogues, produits contrefaits ou tout objet interdit par la loi.<br><b>6. Données personnelles.</b> Mibévla collecte nom, téléphone et, pour les prestataires, selfie et pièce d’identité, afin de fournir le service et de vérifier l’identité. Ces données ne sont pas vendues. Tu peux demander l’accès, la correction ou la suppression de tes données via l’assistance WhatsApp.<br><b>7. Comportement.</b> Les avis et messages doivent rester respectueux. Tout abus ou fraude peut entraîner la suspension du compte.')}
 </div>
 <div class="card scard">${srw('out','Se déconnecter',phone,'data-a="out"','bad')}</div>
-<p class="mut" style="text-align:center">Mibévla · version 15.3</p>`;
+<p class="mut" style="text-align:center">Mibévla · version 15.4</p>`;
 }
 const CO_RAW='SN|Sénégal|221|a;BJ|Bénin|229|a;BF|Burkina Faso|226|a;CV|Cap-Vert|238|a;CI|Côte d’Ivoire|225|a;GM|Gambie|220|a;GH|Ghana|233|a;GN|Guinée|224|a;GW|Guinée-Bissau|245|a;LR|Liberia|231|a;ML|Mali|223|a;MR|Mauritanie|222|a;NE|Niger|227|a;NG|Nigeria|234|a;SL|Sierra Leone|232|a;TG|Togo|228|a;CM|Cameroun|237|a;CF|Centrafrique|236|a;CG|Congo|242|a;CD|RD Congo|243|a;GA|Gabon|241|a;GQ|Guinée équatoriale|240|a;TD|Tchad|235|a;ST|Sao Tomé-et-Príncipe|239|a;AO|Angola|244|a;BI|Burundi|257|a;FR|France|33|i;BE|Belgique|32|i;CH|Suisse|41|i;DE|Allemagne|49|i;IT|Italie|39|i;ES|Espagne|34|i;PT|Portugal|351|i;GB|Royaume-Uni|44|i;NL|Pays-Bas|31|i;LU|Luxembourg|352|i;IE|Irlande|353|i;SE|Suède|46|i;NO|Norvège|47|i;DK|Danemark|45|i;AT|Autriche|43|i;PL|Pologne|48|i;GR|Grèce|30|i;TR|Turquie|90|i;US|États-Unis|1|i;CA|Canada|1|i;BR|Brésil|55|i;MX|Mexique|52|i;AE|Émirats arabes unis|971|i;SA|Arabie saoudite|966|i;QA|Qatar|974|i;CN|Chine|86|i;IN|Inde|91|i;JP|Japon|81|i';
 const CO=CO_RAW.split(';').map(x=>{const a=x.split('|');return{cc:a[0],n:a[1],d:a[2],z:a[3]}});
@@ -1822,6 +1824,7 @@ async function render(){
   if(OL&&OLT!==tab)OL='';
   clearInterval(carT);
   const a=$('#app');
+  if(RECOV){a.innerHTML=recoverView();return}
   if(!CL){CL=1;try{const c=await api('/rest/v1/categories?select=*&order=position.asc');if(c.length)setCats(c)}catch(e){}}
   if(!S){a.innerHTML=authView();return}
   if(!P){
@@ -1926,7 +1929,7 @@ async function setAvatar(inp){
 document.addEventListener('submit',async e=>{
   e.preventDefault();
   const f=e.target,b=f.querySelector('button');
-  const fn={auth:doAuth,req:newReq,quote:sendQuote,review:sendReview,profile:saveProfile,topup:sendTopup,cq:(f)=>{const v=Object.fromEntries(new FormData(f));CQ.q=v.q||'';render()},fq:(f)=>{const v=Object.fromEntries(new FormData(f));FQ[f.dataset.t].q=v.q||'';render()},spadd:spAddSubmit,pw:pwSubmit,biz:bizSave,evi:evSubmit,lq:(f)=>{LQ.q=new FormData(f).get('q')||'';render()},admpromo:admPromoSubmit,usq:(f)=>{UQ=new FormData(f).get('q')||'';render()},admcr:admCreditSubmit,bq:(f)=>{const v=Object.fromEntries(new FormData(f));(f.dataset.k==='deal'?DQ:IQ).q=v.q||'';render()},interest:recapInterest,newl:newListing,wfilter:(f)=>{const v=Object.fromEntries(new FormData(f));WF={from:v.from,to:v.to};render()}}[f.dataset.f];
+  const fn={auth:doAuth,req:newReq,quote:sendQuote,review:sendReview,profile:saveProfile,topup:sendTopup,cq:(f)=>{const v=Object.fromEntries(new FormData(f));CQ.q=v.q||'';render()},fq:(f)=>{const v=Object.fromEntries(new FormData(f));FQ[f.dataset.t].q=v.q||'';render()},spadd:spAddSubmit,forgot:forgotSubmit,recover:recoverSubmit,pw:pwSubmit,biz:bizSave,evi:evSubmit,lq:(f)=>{LQ.q=new FormData(f).get('q')||'';render()},admpromo:admPromoSubmit,usq:(f)=>{UQ=new FormData(f).get('q')||'';render()},admcr:admCreditSubmit,bq:(f)=>{const v=Object.fromEntries(new FormData(f));(f.dataset.k==='deal'?DQ:IQ).q=v.q||'';render()},interest:recapInterest,newl:newListing,wfilter:(f)=>{const v=Object.fromEntries(new FormData(f));WF={from:v.from,to:v.to};render()}}[f.dataset.f];
   if(!fn||(b&&b.disabled))return;
   if(b)b.disabled=true;
   try{await fn(f)}catch(err){msg(err.message)}
@@ -1992,6 +1995,7 @@ document.addEventListener('click',async e=>{
     else if(a==='scalc')scalc();
     else if(a==='spw')spw();
     else if(a==='sgo'){sheet('');tab=d.t;render()}
+    else if(a==='forgot')forgotSheet();
     else if(a==='lcat'){LQ.cat=d.v;render()}
     else if(a==='getfree'){await rpc('get_free_book',{p_listing:d.id});msg('Ouvrage ajouté à ta librairie.',1);render()}
     else if(a==='grantbook'){await rpc('grant_book_access',{p_interest:d.id});msg('Accès débloqué pour l’acheteur.',1);render()}
@@ -2068,6 +2072,41 @@ document.addEventListener('input',e=>{
   const k=Math.ceil(p*comm()/100);
   c.innerHTML='Commission : <b>'+fcfa(k)+'</b> · Ton gain net : <b>'+fcfa(p-k)+'</b>'+(k>W?'<br><span class="err">Ton solde ('+fcfa(W)+') ne couvre pas cette commission.</span>':'');
 });
+let RECOV=null,RECOVERR='';
+(function(){try{const h=location.hash||'';
+  if(h.indexOf('access_token=')>-1&&h.indexOf('type=recovery')>-1){const q=new URLSearchParams(h.slice(1));RECOV={token:q.get('access_token'),refresh:q.get('refresh_token')||''}}
+  else if(h.indexOf('error=')>-1){const q=new URLSearchParams(h.slice(1));RECOVERR=(q.get('error_code')==='otp_expired'?'Ce lien a expiré ou a déjà été utilisé.':(q.get('error_description')||'Lien invalide.'))}
+  if(RECOV||RECOVERR)history.replaceState(null,'',location.pathname+location.search)}catch(e){}})();
+function recoverView(){
+  return `<div class="top"><div class="logo">${LOGO}<b>MIB<em>É</em>VLA</b></div></div>
+<p class="mut" style="margin:4px 0 0">Choisis un nouveau mot de passe pour ton compte.</p>
+<form data-f="recover" class="card"><label for="rp1">Nouveau mot de passe (8 caractères minimum)</label><input id="rp1" name="p1" type="password" minlength="8" autocomplete="new-password" required>
+<label for="rp2">Confirmer</label><input id="rp2" name="p2" type="password" minlength="8" autocomplete="new-password" required>
+<button class="btn">Enregistrer et me connecter</button></form>`;
+}
+async function recoverSubmit(f){
+  const v=Object.fromEntries(new FormData(f));
+  if(String(v.p1||'').length<8)throw new Error('Le mot de passe doit contenir au moins 8 caractères.');
+  if(v.p1!==v.p2)throw new Error('Les deux mots de passe ne sont pas identiques.');
+  const r=await fetch(U+'/auth/v1/user',{method:'PUT',headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+RECOV.token},body:JSON.stringify({password:v.p1})});
+  let d=null;try{d=await r.json()}catch(e){}
+  if(!r.ok)throw new Error(/same|different/i.test((d&&(d.msg||d.message))||'')?'Choisis un mot de passe différent de l’ancien.':'Le lien a expiré. Redemande un e-mail de réinitialisation.');
+  setS({access_token:RECOV.token,refresh_token:RECOV.refresh,uid:d.id});RECOV=null;P=null;tab='';
+  msg('Mot de passe modifié. Tu es connecté.',1);render();
+}
+function forgotSheet(){
+  sheet(`<h3>Mot de passe oublié</h3><p class="mut">Saisis l’e-mail de ton compte : tu recevras un lien pour choisir un nouveau mot de passe.</p><form data-f="forgot"><label>E-mail<input name="email" type="email" autocomplete="email" required></label><button class="btn">Envoyer le lien</button></form><button class="lnk" data-a="sheetx">Annuler</button>`);
+}
+async function forgotSubmit(f){
+  const v=Object.fromEntries(new FormData(f));
+  try{await api('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{m:'POST',b:{email:String(v.email||'').trim()}})}
+  catch(e){
+    if(/rate|seconds|too many|limit/i.test(e.message))throw new Error('Trop de demandes. Réessaie dans quelques minutes.');
+    if(/sending|smtp|mail/i.test(e.message))throw new Error('L’envoi d’e-mails n’est pas encore activé. Contacte l’assistance sur WhatsApp.');
+    throw e;
+  }
+  sheet('');msg('Si cette adresse existe, un e-mail vient d’être envoyé. Pense à vérifier tes courriers indésirables.',1);
+}
 let HID=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden){HID=Date.now()}else if(HID&&Date.now()-HID>300000&&SP.some(x=>x.has_pin)){try{sessionStorage.removeItem('mbsp')}catch(e){}render()}});
 applyTheme();
