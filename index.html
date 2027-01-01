@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https: data: blob:; media-src https: data: blob:; connect-src https://legfsrctsgwmohklfvno.supabase.co; font-src data:; manifest-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07111F">
 <meta name="color-scheme" content="dark">
@@ -605,7 +607,7 @@ ${su?`<label for="role">Je suis</label><select id="role" name="role"><option val
 <label for="zone">Zone d’intervention</label><input id="zone" name="zone" placeholder="Ex : Mermoz, Sacré-Cœur">
 <p class="mut">Après l’inscription, tu scanneras ton visage et ta pièce d’identité pour être vérifié.</p></div>`:''}
 <label for="email">E-mail</label><input id="email" name="email" type="email" required>
-<label for="pw">Mot de passe (6 caractères minimum)</label><input id="pw" name="password" type="password" minlength="6" required>
+<label for="pw">Mot de passe (8 caractères minimum)</label><input id="pw" name="password" type="password" minlength="8" autocomplete="new-password" required>
 <button class="btn">${su?'Créer mon compte':'Se connecter'}</button></form>
 <button class="lnk" data-a="mode">${su?'J’ai déjà un compte':'Créer un compte'}</button>`;
 }
@@ -956,11 +958,11 @@ function scalc(){
 <button class="lnk" data-a="sheetx">Fermer</button>`);
 }
 function spw(){
-  sheet(`<h3>Changer mon mot de passe</h3><form data-f="pw"><label>Nouveau mot de passe<input name="p1" type="password" minlength="6" autocomplete="new-password" required></label><label>Confirmer<input name="p2" type="password" minlength="6" autocomplete="new-password" required></label><button class="btn">Enregistrer</button></form><button class="lnk" data-a="sheetx">Annuler</button>`);
+  sheet(`<h3>Changer mon mot de passe</h3><form data-f="pw"><label>Nouveau mot de passe (8 caractères minimum)<input name="p1" type="password" minlength="8" autocomplete="new-password" required></label><label>Confirmer<input name="p2" type="password" minlength="8" autocomplete="new-password" required></label><button class="btn">Enregistrer</button></form><button class="lnk" data-a="sheetx">Annuler</button>`);
 }
 async function pwSubmit(f){
   const v=Object.fromEntries(new FormData(f));
-  if(String(v.p1||'').length<6)throw new Error('Le mot de passe doit contenir au moins 6 caractères.');
+  if(String(v.p1||'').length<8)throw new Error('Le mot de passe doit contenir au moins 8 caractères.');
   if(v.p1!==v.p2)throw new Error('Les deux mots de passe ne sont pas identiques.');
   await api('/auth/v1/user',{m:'PUT',b:{password:v.p1}});
   sheet('');msg('Mot de passe modifié.',1);
@@ -1000,7 +1002,7 @@ ${sfq('cash','Comment payer le prestataire ?','Directement, à la fin du travail
 ${sfq('doc','Conditions d’utilisation (version provisoire)','<b>1. Rôle.</b> Mibévla met en relation des clients et des prestataires. Mibévla n’est pas partie aux contrats conclus entre eux et ne garantit ni l’exécution des prestations, ni la qualité, la livraison ou la conformité des biens et colis.<br><b>2. Compte.</b> Les informations fournies doivent être exactes. Un compte par personne. Les prestataires sont vérifiés par selfie et pièce d’identité.<br><b>3. Commission.</b> Le crédit du portefeuille sert uniquement à payer la commission de Mibévla. Il ne peut être ni retiré ni transféré.<br><b>4. Paiement.</b> Il se fait directement entre client et prestataire. Les numéros sont partagés seulement après le choix du prestataire et le prélèvement de la commission ; il est interdit de contourner ce principe.<br><b>5. Colis et articles.</b> Il est interdit de proposer ou transporter des armes, drogues, produits contrefaits ou tout objet interdit par la loi.<br><b>6. Données personnelles.</b> Mibévla collecte nom, téléphone et, pour les prestataires, selfie et pièce d’identité, afin de fournir le service et de vérifier l’identité. Ces données ne sont pas vendues. Tu peux demander l’accès, la correction ou la suppression de tes données via l’assistance WhatsApp.<br><b>7. Comportement.</b> Les avis et messages doivent rester respectueux. Tout abus ou fraude peut entraîner la suspension du compte.')}
 </div>
 <div class="card scard">${srw('out','Se déconnecter',phone,'data-a="out"','bad')}</div>
-<p class="mut" style="text-align:center">Mibévla · version 15.2</p>`;
+<p class="mut" style="text-align:center">Mibévla · version 15.3</p>`;
 }
 const CO_RAW='SN|Sénégal|221|a;BJ|Bénin|229|a;BF|Burkina Faso|226|a;CV|Cap-Vert|238|a;CI|Côte d’Ivoire|225|a;GM|Gambie|220|a;GH|Ghana|233|a;GN|Guinée|224|a;GW|Guinée-Bissau|245|a;LR|Liberia|231|a;ML|Mali|223|a;MR|Mauritanie|222|a;NE|Niger|227|a;NG|Nigeria|234|a;SL|Sierra Leone|232|a;TG|Togo|228|a;CM|Cameroun|237|a;CF|Centrafrique|236|a;CG|Congo|242|a;CD|RD Congo|243|a;GA|Gabon|241|a;GQ|Guinée équatoriale|240|a;TD|Tchad|235|a;ST|Sao Tomé-et-Príncipe|239|a;AO|Angola|244|a;BI|Burundi|257|a;FR|France|33|i;BE|Belgique|32|i;CH|Suisse|41|i;DE|Allemagne|49|i;IT|Italie|39|i;ES|Espagne|34|i;PT|Portugal|351|i;GB|Royaume-Uni|44|i;NL|Pays-Bas|31|i;LU|Luxembourg|352|i;IE|Irlande|353|i;SE|Suède|46|i;NO|Norvège|47|i;DK|Danemark|45|i;AT|Autriche|43|i;PL|Pologne|48|i;GR|Grèce|30|i;TR|Turquie|90|i;US|États-Unis|1|i;CA|Canada|1|i;BR|Brésil|55|i;MX|Mexique|52|i;AE|Émirats arabes unis|971|i;SA|Arabie saoudite|966|i;QA|Qatar|974|i;CN|Chine|86|i;IN|Inde|91|i;JP|Japon|81|i';
 const CO=CO_RAW.split(';').map(x=>{const a=x.split('|');return{cc:a[0],n:a[1],d:a[2],z:a[3]}});
@@ -1847,6 +1849,7 @@ async function doAuth(f){
   setS(null);P=null;
   let d,art=false;
   if(mode==='signup'){
+    if(String(v.password||'').length<8)throw new Error('Le mot de passe doit contenir au moins 8 caractères.');
     d=await api('/auth/v1/signup',{m:'POST',b:{email:v.email,password:v.password}});
     if(!d.access_token)throw new Error('Inscription incomplète. Vérifie que « Confirm email » est désactivé dans Supabase.');
     setS({access_token:d.access_token,refresh_token:d.refresh_token,uid:d.user.id});
